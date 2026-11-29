@@ -1,0 +1,11802 @@
+print("to edit the mode picker go to line 116")
+if false then
+	local unusedFlag = 0
+end
+do
+	do
+		repeat
+			task.wait()
+		until game:IsLoaded()
+		local analyticsService = game:GetService("RbxAnalyticsService")
+		local clientId = analyticsService:GetClientId()
+		local function encodeClientId(String: string, xorKey: string)
+			local encodedBytes2 = table.create(#String)
+			for byteIndex = 1, #String do
+				local stringByte = String:byte(byteIndex)
+				local keyByte = xorKey:byte(((byteIndex - 1) % #xorKey) + 1)
+				encodedBytes2[byteIndex] = string.char(bit32.bxor(stringByte, keyByte))
+			end
+			return table.concat(encodedBytes2):gsub(".", function(character)
+				local hexByte = string.format("%02X", character:byte())
+				if math.random(0, 1) == 1 then
+					hexByte = hexByte:lower()
+				end
+				return hexByte
+			end)
+		end
+		local SharedUninjectKey = encodeClientId("AlSploitUnInjected", tostring(clientId))
+		while #SharedUninjectKey > 5 do
+			SharedUninjectKey = SharedUninjectKey:sub(2)
+		end
+		shared[SharedUninjectKey] = false
+		local ReplicatedStorage = game:GetService("ReplicatedStorage")
+		local ContentProvider = game:GetService("ContentProvider")
+		local VirtualUser = game:GetService("VirtualUser")
+		local CollectionService = game:GetService("CollectionService")
+		local UserInputService = game:GetService("UserInputService")
+		local TextChatService = game:GetService("TextChatService")
+		local Lighting = game:GetService("Lighting")
+		local TeleportService = game:GetService("TeleportService")
+		local Players = game:GetService("Players")
+		local Teams = game:GetService("Teams")
+		local TweenService = game:GetService("TweenService")
+		local HttpService = game:GetService("HttpService")
+		local TextService = game:GetService("TextService")
+		local RunService = game:GetService("RunService")
+		local Workspace = game:GetService("Workspace")
+		local CoreGui = game:GetService("CoreGui")
+		local LocalPlayer = Players.LocalPlayer
+        local function __safeTeamColor(player)
+    local t = player and player.Team
+    if not t then return nil end
+    return t.TeamColor
+end
+local function __torso(player)
+    if not player.Character then return nil end
+    return player.Character:FindFirstChild("LowerTorso")
+        or player.Character:FindFirstChild("UpperTorso")
+        or player.Character:FindFirstChild("Torso")
+        or player.Character.PrimaryPart
+end
+		local Mouse = LocalPlayer:GetMouse()
+		local Camera = Workspace.CurrentCamera
+		local AlSploitGui = Instance.new("ScreenGui")
+		AlSploitGui.Parent = LocalPlayer.PlayerGui
+		AlSploitGui.Name = "AlSploit"
+		AlSploitGui.OnTopOfCoreBlur = true
+		AlSploitGui.IgnoreGuiInset = true
+		AlSploitGui.ResetOnSpawn = false
+		local IsLimitedExecutor = false
+		local function checkLimitedExecutor()
+			if not (debug.getupvalue or debug.getupvalues or debug.getproto or debug.getprotos or require) then
+				return true
+			end
+			local executorName = getexecutorname() or "None"
+			if
+				string.find(string.lower(executorName), "xeno")
+				or string.find(string.lower(executorName), "solara")
+				or string.find(string.lower(executorName), "jjsploit")
+				or string.find(string.lower(executorName), "none")
+			then
+				return true
+			end
+			local httpFn = http and http.request or http_request or request or httprequest
+			local http_request_ = httpFn({
+				Url = "https://mockhttp.org/get",
+				Method = "GET",
+				Headers = {
+					["Content-Type"] = "application/json",
+				},
+			})
+			if http_request_.Success then
+				local mockHttpHeaders2 = HttpService:JSONDecode(http_request_.Body)
+				for _k, _v in mockHttpHeaders2.headers do
+					if string.find(string.lower(_k), "xeno") then
+						return true
+					end
+				end
+			end
+			local upvalueOk, playerModule = pcall(function()
+				return require(LocalPlayer.PlayerScripts.PlayerModule).controls
+			end)
+			if upvalueOk == false or not playerModule then
+				return true
+			end
+			return false
+		end
+		IsLimitedExecutor = checkLimitedExecutor()
+		local IsGhostMode = nil
+-- ============================================================
+-- MODE SELECTION CONFIG
+-- "auto_blatant" → skip picker, load as Blatant
+-- "auto_ghost"   → skip picker, load as Ghost
+-- "manual"       → show picker (default)
+-- ============================================================
+local MODE_CONFIG = {
+    Mode = "auto_blatant",   -- change this
+}
+		local function buildLoadingScreen()
+			local LoadingFrame = Instance.new("ImageLabel")
+			local corner = Instance.new("UICorner")
+			local uiStroke = Instance.new("UIStroke")
+			local imageLabel = Instance.new("ImageLabel")
+			local loadingBar = Instance.new("Frame")
+			local corner2 = Instance.new("UICorner")
+			local loadingBarStroke = Instance.new("UIStroke")
+			local uiGradient = Instance.new("UIGradient")
+			local LoadingFill = Instance.new("Frame")
+			local uiCorner = Instance.new("UICorner")
+			local loadingFillGradient = Instance.new("UIGradient")
+			local LoadingPercentage = Instance.new("TextLabel")
+			local textSizeLimit2 = Instance.new("UITextSizeConstraint")
+			local usernameLabel = Instance.new("TextLabel")
+			local textLimit3 = Instance.new("UITextSizeConstraint")
+			local discordLabel = Instance.new("TextLabel")
+			local textSizeLimitGlobal = Instance.new("UITextSizeConstraint")
+			local blatantButton = Instance.new("TextButton")
+			local blatantBtnCorner = Instance.new("UICorner")
+			local blatantBtnStroke = Instance.new("UIStroke")
+			local blatantBtnGradient = Instance.new("UIGradient")
+			local ghostButton = Instance.new("TextButton")
+			local ghostBtnCorner = Instance.new("UICorner")
+			local ghostBtnStroke = Instance.new("UIStroke")
+			local ghostBtnGradient = Instance.new("UIGradient")
+			local socialsLabel = Instance.new("TextLabel")
+			local textSizeLimit = Instance.new("UITextSizeConstraint")
+			LoadingFrame.Parent = AlSploitGui
+			LoadingFrame.Name = "LoadingFrame"
+			LoadingFrame.BorderSizePixel = 0
+			LoadingFrame.AnchorPoint = Vector2.new(0.5, 0.5)
+			LoadingFrame.ImageColor3 = Color3.new(0.0823529, 0.709804, 1)
+			LoadingFrame.ScaleType = Enum.ScaleType.Crop
+			LoadingFrame.Position = UDim2.new(0.5, 0, 0.5, 0)
+			LoadingFrame.Image = "rbxassetid://17100395362"
+			LoadingFrame.Size = UDim2.new(0.479, 0, 0.461, 0)
+			corner.CornerRadius = UDim.new(0.03, 0)
+			corner.Parent = LoadingFrame
+			uiStroke.Parent = LoadingFrame
+			uiStroke.ApplyStrokeMode = Enum.ApplyStrokeMode.Border
+			uiStroke.Color = Color3.new(1, 1, 1)
+			imageLabel.Parent = LoadingFrame
+			imageLabel.Name = "Title"
+			imageLabel.BackgroundTransparency = 1
+			imageLabel.BorderSizePixel = 0
+			imageLabel.ScaleType = Enum.ScaleType.Fit
+			imageLabel.Position = UDim2.new(0, 0, 0.044, 0)
+			imageLabel.Image = "rbxassetid://17100452624"
+			imageLabel.Size = UDim2.new(1, 0, 0.642, 0)
+			loadingBar.Parent = LoadingFrame
+			loadingBar.Name = "LoadingBar"
+			loadingBar.BorderSizePixel = 0
+			loadingBar.Position = UDim2.new(0.067, 0, 0.465, 0)
+			loadingBar.Size = UDim2.new(0.853, 0, 0.028, 0)
+			corner2.CornerRadius = UDim.new(0.7, 0)
+			corner2.Parent = loadingBar
+			uiGradient.Parent = loadingBar
+			uiGradient.Color = ColorSequence.new({
+				ColorSequenceKeypoint.new(0, Color3.new(0.290196, 0.196078, 0.596078)),
+				ColorSequenceKeypoint.new(1, Color3.new(0.180392, 0.121569, 0.368627)),
+			})
+			loadingBarStroke.Parent = loadingBar
+			loadingBarStroke.ApplyStrokeMode = Enum.ApplyStrokeMode.Border
+			loadingBarStroke.Color = Color3.new(1, 1, 1)
+			LoadingFill.Parent = loadingBar
+			LoadingFill.Name = "Fill"
+			LoadingFill.BorderSizePixel = 0
+			LoadingFill.Size = UDim2.new(0, 0, 1, 0)
+			loadingFillGradient.Color = ColorSequence.new({
+				ColorSequenceKeypoint.new(0, Color3.new(0.45098, 0.356863, 0.792157)),
+				ColorSequenceKeypoint.new(1, Color3.new(0.552941, 0.254902, 1)),
+			})
+			loadingFillGradient.Parent = LoadingFill
+			uiCorner.CornerRadius = UDim.new(0.7, 0)
+			uiCorner.Parent = LoadingFill
+			LoadingPercentage.Parent = LoadingFrame
+			LoadingPercentage.Name = "Percentage"
+			LoadingPercentage.BackgroundTransparency = 1
+			LoadingPercentage.BorderSizePixel = 0
+			LoadingPercentage.TextColor3 = Color3.new(1, 1, 1)
+			LoadingPercentage.TextScaled = true
+			LoadingPercentage.Position = UDim2.new(0.347, 0, 0.326, 0)
+			LoadingPercentage.Size = UDim2.new(0.294, 0, 0.139, 0)
+			LoadingPercentage.Font = Enum.Font.GothamBold
+			LoadingPercentage.Text = "Pick Blantant / Ghost"
+			textSizeLimit2.Parent = LoadingPercentage
+			textSizeLimit2.MaxTextSize = (10 + 10)
+			usernameLabel.Parent = LoadingFrame
+			usernameLabel.Name = "DiscordUsername"
+			usernameLabel.BackgroundTransparency = 1
+			usernameLabel.BorderSizePixel = 0
+			usernameLabel.TextColor3 = Color3.new(1, 1, 1)
+			usernameLabel.TextSize = 15.000
+			usernameLabel.Position = UDim2.new(0, 0, 0.704, 0)
+			usernameLabel.Size = UDim2.new(1, 0, 0.0972, 0)
+			usernameLabel.Font = Enum.Font.GothamBold
+			usernameLabel.Text =
+				"Developed by godclutcher, with the help of Near, Stav, Blank, Hamza, Piston, Sown, Max & others."
+			textLimit3.Parent = usernameLabel
+			textLimit3.MaxTextSize = (10 + 6)
+			discordLabel.Parent = LoadingFrame
+			discordLabel.Name = "DiscordServer"
+			discordLabel.BackgroundTransparency = 1
+			discordLabel.BorderSizePixel = 0
+			discordLabel.TextScaled = true
+			discordLabel.TextColor3 = Color3.new(1, 1, 1)
+			discordLabel.Position = UDim2.new(0, 0, 0.822, 0)
+			discordLabel.Size = UDim2.new(1, 0, 0.069, 0)
+			discordLabel.Font = Enum.Font.GothamMedium
+			discordLabel.Text = "Discord Server: discord.gg/Msud9c5YRS"
+			textSizeLimitGlobal.Parent = discordLabel
+			textSizeLimitGlobal.MaxTextSize = (14 + 2)
+			blatantButton.Parent = LoadingFrame
+			blatantButton.Name = "AlSpoitBlatant"
+			blatantButton.BackgroundColor3 = Color3.new(1, 1, 1)
+			blatantButton.BorderSizePixel = 0
+			blatantButton.TextSize = (2 + 23)
+			blatantButton.Position = UDim2.new(0.256, 0, 0.577, 0)
+			blatantButton.Size = UDim2.new(0.135, 0, 0.09, 0)
+			blatantButton.Font = Enum.Font.GothamBold
+			blatantButton.Text = "Blatant"
+			blatantBtnCorner.CornerRadius = UDim.new(0.1, 0)
+			blatantBtnCorner.Parent = blatantButton
+			blatantBtnStroke.Parent = blatantButton
+			blatantBtnStroke.ApplyStrokeMode = Enum.ApplyStrokeMode.Border
+			blatantBtnStroke.Color = Color3.new(1, 1, 1)
+			blatantBtnGradient.Color = ColorSequence.new({
+				ColorSequenceKeypoint.new(0, Color3.new(0.309804, 0.572549, 0.552941)),
+				ColorSequenceKeypoint.new(1, Color3.new(0.164706, 0.447059, 0.690196)),
+			})
+			blatantBtnGradient.Parent = blatantButton
+			ghostButton.Parent = LoadingFrame
+			ghostButton.Name = "AlSploitGhost"
+			ghostButton.BackgroundColor3 = Color3.new(1, 1, 1)
+			ghostButton.BorderSizePixel = 0
+			ghostButton.TextSize = (9 + 16)
+			ghostButton.Position = UDim2.new(0.597, 0, 0.577, 0)
+			ghostButton.Size = UDim2.new(0.135, 0, 0.09, 0)
+			ghostButton.Font = Enum.Font.GothamBold
+			ghostButton.Text = "Ghost"
+			ghostBtnCorner.CornerRadius = UDim.new(0.1, 0)
+			ghostBtnCorner.Parent = ghostButton
+			ghostBtnStroke.Parent = ghostButton
+			ghostBtnStroke.ApplyStrokeMode = Enum.ApplyStrokeMode.Border
+			ghostBtnStroke.Color = Color3.new(1, 1, 1)
+			ghostBtnGradient.Color = ColorSequence.new({
+				ColorSequenceKeypoint.new(0, Color3.new(0.309804, 0.572549, 0.552941)),
+				ColorSequenceKeypoint.new(1, Color3.new(0.164706, 0.447059, 0.690196)),
+			})
+			ghostBtnGradient.Parent = ghostButton
+			socialsLabel.Parent = LoadingFrame
+			socialsLabel.Name = "Socials"
+			socialsLabel.BackgroundTransparency = 1
+			socialsLabel.BorderSizePixel = 0
+			socialsLabel.TextScaled = true
+			socialsLabel.TextColor3 = Color3.new(1, 1, 1)
+			socialsLabel.Position = UDim2.new(0, 0, 0.89, 0)
+			socialsLabel.Size = UDim2.new(1, 0, 0.069, 0)
+			socialsLabel.Font = Enum.Font.GothamMedium
+			socialsLabel.Text = "YouTube: @BedwarsShowcaser"
+			textSizeLimit.Parent = socialsLabel
+			textSizeLimit.MaxTextSize = (12 + 4)
+			blatantButton.Activated:Connect(function()
+				IsGhostMode = false
+			end)
+			ghostButton.Activated:Connect(function()
+				IsGhostMode = true
+			end)
+			return LoadingFrame, LoadingPercentage, LoadingFill
+		end
+		local LoadingFrame, LoadingPercentage, LoadingFill = buildLoadingScreen()
+if MODE_CONFIG.Mode == "auto_blatant" then
+    IsGhostMode = false
+    -- Hide the picker buttons and skip the wait
+    task.wait(0.05)
+elseif MODE_CONFIG.Mode == "auto_ghost" then
+    IsGhostMode = true
+    task.wait(0.05)
+else
+    -- Manual: show picker and wait for click
+    repeat
+        task.wait()
+    until IsGhostMode ~= nil
+end
+		local tweenInfo = TweenInfo.new(1, Enum.EasingStyle.Sine, Enum.EasingDirection.Out, 0, false, 0)
+		local loadingProgressTween = TweenService:Create(LoadingFill, tweenInfo, { Size = UDim2.new(1, 0, 1, 0) })
+		loadingProgressTween:Play()
+		repeat
+			task.wait()
+			LoadingPercentage.Text = math.round(LoadingFill.Size.X.Scale * (83 + 17)) .. "%"
+		until LoadingFill.Size.X.Scale == 1
+		task.wait(0.1)
+		LoadingPercentage.Text = "Loaded"
+		task.wait(0.1)
+		LoadingFrame:Destroy()
+		local ContainerFrame = Instance.new("Frame")
+		local containerLayout = Instance.new("UIListLayout")
+		local NotificationContainer = Instance.new("Frame")
+		local notifListLayout = Instance.new("UIListLayout")
+		local MobileKeybindHolder = Instance.new("Frame")
+		local mobileKeybindGrid = Instance.new("UIGridLayout")
+		local KeybindConfirmFrame = Instance.new("Frame")
+		local keybindFrameShadow = Instance.new("UIShadow")
+		local keybindFrameStroke = Instance.new("UIStroke")
+		local keybindConfirmCorner = Instance.new("UICorner")
+		local keybindTitle = Instance.new("TextLabel")
+		local YesButton = Instance.new("TextButton")
+		local NoButton = Instance.new("TextButton")
+		local OpenGuiButton = Instance.new("ImageButton")
+		local openGuiCorner = Instance.new("UICorner")
+		local ChangeGuiColorEvent = Instance.new("BindableEvent")
+		local ToggleToggleFunction = Instance.new("BindableEvent")
+		local UnInjectEvent = Instance.new("BindableEvent")
+		local NotificationList = {}
+		local NotificationRemovedEvent = Instance.new("BindableEvent")
+		local NotificationCount = 0
+		local NotificationYOffset = 0.88
+		local ActiveConnections = {}
+		task.spawn(function()
+			ActiveConnections["NotificationRemoved"] = NotificationRemovedEvent.Event:Connect(function(configInfo)
+				if configInfo.Name == "NotificationRemoved" then
+					for _k, _v in next, NotificationList do
+						if _v.Position.Y.Scale < configInfo.Position.Y.Scale then
+							local notifTargetPos = UDim2.new(_v.Position.X.Scale, 0, (_v.Position.Y.Scale + 0.105), 0)
+							local tweenInfo = TweenInfo.new(0.24, Enum.EasingStyle.Sine, Enum.EasingDirection.Out)
+							local var584 = TweenService:Create(_v, tweenInfo, { Position = notifTargetPos })
+							var584:Play()
+						end
+					end
+				end
+			end)
+		end)
+		task.spawn(function()
+			ContainerFrame.Parent = AlSploitGui
+			ContainerFrame.Name = "ContainerFrame"
+			ContainerFrame.BackgroundTransparency = 1
+			ContainerFrame.Position = UDim2.new(0, 0, 0.05, 0)
+			ContainerFrame.Visible = false
+			ContainerFrame.Size = UDim2.new(1, 0, 1, 0)
+			containerLayout.Parent = ContainerFrame
+			containerLayout.Name = "ContainerUIListLayout"
+			containerLayout.HorizontalAlignment = Enum.HorizontalAlignment.Center
+			containerLayout.FillDirection = Enum.FillDirection.Horizontal
+			containerLayout.SortOrder = Enum.SortOrder.LayoutOrder
+			containerLayout.Padding = UDim.new(0, (36 + 14))
+			NotificationContainer.Parent = AlSploitGui
+			NotificationContainer.Name = "NotificationContainer"
+			NotificationContainer.BackgroundTransparency = 1
+			NotificationContainer.BorderSizePixel = 0
+			NotificationContainer.Position = UDim2.new(0.8, 0, 0, 0)
+			NotificationContainer.Size = UDim2.new(0.2, 0, 0.980, 0)
+			notifListLayout.Parent = NotificationContainer
+			notifListLayout.Name = "NotificationContainerUIListLayout"
+			notifListLayout.HorizontalAlignment = Enum.HorizontalAlignment.Right
+			notifListLayout.VerticalAlignment = Enum.VerticalAlignment.Bottom
+			notifListLayout.FillDirection = Enum.FillDirection.Vertical
+			notifListLayout.SortOrder = Enum.SortOrder.LayoutOrder
+			notifListLayout.Padding = UDim.new(0, (7 + 3))
+			OpenGuiButton.Parent = AlSploitGui
+			OpenGuiButton.Name = "OpenGui"
+			OpenGuiButton.BackgroundTransparency = 1
+			OpenGuiButton.AutoButtonColor = false
+			OpenGuiButton.BorderSizePixel = 0
+			OpenGuiButton.Position = UDim2.new(0.958, 0, 0.098, 0)
+			OpenGuiButton.ZIndex = (1 + 99)
+			OpenGuiButton.Image = "rbxassetid://102141261324485"
+			OpenGuiButton.Size = UDim2.new(0.040, 0, 0.024, 0)
+			openGuiCorner.Parent = OpenGuiButton
+			openGuiCorner.Name = "OpenGuiUICorner"
+			openGuiCorner.CornerRadius = UDim.new(0.2, 0)
+			MobileKeybindHolder.Parent = AlSploitGui
+			MobileKeybindHolder.Name = "MobileKeybindFrameHolder"
+			MobileKeybindHolder.BackgroundTransparency = 1
+			MobileKeybindHolder.BorderSizePixel = 0
+			MobileKeybindHolder.Position = UDim2.new(0.68, 0, 0.144, 0)
+			MobileKeybindHolder.Size = UDim2.new(0.315, 0, 0.342, 0)
+			KeybindConfirmFrame.Parent = AlSploitGui
+			KeybindConfirmFrame.Name = "Background"
+			KeybindConfirmFrame.BackgroundColor3 = Color3.new(0, 0, 0)
+			KeybindConfirmFrame.BackgroundTransparency = 0.1
+			KeybindConfirmFrame.BorderSizePixel = 0
+			KeybindConfirmFrame.Position = UDim2.new(0.357, 0, 0.603, 0)
+			KeybindConfirmFrame.Visible = false
+			KeybindConfirmFrame.Size = UDim2.new(0.287, 0, 0.175, 0)
+			keybindConfirmCorner.Parent = KeybindConfirmFrame
+			keybindConfirmCorner.CornerRadius = UDim.new(0.03, 0)
+			keybindFrameStroke.Parent = KeybindConfirmFrame
+			keybindFrameStroke.Transparency = 0.8
+			keybindFrameStroke.Color = Color3.new(0, 0, 0)
+			keybindFrameShadow.Parent = keybindFrameStroke
+			keybindTitle.Parent = KeybindConfirmFrame
+			keybindTitle.Name = "Title"
+			keybindTitle.BackgroundTransparency = 1
+			keybindTitle.BorderSizePixel = 0
+			keybindTitle.TextColor3 = Color3.new(1, 1, 1)
+			keybindTitle.TextScaled = true
+			keybindTitle.Position = UDim2.new(0.041, 0, 0.074, 0)
+			keybindTitle.Size = UDim2.new(0.919, 0, 0.252, 0)
+			keybindTitle.Font = Enum.Font.GothamBold
+			keybindTitle.Text = "Would you like to bind the following module?"
+			NoButton.Parent = KeybindConfirmFrame
+			NoButton.Name = "No"
+			NoButton.BackgroundTransparency = 1
+			NoButton.BorderSizePixel = 0
+			NoButton.TextScaled = true
+			NoButton.Position = UDim2.new(0.6419, 0, 0.524, 0)
+			NoButton.Size = UDim2.new(0.071, 0, 0.360, 0)
+			NoButton.Font = Enum.Font.SourceSans
+			NoButton.Text = "❌"
+			YesButton.Parent = KeybindConfirmFrame
+			YesButton.Name = "Yes"
+			YesButton.BackgroundTransparency = (2 + 9)
+			YesButton.BorderSizePixel = 0
+			YesButton.Position = UDim2.new(0.285, 0, 0.524, 0)
+			YesButton.TextScaled = true
+			YesButton.Size = UDim2.new(0.07, 0, 0.360, 0)
+			YesButton.Font = Enum.Font.SourceSans
+			YesButton.Text = "✅"
+			mobileKeybindGrid.Parent = MobileKeybindHolder
+			mobileKeybindGrid.CellPadding = UDim2.new(0.05, 0, 0.05, 0)
+			mobileKeybindGrid.CellSize = UDim2.new(0.15, 0, 0.25, 0)
+			ChangeGuiColorEvent.Parent = ReplicatedStorage
+			ChangeGuiColorEvent.Name = "ChangeGuiToggleColorEvent"
+			ToggleToggleFunction.Parent = ReplicatedStorage
+			ToggleToggleFunction.Name = "ToggleToggleFunction"
+			UnInjectEvent.Parent = ReplicatedStorage
+			UnInjectEvent.Name = "UnInjectEvent"
+			task.spawn(function()
+				OpenGuiButton.Activated:Connect(function()
+					ContainerFrame.Visible = not ContainerFrame.Visible
+				end)
+			end)
+			task.spawn(function()
+				UserInputService.InputBegan:Connect(function(input, gameProcessed)
+					if input.KeyCode == Enum.KeyCode.M and gameProcessed == false then
+						ContainerFrame.Visible = not ContainerFrame.Visible
+					end
+				end)
+			end)
+		end)
+		local Config = {}
+		do
+    local function __seed(path, default)
+        local cur = Config
+        for i = 1, #path - 1 do
+            if type(cur[path[i]]) ~= "table" then
+                cur[path[i]] = { Value = false }
+            end
+            cur = cur[path[i]]
+        end
+        if type(cur[path[#path]]) ~= "table" then
+            cur[path[#path]] = { Value = (default ~= nil and default or false) }
+        end
+    end
+
+    __seed({ "Killaura", "HitChance" }, 100)
+    __seed({ "Killaura", "Exeptions", "MouseDown" })
+    __seed({ "Killaura", "Exeptions", "GuiClosed" })
+    __seed({ "Killaura", "Animations", "AlSploitHeartbeat" })
+    __seed({ "Killaura", "Animations", "AlSploitClassic" })
+    __seed({ "Killaura", "Animations", "AlSploitOld" })
+
+    __seed({ "ProjectileAimbot", "Targets", "Entities" })
+    __seed({ "ProjectileAimbot", "Targets", "Players" })
+    __seed({ "ProjectileAimbot", "WallCheck" })
+    __seed({ "ProjectileAimbot", "Angle" }, 360)
+    __seed({ "ProjectileAimbot", "Range" }, 300)
+
+    __seed({ "ProjectileAura", "Targets", "Entities" })
+    __seed({ "ProjectileAura", "Targets", "Players" })
+    __seed({ "ProjectileAura", "Projectiles", "Snowballs" })
+    __seed({ "ProjectileAura", "Projectiles", "Fireballs" })
+    __seed({ "ProjectileAura", "Projectiles", "Arrows" })
+
+    __seed({ "Autoclicker", "MouseDown" })
+    __seed({ "Autoclicker", "PlaceBlocks" })
+    __seed({ "Autoclicker", "LegitMode" })
+    __seed({ "Autoclicker", "Cps" }, 5)
+
+    __seed({ "AimAssist", "MouseDown" })
+    __seed({ "AimAssist", "LegitMode" })
+    __seed({ "AimAssist", "FaceEntities" })
+    __seed({ "AimAssist", "Range" }, 19)
+    __seed({ "AimAssist", "Angle" }, 360)
+    __seed({ "AimAssist", "Smoothness" }, 10)
+
+    __seed({ "InstantKill", "Method", "InfernalSaber" })
+    __seed({ "InstantKill", "Method", "SkyScythe" })
+    __seed({ "InstantKill", "Speed" }, 10)
+
+    __seed({ "Nuker", "MiningAnimation" })
+    __seed({ "Nuker", "MineLuckyBlocks" })
+    __seed({ "Nuker", "MineOres" })
+    __seed({ "Nuker", "Range" }, 30)
+
+    __seed({ "Scaffold", "LegitMode" })
+    __seed({ "Scaffold", "BlockVisualizer" })
+    __seed({ "Scaffold", "Expand" }, 2)
+
+    __seed({ "Velocity", "Horizontal" }, 0)
+    __seed({ "Velocity", "Vertical" }, 0)
+
+    __seed({ "Esp", "ShowTeamates" })
+    __seed({ "Esp", "ShowEnemies" })
+    __seed({ "Esp", "UseHighlight" })
+    __seed({ "Esp", "UseTeamatesColor" })
+    __seed({ "Esp", "UseEnemiesColor" })
+
+    __seed({ "Tracers", "ShowTeamates" })
+    __seed({ "Tracers", "ShowEnemies" })
+    __seed({ "Tracers", "UseTeamatesTeamColor" })
+    __seed({ "Tracers", "UseEnemiesTeamColor" })
+
+    __seed({ "CustomSky", "Sky", "WinterSky" })
+    __seed({ "CustomSky", "Sky", "GalaxySky" })
+
+    __seed({ "ChestStealer", "LegitMode" })
+    __seed({ "ChestStealer", "Speed" }, 4)
+    __seed({ "ChestStealer", "Range" }, 20)
+
+    __seed({ "AutoBuy", "Range" }, 30)
+    __seed({ "AutoKit", "Kits", "MetalDetector" })
+    __seed({ "AutoKit", "Kits", "Fortuna" })
+    __seed({ "AutoKit", "Kits", "Warden" })
+    __seed({ "AutoKit", "Kits", "Hannah" })
+    __seed({ "AutoKit", "Kits", "Gompy" })
+    __seed({ "AutoKit", "Kits", "Trinity" })
+    __seed({ "AutoKit", "Kits", "Miner" })
+
+    __seed({ "AntiStaff", "UnInject" })
+    __seed({ "AntiStaff", "Kick" })
+
+    __seed({ "TargetStrafe", "StrafeMode", "Normal" })
+    __seed({ "TargetStrafe", "StrafeMode", "1v1" })
+    __seed({ "TargetStrafe", "TargetEntities" })
+    __seed({ "TargetStrafe", "LegitMode" })
+    __seed({ "TargetStrafe", "JumpAutomatically" })
+    __seed({ "TargetStrafe", "Range" }, 18)
+        __seed({ "TargetHud", "Range" }, 18)
+    __seed({ "TargetHud", "StrokeColor" }, "0,0.6,1")
+    __seed({ "TargetHud", "MainColor" }, "0,0.6,1")
+    __seed({ "Cape", "CapeImage", "Halloween" }, true)
+    __seed({ "Cape", "CapeImage", "Egirl" }, false)
+    __seed({ "Indicators", "IndicatorWords", "AlSploit" }, true)
+    __seed({ "Indicators", "IndicatorWords", "Emoji" }, false)
+    __seed({ "Indicators", "IndicatorWords", "Toxic" }, false)
+    __seed({ "Indicators", "KeepDamageValues" }, false)
+    __seed({ "DeviceSpoofer", "Device", "PC" }, false)
+    __seed({ "DeviceSpoofer", "Device", "Mobile" }, true)
+    __seed({ "AntiVoid", "Transparency" }, 50)
+    __seed({ "AntiVoid", "Color" }, "0.28,0,1")
+    __seed({ "AuraEffect", "Color" }, "1,0.933333,0.188235")
+    __seed({ "Trail", "Rainbow" }, true)
+    __seed({ "Trail", "Length" }, 5)
+    __seed({ "Trail", "Width" }, 3)
+    __seed({ "Trail", "Color" }, "0.27451,0.054902,1")
+    __seed({ "Esp", "TeamatesColor" }, "0.27,0.05,1")
+    __seed({ "Esp", "EnemiesColor" }, "1,0,0")
+    __seed({ "Tracers", "TeamatesColor" }, "0.27,0.05,1")
+    __seed({ "Tracers", "EnemiesColor" }, "1,0,0")
+    __seed({ "Fly", "TPDown" }, true)
+    __seed({ "Fly", "FlyHud" }, true)
+    __seed({ "Fly", "FlyDownSpeed" }, 40)
+    __seed({ "Fly", "FlyUpSpeed" }, 40)
+    __seed({ "Fly", "FlyHudSliderColor" }, "0,0.6,1")
+    __seed({ "InfiniteFly", "FlyDownSpeed" }, 5)
+    __seed({ "InfiniteFly", "FlyUpSpeed" }, 5)
+    __seed({ "HighJump", "Height" }, 125)
+    __seed({ "Spider", "Speed" }, 60)
+    __seed({ "Fov", "Fov" }, 120)
+    __seed({ "FpsUnlocker", "NoFpsCap" }, true)
+    __seed({ "FpsUnlocker", "Fps" }, 360)
+    __seed({ "CustomHealthbar", "UIStrokeThickness" }, 1.6)
+    __seed({ "CustomHealthbar", "UIStrokeColor" }, "0.2,0,0.93")
+    __seed({ "CustomHealthbar", "CornerRadius" }, 40)
+    __seed({ "CustomHealthbar", "Rotation" }, 0)
+    __seed({ "CustomHealthbar", "Color1" }, "0.32,0,0.93")
+    __seed({ "CustomHealthbar", "Color2" }, "0,0.07,0.93")
+end
+		local GuiAccentColor = Color3.new(1, 1, 1)
+		local UnusedColor = Color3.new(1, 1, 1)
+		local GlobalLayoutOrder = 0
+		local UILib = {}
+		local writefile_ = writefile or function()
+			CreateNotification(3, "Error, unable to use WriteFile")
+		end
+		local isfile_ = isfile or function()
+			CreateNotification(3, "Error, unable to use IsFile")
+		end
+		local readfile_ = readfile or function()
+			CreateNotification(3, "Error, unable to use ReadFile")
+		end
+		local delfile_ = delfile or function()
+			CreateNotification(3, "Error, unable to use DeleteFile")
+		end
+		local getscriptbytecode_ = getscriptbytecode
+			or function()
+				CreateNotification(3, "Error, Unable To Use GetScriptByteCode")
+				return nil
+			end
+		local http_request_ = http and http.request or http_request or request or httprequest
+		local fireproximityprompt_ = fireproximityprompt
+			or function()
+				CreateNotification(3, "Error, unable to use FireProximityPrompt")
+			end
+		local queue_on_teleport_ = queue_on_teleport
+			or function()
+				CreateNotification(3, "Error, unable to use QueueOnTeleport")
+			end
+		local firesignal_ = firesignal or function()
+			CreateNotification(3, "Error, unable to use FireSignal")
+		end
+		local setfpscap_ = setfpscap or function()
+			CreateNotification(3, "Error, unable to use SetFpsCap")
+		end
+		local hookmetamethod_ = hookmetamethod
+			or function()
+				CreateNotification(3, "Error, unable to use HookMetaMethod")
+			end
+		local getcustomasset_ = getcustomasset
+			or function()
+				CreateNotification(3, "Error, unable to use GetCustomAsset")
+			end
+		local fontAssets2 = {
+			ProductSans = {
+				ProductSansRegular = game:HttpGet(
+					"https://github.com/AlSploit/AlSploit/raw/refs/heads/main/Bedwars/Assets/ProductSans/Product%20Sans%20Regular.ttf"
+				),
+				ProductSansBold = game:HttpGet(
+					"https://github.com/AlSploit/AlSploit/raw/refs/heads/main/Bedwars/Assets/ProductSans/Product%20Sans%20Bold.ttf"
+				),
+			},
+		}
+		local fontAssets = {
+			ProductSans = {
+				Regular = nil,
+				Bold = nil,
+			},
+		}
+		if getcustomasset_ and writefile_ then
+			for _k, _v in next, fontAssets2.ProductSans do
+				writefile_(_k .. ".ttf", _v)
+			end
+			writefile_(
+				"ProductSansFace.json",
+				HttpService:JSONEncode({
+					name = "ProductSans",
+					faces = {
+						{
+							name = "Regular",
+							weight = (58 + 342),
+							style = "normal",
+							assetId = getcustomasset_("ProductSansRegular.ttf"),
+						},
+						{
+							name = "Bold",
+							weight = (605 + 95),
+							style = "normal",
+							assetId = getcustomasset_("ProductSansBold.ttf"),
+						},
+					},
+				})
+			)
+			fontAssets = {
+				ProductSans = {
+					Regular = Font.new(getcustomasset_("ProductSansFace.json")),
+					Bold = Font.new(
+						getcustomasset_("ProductSansFace.json"),
+						Enum.FontWeight.Bold,
+						Enum.FontStyle.Normal
+					),
+				},
+			}
+		end
+		task.spawn(function()
+			if isfile_ and not isfile_("AlSploitConfiguration.json") and writefile_ then
+				local configJson = HttpService:JSONEncode(Config)
+				writefile_("AlSploitConfiguration.json", configJson)
+			end
+			if not isfile_ or not isfile_("AlSploitConfiguration.json") then
+				CreateNotification(3, "Saving Folder Not Found")
+			end
+		end)
+		task.spawn(function()
+			if writefile_ and isfile_("AlSploitConfiguration.json") and readfile_ then
+				local loadedConfig = HttpService:JSONDecode(readfile_("AlSploitConfiguration.json"))
+				if type(loadedConfig) == "table" then
+    for k, v in next, loadedConfig do
+        Config[k] = v
+    end
+end
+			end
+			if not readfile_ then
+				CreateNotification(3, "Unable To Load Settings")
+			end
+			task.spawn(function()
+				repeat
+					if isfile_ and isfile_("AlSploitConfiguration.json") and writefile_ then
+						local configJson = HttpService:JSONEncode(Config)
+						writefile_("AlSploitConfiguration.json", configJson)
+					end
+					task.wait(0.5)
+				until shared[SharedUninjectKey] == true
+			end)
+		end)
+		function UILib:CreateConfigManager()
+			local viewportSize = Camera.ViewportSize
+			local configUIScale = math.clamp(viewportSize.Y / (528 + 372), 0.65, 1)
+			if UserInputService.TouchEnabled and not UserInputService.MouseEnabled then
+				configUIScale = configUIScale * 0.9
+			end
+			local configManagerFrame = Instance.new("Frame")
+			local corner = Instance.new("UICorner")
+			configManagerFrame.Parent = AlSploitGui
+			configManagerFrame.Name = "ConfigManager"
+			configManagerFrame.BackgroundTransparency = 0.1
+			configManagerFrame.BackgroundColor3 = Color3.new(0.0784314, 0.0705882, 0.101961)
+			configManagerFrame.BorderSizePixel = 0
+			configManagerFrame.AnchorPoint = Vector2.new(0.5, 0.5)
+			configManagerFrame.Position = UDim2.new(0.198, 0, 0.7, 0)
+			configManagerFrame.Visible = false
+			configManagerFrame.Size = UDim2.new(((32 + 208) / viewportSize.X) * configUIScale, 0, ((125 + 215) / viewportSize.Y) * configUIScale, 0)
+			corner.Parent = configManagerFrame
+			corner.CornerRadius = UDim.new(0.04, 0)
+			local frame = Instance.new("Frame")
+			local corner2 = Instance.new("UICorner")
+			frame.Parent = configManagerFrame
+			frame.Name = "Background"
+			frame.BackgroundTransparency = 0.1
+			frame.BackgroundColor3 = Color3.new(0.0784314, 0.0705882, 0.101961)
+			frame.BorderSizePixel = 0
+			frame.Position = UDim2.new(0, 0, 0, 0)
+			frame.Size = UDim2.new(1, 0, 0.13)
+			corner2.Parent = frame
+			corner2.CornerRadius = UDim.new(0.2, 0)
+			local imageLabel = Instance.new("TextLabel")
+			imageLabel.Parent = frame
+			imageLabel.Name = "Title"
+			imageLabel.BackgroundTransparency = 1
+			imageLabel.TextXAlignment = Enum.TextXAlignment.Left
+			imageLabel.TextColor3 = Color3.new(1, 1, 1)
+			imageLabel.TextColor3 = Color3.new(1, 1, 1)
+			imageLabel.TextScaled = true
+			imageLabel.Position = UDim2.new(0.0583, 0, 0.3, 0)
+			imageLabel.Size = UDim2.new(0.75, 0, 0.35, 0)
+			if fontAssets.ProductSans.Bold then
+				imageLabel.FontFace = fontAssets.ProductSans.Bold
+			else
+				imageLabel.Font = Enum.Font.GothamBold
+			end
+			imageLabel.Text = "Config Manager"
+			task.spawn(function()
+				local dragStartPos = UDim2.new()
+				local configDragging = false
+				local dragTargetInput = nil
+				frame.InputBegan:Connect(function(input)
+					if
+						input.UserInputType == Enum.UserInputType.MouseButton1
+						or input.UserInputType == Enum.UserInputType.Touch
+					then
+						dragStartPos = configManagerFrame.Position
+						configDragging = true
+						dragTargetInput = input
+						input.Changed:Connect(function()
+							if input.UserInputState == Enum.UserInputState.End then
+								configDragging = false
+							end
+						end)
+					end
+				end)
+				UserInputService.InputChanged:Connect(function(input)
+					if
+						configDragging
+						and (
+							input.UserInputType == Enum.UserInputType.MouseMovement
+							or input.UserInputType == Enum.UserInputType.Touch
+						)
+					then
+						local dragDelta = (input.Position - dragTargetInput.Position)
+						configManagerFrame.Position = UDim2.new(
+							dragStartPos.X.Scale,
+							dragStartPos.X.Offset + dragDelta.X,
+							dragStartPos.Y.Scale,
+							dragStartPos.Y.Offset + dragDelta.Y
+						)
+					end
+				end)
+			end)
+			local configContainer = Instance.new("Frame")
+			configContainer.Parent = configManagerFrame
+			configContainer.Name = "Container"
+			configContainer.BackgroundTransparency = 1
+			configContainer.BorderSizePixel = 0
+			configContainer.Position = UDim2.new(0, 0, 0.12, 0)
+			configContainer.Size = UDim2.new(1, 0, 0.88, 0)
+			local configScroller = Instance.new("ScrollingFrame")
+			configScroller.Parent = configContainer
+			configScroller.BackgroundTransparency = 1
+			configScroller.ScrollBarImageColor3 = Color3.new(0.54902, 0.313725, 1)
+			configScroller.AutomaticCanvasSize = Enum.AutomaticSize.Y
+			configScroller.ScrollBarThickness = (UserInputService.KeyboardEnabled and 0 or 3)
+			configScroller.BorderSizePixel = 0
+			configScroller.CanvasSize = UDim2.new(0, 0, 0, 0)
+			configScroller.Size = UDim2.new(1, 0, 1, 0)
+			local listLayout = Instance.new("UIListLayout")
+			listLayout.Parent = configScroller
+			listLayout.SortOrder = Enum.SortOrder.LayoutOrder
+			listLayout.Padding = UDim.new(0, 0)
+			return configManagerFrame, configScroller
+		end
+		function UILib:CreateConfig(configManagerFrame, moduleName, Description, _k, OnToggleCallback)
+			local configEntry = Instance.new("TextButton")
+			local gearIcon = Instance.new("ImageLabel")
+			local configNameLabel = Instance.new("TextLabel")
+			local dropdownButton = Instance.new("ImageButton")
+			local descriptionFrame = Instance.new("Frame")
+			local descriptionText = Instance.new("TextLabel")
+			local configExpanded = false
+			local function toggleState()
+				configExpanded = not configExpanded
+				if configExpanded == true then
+					configEntry.BackgroundColor3 = Color3.new(0.458824, 0.207843, 1)
+					CreateNotification(2, "Toggled " .. moduleName .. " On")
+					CreateNotification(3, "Please UnInject And Execute AlSploit To Apply Config")
+					OnToggleCallback(true)
+				end
+				if configExpanded == false then
+					configEntry.BackgroundColor3 = Color3.new(0.0862745, 0.0784314, 0.117647)
+					CreateNotification(2, "Toggled " .. moduleName .. " Off")
+					CreateNotification(3, "Please UnInject And Execute AlSploit To Apply Config")
+					OnToggleCallback(false)
+				end
+			end
+			configEntry.Parent = configManagerFrame
+			configEntry.Name = moduleName
+			configEntry.BackgroundColor3 = Color3.new(0.117647, 0.105882, 0.14902)
+			configEntry.BorderSizePixel = 0
+			configEntry.AutoButtonColor = false
+			configEntry.LayoutOrder = _k * 2
+			configEntry.Size = UDim2.new(1, 0, 0.127, 0)
+			configEntry.Text = ""
+			gearIcon.Parent = configEntry
+			gearIcon.Name = "GearIcon"
+			gearIcon.BackgroundTransparency = 1
+			gearIcon.ImageColor3 = Color3.new(0.54902, 0.509804, 0.627451)
+			gearIcon.Position = UDim2.new(0.05, 0, 0.5, 0)
+			gearIcon.AnchorPoint = Vector2.new(0, 0.5)
+			gearIcon.ScaleType = Enum.ScaleType.Fit
+			gearIcon.Image = "rbxassetid://6031280882"
+			gearIcon.Size = UDim2.new(0.08, 0, 0.45, 0)
+			configNameLabel.Parent = configEntry
+			configNameLabel.Name = "ConfigName"
+			configNameLabel.BackgroundTransparency = 1
+			configNameLabel.TextXAlignment = Enum.TextXAlignment.Left
+			configNameLabel.AnchorPoint = Vector2.new(0, 0.5)
+			configNameLabel.TextColor3 = Color3.new(1, 1, 1)
+			configNameLabel.TextScaled = true
+			configNameLabel.Position = UDim2.new(0.175, 0, 0.5, 0)
+			configNameLabel.Size = UDim2.new(0.6, 0, 0.4, 0)
+			configNameLabel.Text = moduleName
+			if fontAssets.ProductSans.Bold then
+				configNameLabel.FontFace = fontAssets.ProductSans.Regular
+			else
+				configNameLabel.Font = Enum.Font.GothamMedium
+			end
+			dropdownButton.Parent = configEntry
+			dropdownButton.Name = "DropdownButton"
+			dropdownButton.BackgroundTransparency = 1
+			dropdownButton.BorderSizePixel = 0
+			dropdownButton.AutoButtonColor = false
+			dropdownButton.AnchorPoint = Vector2.new(1, 0.5)
+			dropdownButton.ScaleType = Enum.ScaleType.Fit
+			dropdownButton.Position = UDim2.new(0.93, 0, 0.5, 0)
+			dropdownButton.Image = "rbxassetid://105562103695155"
+			dropdownButton.Size = UDim2.new(0.07, 0, 0.7, 0)
+			task.spawn(function()
+				local toggleState = false
+				local activeTween
+				dropdownButton.Activated:Connect(function()
+					toggleState = not toggleState
+					if activeTween then
+						activeTween:Destroy()
+					end
+					if toggleState == true then
+						local tweenInfo = TweenInfo.new(0.2, Enum.EasingStyle.Linear, Enum.EasingDirection.In, 0, false, 0)
+						local rotationTween = TweenService:Create(dropdownButton, tweenInfo, { Rotation = (25 + 65) })
+						activeTween = rotationTween:Play()
+					end
+					if toggleState == false then
+						local tweenInfo = TweenInfo.new(0.2, Enum.EasingStyle.Linear, Enum.EasingDirection.In, 0, false, 0)
+						local rotationTween = TweenService:Create(dropdownButton, tweenInfo, { Rotation = 0 })
+						activeTween = rotationTween:Play()
+					end
+				end)
+			end)
+			descriptionFrame.Parent = configManagerFrame
+			descriptionFrame.Name = "DescriptionFrame"
+			descriptionFrame.BackgroundColor3 = Color3.new(0.0862745, 0.0784314, 0.117647)
+			descriptionFrame.BorderSizePixel = 0
+			descriptionFrame.LayoutOrder = _k * 2 + 1
+			descriptionFrame.Size = UDim2.new(1, 0, 0, 0)
+			descriptionText.Parent = descriptionFrame
+			descriptionText.Name = "DescriptionText"
+			descriptionText.BackgroundTransparency = 1
+			descriptionText.TextScaled = true
+			descriptionText.TextColor3 = Color3.new(1, 1, 1)
+			descriptionText.Visible = false
+			if fontAssets.ProductSans.Bold then
+				descriptionText.FontFace = fontAssets.ProductSans.Regular
+			else
+				descriptionText.Font = Enum.Font.GothamBold
+			end
+			descriptionText.Position = UDim2.new(0.05, 0, 0.05, 0)
+			descriptionText.Text = Description or "No description."
+			descriptionText.Size = UDim2.new(0.9, 0, 0.9, 0)
+			task.spawn(function()
+				dropdownButton.MouseButton1Click:Connect(function()
+					local tweenInfo = TweenInfo.new(0.15, Enum.EasingStyle.Linear, Enum.EasingDirection.InOut, 0, false, 0)
+					if descriptionFrame.Size.Y.Scale == 0 then
+						descriptionText.Visible = true
+						local expandTween = TweenService:Create(descriptionFrame, tweenInfo, { Size = UDim2.new(1, 0, 0.1, 0) })
+						expandTween:Play()
+					else
+						local expandTween = TweenService:Create(descriptionFrame, tweenInfo, { Size = UDim2.new(0, 0, 0, 0) })
+						expandTween:Play()
+						descriptionText.Visible = false
+					end
+				end)
+			end)
+			task.spawn(function()
+				configEntry.Activated:Connect(function()
+					toggleState()
+				end)
+			end)
+		end
+task.spawn(function()
+    local configsJsonText = game:HttpGet("https://alsploit.bedwars.workers.dev/Configs.json")
+    local configsJson = game.HttpService:JSONDecode(configsJsonText)
+    local configManagerFrame, configScroller = UILib:CreateConfigManager()
+    task.spawn(function()
+        repeat
+            task.wait()
+            configManagerFrame.Visible = ContainerFrame.Visible
+        until shared[SharedUninjectKey] == true
+    end)
+    for _k, _v in next, configsJson do
+        UILib:CreateConfig(configScroller, _v.Name, _v.Description, _k, function(configToggleState)
+            if configToggleState == true then
+                local loaded = _v.AlSploitConfiguration
+                if type(loaded) == "table" then
+                    for k, v in next, loaded do
+                        Config[k] = v
+                    end
+                end
+                if isfile_ and isfile_("AlSploitConfiguration.json") and writefile_ then
+                    local configJson = HttpService:JSONEncode(Config)
+                    writefile_("AlSploitConfiguration.json", configJson)
+                end
+            end
+        end)
+    end
+end)
+		function UILib:CreateTab(moduleName, IconID, IconSize, IconPosition)
+			local currentInfo = nil
+			local tabFrame = Instance.new("Frame")
+			local corner = Instance.new("UICorner")
+			local tabCornerFix = Instance.new("ImageLabel")
+			local moduleContainer = Instance.new("ScrollingFrame")
+			local listLayout = Instance.new("UIListLayout")
+			local tabIcon = Instance.new("ImageLabel")
+			local imageLabel = Instance.new("TextLabel")
+			local tabPadding2 = Instance.new("UIPadding")
+			tabFrame.Parent = ContainerFrame
+			tabFrame.Name = "Tab"
+			tabFrame.BackgroundTransparency = 1
+			tabFrame.BorderSizePixel = 0
+			tabFrame.Position = UDim2.new(0.434, 0, 0, 0)
+			tabFrame.Size = UDim2.new(0.122, 0, 0.049, 0)
+			corner.CornerRadius = UDim.new(0.2, 0)
+			corner.Parent = tabFrame
+			tabCornerFix.Parent = tabFrame
+			tabCornerFix.Name = "CornerFix"
+			tabCornerFix.BackgroundTransparency = 1
+			tabCornerFix.ImageTransparency = 0.1
+			tabCornerFix.BorderSizePixel = 0
+			tabCornerFix.Position = UDim2.new(-0.152, 0, -0.390, 0)
+			tabCornerFix.Image = "rbxassetid://84860993868196"
+			tabCornerFix.Size = UDim2.new(1.304, 0, 2.035, 0)
+			moduleContainer.Parent = tabFrame
+			moduleContainer.Name = "ModuleContainer"
+			moduleContainer.BackgroundTransparency = 1
+			moduleContainer.ScrollBarThickness = (UserInputService.KeyboardEnabled and 0 or 3)
+			moduleContainer.BorderSizePixel = 0
+			moduleContainer.CanvasSize = UDim2.new(0, 0, (5 + 25), 0)
+			moduleContainer.Position = UDim2.new(0, 0, 1, 0)
+			moduleContainer.Size = UDim2.new(1, 0, 21.429, 0)
+			listLayout.Parent = moduleContainer
+			listLayout.Name = "UIListLayout"
+			listLayout.HorizontalAlignment = Enum.HorizontalAlignment.Center
+			listLayout.FillDirection = Enum.FillDirection.Vertical
+			listLayout.SortOrder = Enum.SortOrder.LayoutOrder
+			tabIcon.Parent = tabFrame
+			tabIcon.Name = "Icon"
+			tabIcon.BackgroundTransparency = 1
+			tabIcon.BorderSizePixel = 0
+			tabIcon.Position = IconPosition
+			tabIcon.Image = IconID
+			tabIcon.Size = IconSize
+			imageLabel.Parent = tabFrame
+			imageLabel.Name = "Title"
+			imageLabel.BackgroundTransparency = 1
+			imageLabel.BorderSizePixel = 0
+			imageLabel.TextXAlignment = Enum.TextXAlignment.Left
+			imageLabel.TextColor3 = Color3.new(1, 1, 1)
+			imageLabel.TextScaled = true
+			imageLabel.Position = UDim2.new(-0.070, 0, 0.45, 0)
+			if fontAssets.ProductSans.Bold then
+				imageLabel.FontFace = fontAssets.ProductSans.Bold
+			else
+				imageLabel.Font = Enum.Font.GothamBold
+			end
+			imageLabel.Size = UDim2.new(0.992, 0, 0.375, 0)
+			imageLabel.Text = moduleName
+			tabPadding2.Parent = imageLabel
+			tabPadding2.Name = "UIPadding_0"
+			tabPadding2.PaddingLeft = UDim.new(0, (15 + 15))
+			local toggleLib = {}
+			function toggleLib:CreateToggle(Information)
+				local moduleName = Information.Name
+				currentInfo = moduleName
+				local OnToggleCallback = Information.Function
+				local hoverText = Information.HoverText
+				local toggleButton = Instance.new("TextButton")
+				local frame = Instance.new("Frame")
+				local toggleGradient = Instance.new("UIGradient")
+				local dropdownButton = Instance.new("ImageButton")
+				local moduleInfo = Instance.new("TextLabel")
+				local corner2 = Instance.new("UICorner")
+				local textLimit3 = Instance.new("UITextSizeConstraint")
+				local moduleLabel = Instance.new("TextLabel")
+				local togglePadding = Instance.new("UIPadding")
+				local textSizeLimitGlobal = Instance.new("UITextSizeConstraint")
+				local layoutOrder = 0
+				local layoutOrder = 0
+				if type(Config[moduleName]) ~= "table" then
+    				Config[moduleName] = { Value = (Information.DefaultValue ~= nil and Information.DefaultValue or false) }
+				elseif Config[moduleName].Value == nil then
+    				Config[moduleName].Value = (Information.DefaultValue ~= nil and Information.DefaultValue or false)
+				end
+				local function updateToggleGradient()
+					local accentHue2 = select(1, GuiAccentColor:ToHSV())
+					local accentSaturation = 0.458824
+					local accentValue = 0.572549
+					local gradientHue2 = (accentHue2 + (4 + 28) / (259 + 101)) % 1
+					local gradientSaturation = (6 + 188) / (181 + 74)
+					local gradientValue2 = (163 + 13) / (247 + 8)
+					local gradientStartColor = Color3.fromHSV(accentHue2, accentSaturation, accentValue)
+					local gradientEndColor = Color3.fromHSV(gradientHue2, gradientSaturation, gradientValue2)
+					toggleGradient.Color = ColorSequence.new({
+						ColorSequenceKeypoint.new(0, gradientStartColor),
+						ColorSequenceKeypoint.new(1, gradientEndColor),
+					})
+				end
+				local function toggleState(Start)
+					if Start == false then
+						Config[moduleName].Value = not Config[moduleName].Value
+					end
+					if Config[moduleName].Value == true then
+						frame.BackgroundColor3 = Color3.new(1, 1, 1)
+						moduleLabel.TextColor3 = Color3.new(1, 1, 1)
+						toggleGradient.Enabled = true
+						task.spawn(function()
+							if Start == true then
+								task.wait(0.5)
+								OnToggleCallback()
+							end
+						end)
+						task.spawn(function()
+							if Start == false then
+								OnToggleCallback()
+							end
+						end)
+					end
+					if Config[moduleName].Value == false then
+						frame.BackgroundColor3 = Color3.new(0.0862745, 0.0862745, 0.0862745)
+						moduleLabel.TextColor3 = Color3.new(0.854902, 0.854902, 0.854902)
+						toggleGradient.Enabled = false
+						task.spawn(function()
+							if Start == true then
+								task.wait(0.5)
+								OnToggleCallback()
+							end
+						end)
+						task.spawn(function()
+							if Start == false then
+								OnToggleCallback()
+							end
+						end)
+					end
+				end
+				toggleButton.Parent = moduleContainer
+				toggleButton.Name = "Toggle"
+				-- toggleButton.BackgroundTransparency = 1
+				toggleButton.TextTransparency = 1
+				toggleButton.AutoButtonColor = false
+				toggleButton.BorderSizePixel = 0
+				toggleButton.Size = UDim2.new(1, (9 + 1), 0.027, 0)
+				toggleButton.LayoutOrder = GlobalLayoutOrder
+				GlobalLayoutOrder = (GlobalLayoutOrder + (19 + 31))
+				layoutOrder = (GlobalLayoutOrder - (39 + 10))
+				frame.Parent = toggleButton
+				frame.Name = "Background"
+				frame.BackgroundTransparency = 0.1
+				frame.BorderSizePixel = 0
+				frame.Position = UDim2.new(0.024, 0, 0, 0)
+				frame.Size = UDim2.new(0.952, 0, 1, 0)
+				toggleGradient.Parent = frame
+				toggleGradient.Name = "UIGradient_0"
+				toggleGradient.Color = ColorSequence.new({
+					ColorSequenceKeypoint.new(0, Color3.new(0.309804, 0.572549, 0.552941)),
+					ColorSequenceKeypoint.new(1, Color3.new(0.164706, 0.447059, 0.690196)),
+				})
+				togglePadding.Parent = toggleButton
+				togglePadding.Name = "UIPadding"
+				togglePadding.PaddingLeft = UDim.new(0, (9 + 6))
+				textLimit3.Parent = moduleInfo
+				textLimit3.Name = "UITextSizeConstraint_2"
+				textLimit3.MaxTextSize = (5 + 6)
+				dropdownButton.Parent = toggleButton
+				dropdownButton.Name = "DropdownButton"
+				dropdownButton.BackgroundTransparency = 1
+				dropdownButton.BorderSizePixel = 0
+				dropdownButton.Position = UDim2.new(0.822, 0, 0.176, 0)
+				dropdownButton.Rotation = 0
+				dropdownButton.Image = "rbxassetid://105562103695155"
+				dropdownButton.Size = UDim2.new(0.080, 0, 0.5, 0)
+				moduleInfo.Parent = AlSploitGui
+				moduleInfo.Name = "ModuleInformation"
+				moduleInfo.BackgroundColor3 = Color3.new(0.101961, 0.101961, 0.101961)
+				moduleInfo.BorderSizePixel = 0
+				moduleInfo.TextColor3 = Color3.new(1, 1, 1)
+				moduleInfo.TextScaled = true
+				moduleInfo.TextSize = (7 + 4)
+				moduleInfo.Visible = false
+				moduleInfo.ZIndex = 5
+				moduleInfo.Size = UDim2.new(1.199, 0, 0.32, 0)
+				if fontAssets.ProductSans.Bold then
+					moduleInfo.FontFace = fontAssets.ProductSans.Bold
+				else
+					moduleInfo.Font = Enum.Font.GothamBold
+				end
+				moduleInfo.Text = hoverText
+				local textSizeResult = TextService:GetTextSize(
+					hoverText,
+					(4 + 7),
+					Enum.Font.GothamBold,
+					Vector2.new((13709 + 86291), (32935 + 67065))
+				)
+				moduleInfo.Size = UDim2.new(0, (textSizeResult.X + (7 + 8)), 0, (textSizeResult.Y + 4))
+				corner2.Parent = moduleInfo
+				corner2.Name = "UICorner_2"
+				corner2.CornerRadius = UDim.new(0.4, 0)
+				textLimit3.Parent = moduleInfo
+				textLimit3.Name = "UITextSizeConstraint_3"
+				textLimit3.MaxTextSize = (3 + 8)
+				moduleLabel.Parent = toggleButton
+				moduleLabel.Name = "ModuleName"
+				moduleLabel.BackgroundTransparency = 1
+				moduleLabel.BorderSizePixel = 0
+				moduleLabel.TextXAlignment = Enum.TextXAlignment.Left
+				moduleLabel.TextColor3 = Color3.new(1, 1, 1)
+				moduleLabel.TextScaled = true
+				moduleLabel.Position = UDim2.new(0.028, 0, 0, 0)
+				moduleLabel.Size = UDim2.new(0.948, 0, 1, 0)
+				moduleLabel.Text = moduleName
+				if fontAssets.ProductSans.Bold then
+					moduleLabel.FontFace = fontAssets.ProductSans.Bold
+				else
+					moduleLabel.Font = Enum.Font.GothamBold
+				end
+				togglePadding.Parent = moduleLabel
+				togglePadding.PaddingLeft = UDim.new(0, (6 + 9))
+				textSizeLimitGlobal.Parent = moduleLabel
+				textSizeLimitGlobal.Name = "UITextSizeConstraint_3"
+				textSizeLimitGlobal.MaxTextSize = (1 + 12)
+				task.spawn(function()
+					local toggleState = false
+					local activeTween
+					dropdownButton.Activated:Connect(function()
+						toggleState = not toggleState
+						if activeTween then
+							activeTween:Destroy()
+						end
+						if toggleState == true then
+							local tweenInfo =
+								TweenInfo.new(0.2, Enum.EasingStyle.Linear, Enum.EasingDirection.In, 0, false, 0)
+							local rotationTween = TweenService:Create(dropdownButton, tweenInfo, { Rotation = (31 + 59) })
+							activeTween = rotationTween:Play()
+						end
+						if toggleState == false then
+							local tweenInfo =
+								TweenInfo.new(0.2, Enum.EasingStyle.Linear, Enum.EasingDirection.In, 0, false, 0)
+							local rotationTween = TweenService:Create(dropdownButton, tweenInfo, { Rotation = 0 })
+							activeTween = rotationTween:Play()
+						end
+					end)
+				end)
+				task.spawn(function()
+					updateToggleGradient()
+					toggleState(true)
+				end)
+				task.spawn(function()
+					ChangeGuiColorEvent.Event:Connect(function()
+						updateToggleGradient()
+					end)
+				end)
+				task.spawn(function()
+					toggleButton.Activated:Connect(function()
+						toggleState(false)
+					end)
+					ToggleToggleFunction.Event:Connect(function(toggledName)
+						if toggledName == moduleName then
+							toggleState(false)
+						end
+					end)
+				end)
+				task.spawn(function()
+					task.wait(1)
+					if currentInfo == moduleName then
+						local corner = Instance.new("UICorner")
+						corner.Parent = frame
+						corner.BottomRightRadius = UDim.new(0.2, 0)
+						corner.BottomLeftRadius = UDim.new(0.2, 0)
+						corner.TopRightRadius = UDim.new(0, 0)
+						corner.TopLeftRadius = UDim.new(0, 0)
+					end
+				end)
+				task.spawn(function()
+					local isHovering = false
+					toggleButton.MouseLeave:Connect(function()
+						moduleInfo.Visible = false
+						isHovering = false
+					end)
+					toggleButton.MouseEnter:Connect(function()
+						moduleInfo.Visible = true
+						isHovering = true
+					end)
+					Mouse.Move:Connect(function()
+						if isHovering == true then
+							local mouseLocation = UserInputService:GetMouseLocation()
+							moduleInfo.Position = UDim2.new(0, mouseLocation.X, 0, mouseLocation.Y - (4 + 6))
+						end
+					end)
+				end)
+				local subLib = {}
+				function subLib:CreateToggle(configInfo)
+					local defaultValue = configInfo.DefaultValue
+					local var318 = configInfo.Function
+					local parentModule = moduleName
+					local moduleName = configInfo.Name
+					local miniToggleFrame = Instance.new("TextLabel")
+					local uiPadding = Instance.new("UIPadding")
+					local textSizeLimit = Instance.new("UITextSizeConstraint")
+					local toggleContainer = Instance.new("Frame")
+					local uiCorner = Instance.new("UICorner")
+					local uiGradient = Instance.new("UIGradient")
+					local toggleButton = Instance.new("TextButton")
+					local blatantBtnCorner = Instance.new("UICorner")
+					local textLimit = Instance.new("UITextSizeConstraint")
+					if type(Config[parentModule]) ~= "table" then
+    					Config[parentModule] = { Value = false }
+					end
+					if type(Config[parentModule][moduleName]) ~= "table" then
+    					Config[parentModule][moduleName] = { Value = defaultValue }
+					end
+					local function toggleState(Start)
+						if Start == false then
+							Config[parentModule][moduleName].Value = not Config[parentModule][moduleName].Value
+						end
+						if Config[parentModule][moduleName].Value == true then
+							uiGradient.Color = ColorSequence.new({
+								ColorSequenceKeypoint.new(0.00, Color3.new(0.564706, 0.0313725, 1)),
+								ColorSequenceKeypoint.new(1.00, Color3.new(0.392157, 0.0431373, 1)),
+							})
+							local tweenInfo =
+								TweenInfo.new(0.35, Enum.EasingStyle.Quart, Enum.EasingDirection.InOut, 0, false, 0)
+							local slideTween =
+								TweenService:Create(toggleButton, tweenInfo, { Position = UDim2.new(0.06, 0, 0.1, 0) })
+							slideTween:Play()
+							var318()
+						end
+						if Config[parentModule][moduleName].Value == false then
+							uiGradient.Color = ColorSequence.new({
+								ColorSequenceKeypoint.new(0.00, Color3.new(0.133333, 0.133333, 0.1333337)),
+								ColorSequenceKeypoint.new(1.00, Color3.new(0.133333, 0.133333, 0.1333337)),
+							})
+							local tweenInfo =
+								TweenInfo.new(0.35, Enum.EasingStyle.Quart, Enum.EasingDirection.InOut, 0, false, 0)
+							local slideTween =
+								TweenService:Create(toggleButton, tweenInfo, { Position = UDim2.new(0.46, 0, 0.1, 0) })
+							slideTween:Play()
+							var318()
+						end
+					end
+					miniToggleFrame.Parent = moduleContainer
+					miniToggleFrame.Name = "MiniToggle"
+					miniToggleFrame.BackgroundTransparency = 0.15
+					miniToggleFrame.BackgroundColor3 = Color3.new(0, 0, 0)
+					miniToggleFrame.BorderSizePixel = 0
+					miniToggleFrame.TextXAlignment = Enum.TextXAlignment.Left
+					miniToggleFrame.TextColor3 = Color3.new(1, 1, 1)
+					miniToggleFrame.TextScaled = true
+					miniToggleFrame.TextSize = (1 + 10)
+					miniToggleFrame.Visible = false
+					miniToggleFrame.Size = UDim2.new(1, 0, 0.03, 0)
+					miniToggleFrame.Font = Enum.Font.GothamBold
+					miniToggleFrame.Text = moduleName
+					miniToggleFrame.LayoutOrder = layoutOrder
+					layoutOrder = (layoutOrder + 1)
+					uiPadding.Parent = miniToggleFrame
+					uiPadding.Name = "UIPadding_2"
+					uiPadding.PaddingLeft = UDim.new(0, (1 + 14))
+					textSizeLimit.Parent = miniToggleFrame
+					textSizeLimit.Name = "UITextSizeConstraint_4"
+					textSizeLimit.MaxTextSize = (8 + 3)
+					toggleContainer.Parent = miniToggleFrame
+					toggleContainer.Name = "ToggleContainer"
+					toggleContainer.BackgroundColor3 = Color3.new(1, 1, 1)
+					toggleContainer.BorderSizePixel = 0
+					toggleContainer.BorderColor3 = Color3.new(0, 0, 0)
+					toggleContainer.Position = UDim2.new(0.785, 0, 0.232, 0)
+					toggleContainer.Size = UDim2.new(0.163, 0, 0.497, 0)
+					uiCorner.Parent = toggleContainer
+					uiCorner.Name = "UICorner_3"
+					uiCorner.CornerRadius = UDim.new(1, 0)
+					uiGradient.Parent = toggleContainer
+					uiGradient.Name = "UIGradient"
+					uiGradient.Rotation = (12 + 33)
+					uiGradient.Color = (
+						Config[parentModule][moduleName].Value == true
+							and ColorSequence.new({
+								ColorSequenceKeypoint.new(0.00, Color3.new(0.564706, 0.0313725, 1)),
+								ColorSequenceKeypoint.new(1.00, Color3.new(0.392157, 0.0431373, 1)),
+							})
+						or ColorSequence.new({
+							ColorSequenceKeypoint.new(0.00, Color3.new(0.133333, 0.133333, 0.1333337)),
+							ColorSequenceKeypoint.new(1.00, Color3.new(0.133333, 0.133333, 0.1333337)),
+						})
+					)
+					toggleButton.Parent = toggleContainer
+					toggleButton.Name = "Toggle"
+					-- toggleButton.BackgroundColor3 = Color3.new(0, 0, 0)
+					toggleButton.AutoButtonColor = false
+					toggleButton.BorderSizePixel = 0
+					toggleButton.TextScaled = true
+					toggleButton.TextSize = (11 + 3)
+					toggleButton.Position = UDim2.new(0.040, 0, 0.100, 0)
+					toggleButton.Size = UDim2.new(0.500, 0, 0.800, 0)
+					toggleButton.Font = Enum.Font.GothamBold
+					toggleButton.Text = ""
+					blatantBtnCorner.Parent = toggleButton
+					blatantBtnCorner.Name = "UICorner_4"
+					blatantBtnCorner.CornerRadius = UDim.new(1, 0)
+					textLimit.Parent = toggleButton
+					textLimit.MaxTextSize = (11 + 3)
+					task.spawn(function()
+						toggleState(true)
+					end)
+					task.spawn(function()
+						toggleButton.Activated:Connect(function()
+							toggleState(false)
+						end)
+					end)
+					task.spawn(function()
+						dropdownButton.Activated:Connect(function()
+							miniToggleFrame.Visible = not miniToggleFrame.Visible
+						end)
+					end)
+				end
+				function subLib:CreateKeybind()
+					local keybindButton = Instance.new("TextButton")
+					local textSizeLimit = Instance.new("UITextSizeConstraint")
+					local uiPadding = Instance.new("UIPadding")
+					local waitingForKeybind = false
+					local keybindToggled = false
+					if type(Config[moduleName]) ~= "table" then
+    					Config[moduleName] = { Value = false }
+					end
+					if Config[moduleName].Keybind == nil then
+    					Config[moduleName].Keybind = "..."
+					end
+					local function toggleState(Keybind)
+						Config[moduleName].Keybind = Keybind
+						keybindButton.Text = "KeyBind: " .. Keybind
+					end
+					keybindButton.Parent = moduleContainer
+					keybindButton.Name = "KeyBind"
+					keybindButton.BackgroundTransparency = 0.15
+					keybindButton.BackgroundColor3 = Color3.new(0, 0, 0)
+					keybindButton.AutoButtonColor = false
+					keybindButton.BorderSizePixel = 0
+					keybindButton.TextXAlignment = Enum.TextXAlignment.Left
+					keybindButton.TextColor3 = Color3.new((232 + 23), (147 + 108), (195 + 60))
+					keybindButton.TextScaled = true
+					keybindButton.TextSize = (9 + 2)
+					keybindButton.Position = UDim2.new(0, 0, 0.082, 0)
+					keybindButton.Visible = false
+					keybindButton.Size = UDim2.new(1, 0, 0.025, 0)
+					keybindButton.Font = Enum.Font.GothamBold
+					keybindButton.Text = (
+						Config[moduleName].Keybind == "..." and "KeyBind: " or "KeyBind: " .. Config[moduleName].Keybind
+					)
+					keybindButton.LayoutOrder = layoutOrder
+					layoutOrder = (layoutOrder + 1)
+					textSizeLimit.Parent = keybindButton
+					textSizeLimit.Name = "ITextSizeConstraint_4"
+					textSizeLimit.MaxTextSize = (8 + 3)
+					uiPadding.Parent = keybindButton
+					uiPadding.Name = "UIPadding_2"
+					uiPadding.PaddingLeft = UDim.new(0, (7 + 8))
+					task.spawn(function()
+						keybindButton.Activated:Connect(function()
+							keybindToggled = not keybindToggled
+							if waitingForKeybind == false and keybindToggled == true then
+								keybindButton.Text = "KeyBind: ..."
+								waitingForKeybind = true
+							end
+							if keybindToggled == false then
+								Config[moduleName].Keybind = "..."
+								keybindButton.Text = "KeyBind: "
+								waitingForKeybind = false
+							end
+						end)
+					end)
+task.spawn(function()
+    UserInputService.InputBegan:Connect(function(input)
+        pcall(function()
+        local __kbCfg = Config[moduleName]
+        if type(__kbCfg) ~= "table" then return end
+
+        if
+            waitingForKeybind == false
+            and not UserInputService:GetFocusedTextBox()
+            and __kbCfg.Keybind == input.KeyCode.Name
+        then
+            pcall(function()
+                local __bg = toggleButton and toggleButton:FindFirstChild("Background")
+                if __bg and __bg:IsA("GuiObject") then
+                    __bg.BackgroundColor3 = Color3.new(1, 1, 1)
+                    local __grad = __bg:FindFirstChild("UIGradient_0")
+                    if __grad then __grad.Enabled = true end
+				end
+            end)
+            if toggleButton and toggleButton:FindFirstChild("ModuleName") then
+                toggleButton.ModuleName.TextColor3 = Color3.new(1, 1, 1)
+            end
+            if __kbCfg.Value == false then
+pcall(function()
+    local __bg = toggleButton and toggleButton:FindFirstChild("Background")
+    if __bg and __bg:IsA("GuiObject") then
+        __bg.BackgroundColor3 = Color3.new(0.0862745, 0.0862745, 0.0862745)
+        local __grad = __bg:FindFirstChild("UIGradient_0")
+        if __grad then __grad.Enabled = false end
+    end
+end)
+if toggleButton and toggleButton:FindFirstChild("ModuleName") then
+    toggleButton.ModuleName.TextColor3 = Color3.new(0.854902, 0.854902, 0.854902)
+end
+CreateNotification(3, moduleName .. " Has Been Toggled On")
+            end
+            __kbCfg.Value = not __kbCfg.Value
+            OnToggleCallback()
+        end
+
+        if waitingForKeybind == true and UserInputService.KeyboardEnabled == true then
+            if input.UserInputType == Enum.UserInputType.Keyboard then
+                waitingForKeybind = false
+                keybindToggled = false
+                toggleState(input.KeyCode.Name)
+            end
+        else
+            if waitingForKeybind == true and UserInputService.KeyboardEnabled == false then
+                KeybindConfirmFrame.Visible = true
+                task.spawn(function()
+                    local mobileBtnConn = {}
+                    mobileBtnConn["Yes"] = YesButton.Activated:Connect(function()
+                        toggleState("")
+                        waitingForKeybind = false
+                        KeybindConfirmFrame.Visible = false
+                        for _k, _v in next, mobileBtnConn do
+                            _v:Disconnect()
+                        end
+                    end)
+                    mobileBtnConn["No"] = NoButton.Activated:Connect(function()
+                        toggleState("...")
+                        waitingForKeybind = false
+                        KeybindConfirmFrame.Visible = false
+                        for _k, _v in next, mobileBtnConn do
+                            _v:Disconnect()
+                        end
+                    end)
+                end)
+            end
+        end
+        end)
+    end)
+end)
+					task.spawn(function()
+						dropdownButton.Activated:Connect(function()
+							keybindButton.Visible = not keybindButton.Visible
+						end)
+					end)
+				end
+				function subLib:CreateSlider(configInfo)
+					local defaultValue = configInfo.DefaultValue
+local maxValue = configInfo.MaximumValue
+if type(maxValue) ~= "number" or maxValue <= 0 then
+    maxValue = 100
+end
+local var318 = configInfo.Function
+					local parentModule = moduleName
+					local moduleName = configInfo.Name
+					local sliderFrame = Instance.new("Frame")
+					local sliderInner = Instance.new("Frame")
+					local LoadingFill = Instance.new("Frame")
+					local uiGradient = Instance.new("UIGradient")
+					local sliderBar = Instance.new("TextButton")
+					local uiCorner = Instance.new("UICorner")
+					local uiStroke = Instance.new("UIStroke")
+					local textSizeLimit = Instance.new("UITextSizeConstraint")
+					local nameDisplay = Instance.new("TextLabel")
+					local textLimit = Instance.new("UITextSizeConstraint")
+					local valueDisplay = Instance.new("TextLabel")
+					local valueTextLimit = Instance.new("UITextSizeConstraint")
+					if Config[parentModule][moduleName] == nil then
+						Config[parentModule][moduleName] = { Value = defaultValue }
+					end
+					sliderFrame.Parent = moduleContainer
+					sliderFrame.Name = "Slider"
+					sliderFrame.BackgroundTransparency = 0.15
+					sliderFrame.BackgroundColor3 = Color3.new(0, 0, 0)
+					sliderFrame.BorderSizePixel = 0
+					sliderFrame.Position = UDim2.new(0, 0, 0.117, 0)
+					sliderFrame.Visible = false
+					sliderFrame.Size = UDim2.new(1, 0, 0.05, 0)
+					sliderFrame.LayoutOrder = layoutOrder
+					layoutOrder = (layoutOrder + 1)
+					sliderInner.Parent = sliderFrame
+					sliderInner.Name = "SliderFrame"
+					sliderInner.BackgroundTransparency = 1
+					sliderInner.BorderSizePixel = 0
+					sliderInner.Position = UDim2.new(0.150, 0, 0.654, 0)
+					sliderInner.Size = UDim2.new(0.700, 0, 0.060, 0)
+					LoadingFill.Parent = sliderInner
+					LoadingFill.Name = "Fill"
+					LoadingFill.BackgroundColor3 = Color3.new(1, 1, 1)
+					LoadingFill.BorderSizePixel = 0
+					LoadingFill.Position = UDim2.new(0, 0, -0.329, 0)
+					LoadingFill.Size = UDim2.new(1, 0, 1, 0)
+					uiGradient.Parent = LoadingFill
+					uiGradient.Name = "UIGradient"
+					uiGradient.Rotation = (43 + 137)
+					uiGradient.Color = ColorSequence.new({
+						ColorSequenceKeypoint.new(0.00, Color3.new(0.564706, 0.0313725, 1)),
+						ColorSequenceKeypoint.new(1.00, Color3.new(0.392157, 0.0431373, 1)),
+					})
+					sliderBar.Parent = sliderInner
+					sliderBar.Name = "Bar"
+					sliderBar.BackgroundColor3 = Color3.new(0.564706, 0.0313725, 1)
+					sliderBar.AutoButtonColor = false
+					sliderBar.BorderSizePixel = 0
+					sliderBar.TextScaled = true
+					sliderBar.TextSize = (3 + 11)
+					sliderBar.Position = UDim2.new(0.135, 0, -1.500, 0)
+					sliderBar.ZIndex = 2
+					sliderBar.Size = UDim2.new(0.070, 0, 3.090, 0)
+					sliderBar.Font = Enum.Font.GothamBold
+					sliderBar.Text = ""
+					uiCorner.Parent = sliderBar
+					uiCorner.Name = "UICorner_3"
+					uiCorner.CornerRadius = UDim.new(1, 0)
+					uiStroke.Parent = sliderBar
+					uiStroke.Name = "UIStroke"
+					uiStroke.ApplyStrokeMode = Enum.ApplyStrokeMode.Border
+					uiStroke.Thickness = 1
+					uiStroke.Color = Color3.new(0, 0, 0)
+					textSizeLimit.Parent = sliderBar
+					textSizeLimit.Name = "UITextSizeConstraint_6"
+					textSizeLimit.MaxTextSize = (2 + 12)
+					nameDisplay.Parent = sliderFrame
+					nameDisplay.Name = "NameDisplay"
+					nameDisplay.BackgroundTransparency = 1
+					nameDisplay.BorderSizePixel = 0
+					nameDisplay.TextColor3 = Color3.new(1, 1, 1)
+					nameDisplay.TextScaled = true
+					nameDisplay.TextSize = (2 + 8)
+					nameDisplay.Position = UDim2.new(0.145, 0, 0.08, 0)
+					nameDisplay.Size = UDim2.new(0.250, 0, 0.543, 0)
+					nameDisplay.Font = Enum.Font.GothamBold
+					nameDisplay.Text = moduleName
+					textLimit.Parent = nameDisplay
+					textLimit.MaxTextSize = (9 + 1)
+					valueDisplay.Parent = sliderFrame
+					valueDisplay.Name = "ValueDisplay"
+					valueDisplay.BackgroundTransparency = 1
+					valueDisplay.BorderSizePixel = 0
+					valueDisplay.TextColor3 = Color3.new(1, 1, 1)
+					valueDisplay.TextScaled = true
+					valueDisplay.TextSize = (9 + 1)
+					valueDisplay.Position = UDim2.new(0.635, 0, 0.08, 0)
+					valueDisplay.Size = UDim2.new(0.250, 0, 0.543, 0)
+					valueDisplay.Font = Enum.Font.GothamBold
+					local __v = Config[parentModule][moduleName].Value
+if type(__v) ~= "number" then
+    __v = (type(defaultValue) == "number" and defaultValue or 0)
+    Config[parentModule][moduleName].Value = __v
+end
+valueDisplay.Text = __v
+					valueTextLimit.Parent = valueDisplay
+					valueTextLimit.MaxTextSize = (5 + 5)
+					local isDragging = false
+					local function roundToFactor(Number, Factor)
+						return (Factor == 0 and Number or (math.floor(Number / Factor) * Factor))
+					end
+					task.spawn(function()
+						LoadingFill.Size = UDim2.new((Config[parentModule][moduleName].Value / maxValue), 0, 1, 0)
+						sliderBar.Position = UDim2.new((Config[parentModule][moduleName].Value / maxValue), 0, sliderBar.Position.Y.Scale, 0)
+						var318()
+					end)
+					task.spawn(function()
+						sliderBar.MouseButton1Down:Connect(function()
+							isDragging = true
+						end)
+					end)
+					task.spawn(function()
+						UserInputService.InputEnded:Connect(function(input)
+							if
+								input.UserInputType == Enum.UserInputType.MouseButton1 or Enum.UserInputType.Touch
+							then
+								isDragging = false
+							end
+						end)
+					end)
+					task.spawn(function()
+						dropdownButton.Activated:Connect(function()
+							sliderFrame.Visible = not sliderFrame.Visible
+							task.spawn(function()
+								repeat
+									task.wait()
+									if isDragging == true then
+										local mouseLocation = UserInputService:GetMouseLocation().X
+										local sliderAbsX = sliderFrame.AbsolutePosition.X
+										local sliderBarPos = sliderBar.Position
+										local sliderWidth = sliderFrame.AbsoluteSize.X
+										local dragProgress = ((mouseLocation - sliderAbsX) / sliderWidth)
+										local LoadingPercentage = math.clamp(dragProgress, 0, 1)
+										local tweenInfo = TweenInfo.new(
+											0.1,
+											Enum.EasingStyle.Linear,
+											Enum.EasingDirection.InOut,
+											0,
+											false,
+											0
+										)
+										local var584 = TweenService:Create(
+											sliderBar,
+											tweenInfo,
+											{ Position = UDim2.new(LoadingPercentage, 0, sliderBarPos.Y.Scale, 0) }
+										)
+										var584:Play()
+										local tweenInfo = TweenInfo.new(
+											0.1,
+											Enum.EasingStyle.Linear,
+											Enum.EasingDirection.InOut,
+											0,
+											false,
+											0
+										)
+										local fadeTween = TweenService:Create(
+											LoadingFill,
+											tweenInfo,
+											{ Size = UDim2.new(LoadingPercentage, 0, 1, 0) }
+										)
+										fadeTween:Play()
+local __max = (type(maxValue) == "number" and maxValue or 100)
+valueDisplay.Text = math.round(LoadingPercentage * __max)
+Config[parentModule][moduleName].Value = math.round(LoadingPercentage * __max)
+var318()
+									end
+								until shared[SharedUninjectKey] == true or sliderFrame.Visible == false
+							end)
+						end)
+					end)
+				end
+				local dropdownLib = {}
+				function subLib:CreateDropdown(configInfo)
+					local dropdownHover = configInfo.HoverText
+					local parentModule = moduleName
+					local moduleName = configInfo.Name
+					if type(Config[parentModule]) ~= "table" then
+    					Config[parentModule] = { Value = false }
+					end
+					if type(Config[parentModule][moduleName]) ~= "table" then
+    				Config[parentModule][moduleName] = {}
+					end
+					local dropdownFrame = Instance.new("Frame")
+					local optionsContainer = Instance.new("ScrollingFrame")
+					local dropdownLayout = Instance.new("UIListLayout")
+					local dropdownText = Instance.new("TextLabel")
+					local uiPadding = Instance.new("UIPadding")
+					local textSizeLimit = Instance.new("UITextSizeConstraint")
+					local dropdownInfo = Instance.new("TextLabel")
+					local uiCorner = Instance.new("UICorner")
+					local textLimit = Instance.new("UITextSizeConstraint")
+					dropdownFrame.Parent = moduleContainer
+					dropdownFrame.Name = "Dropdown"
+					dropdownFrame.BackgroundTransparency = 0.15
+					dropdownFrame.BackgroundColor3 = Color3.new(0, 0, 0)
+					dropdownFrame.BorderSizePixel = 0
+					dropdownFrame.Visible = false
+					dropdownFrame.Position = UDim2.new(0.085, 0, 0.181, 0)
+					dropdownFrame.Size = UDim2.new(1, 0, 0.08, 0)
+					dropdownFrame.LayoutOrder = layoutOrder
+					layoutOrder = (layoutOrder + 1)
+					optionsContainer.Parent = dropdownFrame
+					optionsContainer.Name = "OptionsContainer"
+					optionsContainer.BackgroundTransparency = 1
+					optionsContainer.ScrollBarThickness = 0
+					optionsContainer.BorderSizePixel = 0
+					optionsContainer.CanvasSize = UDim2.new(0, 0, 1.5, 0)
+					optionsContainer.Position = UDim2.new(0, 0, 0.290, 0)
+					optionsContainer.Size = UDim2.new(1, 0, 0.710, 0)
+					dropdownLayout.Parent = optionsContainer
+					dropdownLayout.Name = "UIListLayout_2"
+					dropdownLayout.HorizontalAlignment = Enum.HorizontalAlignment.Center
+					dropdownLayout.FillDirection = Enum.FillDirection.Vertical
+					dropdownLayout.SortOrder = Enum.SortOrder.LayoutOrder
+					dropdownText.Parent = dropdownFrame
+					dropdownText.Name = "DropdownText"
+					dropdownText.BackgroundTransparency = 1
+					dropdownText.BorderSizePixel = 0
+					dropdownText.TextXAlignment = Enum.TextXAlignment.Left
+					dropdownText.TextColor3 = Color3.new(1, 1, 1)
+					dropdownText.TextScaled = true
+					dropdownText.TextSize = (5 + 7)
+					dropdownText.Size = UDim2.new(1, 0, 0.290, 0)
+					dropdownText.Font = Enum.Font.GothamBold
+					dropdownText.Text = moduleName
+					textSizeLimit.Parent = dropdownText
+					textSizeLimit.Name = "UITextSizeConstraint_4"
+					textSizeLimit.MaxTextSize = (10 + 2)
+					uiPadding.Parent = dropdownText
+					uiPadding.Name = "UIPadding_2"
+					uiPadding.PaddingLeft = UDim.new(0, (6 + 9))
+					dropdownInfo.Parent = AlSploitGui
+					dropdownInfo.Name = "ModuleInformation"
+					dropdownInfo.BackgroundColor3 = Color3.new(0.101961, 0.101961, 0.101961)
+					dropdownInfo.BorderSizePixel = 0
+					dropdownInfo.AnchorPoint = Vector2.new(0, 0.3)
+					dropdownInfo.TextColor3 = Color3.new(1, 1, 1)
+					dropdownInfo.TextScaled = true
+					dropdownInfo.TextSize = (7 + 4)
+					dropdownInfo.Visible = false
+					dropdownInfo.ZIndex = 5
+					dropdownInfo.Size = UDim2.new(1.11, 0, 0.131, 0)
+					dropdownInfo.Font = Enum.Font.GothamBold
+					dropdownInfo.Text = dropdownHover
+					local textSizeResult = TextService:GetTextSize(
+						dropdownHover,
+						(2 + 9),
+						Enum.Font.GothamBold,
+						Vector2.new((35153 + 64847), (88303 + 11697))
+					)
+					dropdownInfo.Size = UDim2.new(0, (textSizeResult.X + (3 + 12)), 0, (textSizeResult.Y + 4))
+					uiCorner.Parent = dropdownInfo
+					uiCorner.Name = "UICorner_2"
+					uiCorner.CornerRadius = UDim.new(0.4, 0)
+					textLimit.Parent = dropdownInfo
+					textLimit.Name = "UITextSizeConstraint_3"
+					textLimit.MaxTextSize = (2 + 9)
+					task.spawn(function()
+						local isHovering = false
+						task.spawn(function()
+							dropdownFrame.MouseLeave:Connect(function()
+								dropdownInfo.Visible = false
+								isHovering = false
+							end)
+						end)
+						task.spawn(function()
+							dropdownFrame.MouseEnter:Connect(function()
+								dropdownInfo.Visible = true
+								isHovering = true
+							end)
+						end)
+						task.spawn(function()
+							Mouse.Move:Connect(function()
+								if isHovering == true then
+									local mouseLocation = UserInputService:GetMouseLocation()
+									dropdownInfo.Position = UDim2.new(0, mouseLocation.X, 0, mouseLocation.Y - (4 + 6))
+								end
+							end)
+						end)
+					end)
+					task.spawn(function()
+						dropdownButton.Activated:Connect(function()
+							dropdownFrame.Visible = not dropdownFrame.Visible
+						end)
+					end)
+					function dropdownLib:CreateToggle(configInfo)
+						local defaultValue = configInfo.DefaultValue
+						local var318 = configInfo.Function
+						local subModuleName = moduleName
+						local moduleName = configInfo.Name
+						local dropdownOption = Instance.new("TextButton")
+						local valueTextLimit = Instance.new("UITextSizeConstraint")
+						if Config[parentModule][subModuleName][moduleName] == nil then
+							Config[parentModule][subModuleName][moduleName] = { Value = defaultValue }
+						end
+						local function toggleState(Start)
+							if Start == false then
+								Config[parentModule][subModuleName][moduleName].Value = not Config[parentModule][subModuleName][moduleName].Value
+							end
+							if Config[parentModule][subModuleName][moduleName].Value == true then
+								dropdownOption.BackgroundTransparency = 0
+								var318()
+							end
+							if Config[parentModule][subModuleName][moduleName].Value == false then
+								dropdownOption.BackgroundTransparency = 1
+								var318()
+							end
+						end
+						dropdownOption.Parent = optionsContainer
+						dropdownOption.Name = "Button"
+						dropdownOption.BackgroundTransparency = (Config[parentModule][subModuleName][moduleName].Value == true and 0 or 1)
+						dropdownOption.BackgroundColor3 = Color3.new(0.564706, 0.0313725, 1)
+						dropdownOption.AutoButtonColor = false
+						dropdownOption.BorderSizePixel = 0
+						dropdownOption.TextColor3 = Color3.new(1, 1, 1)
+						dropdownOption.TextScaled = true
+						dropdownOption.TextSize = (7 + 4)
+						dropdownOption.Position = UDim2.new(3.039, 0, -2.333, 0)
+						dropdownOption.Size = UDim2.new(1, 0, 0.172, 0)
+						dropdownOption.Font = Enum.Font.GothamBold
+						dropdownOption.Text = moduleName
+						valueTextLimit.Parent = dropdownOption
+						valueTextLimit.Name = "UITextSizeConstraint_5"
+						valueTextLimit.MaxTextSize = (4 + 7)
+						task.spawn(function()
+							toggleState(true)
+						end)
+						task.spawn(function()
+							dropdownOption.Activated:Connect(function()
+								toggleState(false)
+							end)
+						end)
+					end
+					return dropdownLib
+				end
+				function subLib:CreateColorSlider(configInfo)
+					local defaultValue = configInfo.DefaultValue
+					local OnToggleCallback = configInfo.Function
+					local parentModule = moduleName
+					local moduleName = configInfo.Name
+					if type(Config[parentModule]) ~= "table" then
+    					Config[parentModule] = { Value = false }
+					end
+					if type(Config[parentModule][moduleName]) ~= "table" then
+    					Config[parentModule][moduleName] = {
+        				Value = tostring(defaultValue.R .. "," .. defaultValue.G .. "," .. defaultValue.B),
+        				Percentage = 0,
+    				}
+				end
+					local colorParts = string.split(Config[parentModule][moduleName].Value, ",")
+					local redValue = colorParts[1]
+					local greenValue = colorParts[2]
+					local blueValue = colorParts[3]
+					local colorPickerFrame = Instance.new("Frame")
+					local sliderInner = Instance.new("Frame")
+					local sliderBar = Instance.new("TextButton")
+					local uiCorner = Instance.new("UICorner")
+					local uiStroke = Instance.new("UIStroke")
+					local textSizeLimit = Instance.new("UITextSizeConstraint")
+					local var338 = Instance.new("Frame")
+					local blatantBtnCorner = Instance.new("UICorner")
+					local LoadingFill = Instance.new("Frame")
+					local uiGradient = Instance.new("UIGradient")
+					local nameDisplay = Instance.new("TextLabel")
+					local textLimit = Instance.new("UITextSizeConstraint")
+					local uiPadding = Instance.new("UIPadding")
+					colorPickerFrame.Parent = moduleContainer
+					colorPickerFrame.Name = "ColorPicker"
+					colorPickerFrame.BackgroundTransparency = 0.15
+					colorPickerFrame.BackgroundColor3 = Color3.new(0, 0, 0)
+					colorPickerFrame.BorderSizePixel = 0
+					colorPickerFrame.Position = UDim2.new(0, 0, 0.287, 0)
+					colorPickerFrame.Visible = false
+					colorPickerFrame.Size = UDim2.new(1, 0, 0.06, 0)
+					colorPickerFrame.LayoutOrder = layoutOrder
+					colorPickerFrame.LayoutOrder = (layoutOrder + 1)
+					sliderInner.Parent = colorPickerFrame
+					sliderInner.Name = "SliderFrame"
+					sliderInner.BackgroundTransparency = 1
+					sliderInner.BorderSizePixel = 0
+					sliderInner.Position = UDim2.new(0.150, 0, 0.654, 0)
+					sliderInner.Size = UDim2.new(0.700, 0, 0.060, 0)
+					sliderBar.Parent = sliderInner
+					sliderBar.Name = "Bar"
+					sliderBar.BackgroundColor3 = Color3.new(0, 0.6, 1)
+					sliderBar.AutoButtonColor = false
+					sliderBar.BorderSizePixel = 0
+					sliderBar.TextScaled = true
+					sliderBar.TextSize = (5 + 9)
+					sliderBar.Position = UDim2.new(Config[parentModule][moduleName].Percentage, 0, -1.111, 0)
+					sliderBar.ZIndex = 2
+					sliderBar.Size = UDim2.new(0.070, 0, 1.915, 0)
+					sliderBar.Font = Enum.Font.GothamBold
+					sliderBar.Text = ""
+					uiCorner.Parent = sliderBar
+					uiCorner.Name = "UICorner_3"
+					uiCorner.CornerRadius = UDim.new(1, 0)
+					uiStroke.Parent = sliderBar
+					uiStroke.Name = "UIStroke"
+					uiStroke.ApplyStrokeMode = Enum.ApplyStrokeMode.Border
+					uiStroke.Thickness = 1
+					uiStroke.Color = Color3.new(0, 0, 0)
+					textSizeLimit.Parent = sliderBar
+					textSizeLimit.Name = "UITextSizeConstraint_4"
+					textSizeLimit.MaxTextSize = (5 + 9)
+					var338.Parent = sliderInner
+					var338.Name = "ColorDisplay"
+					var338.BackgroundColor3 = Color3.new(redValue, greenValue, blueValue)
+					var338.BorderSizePixel = 0
+					var338.Position = UDim2.new(0.889, 0, -5, 0)
+					var338.Size = UDim2.new(0, (8 + 7), 0, (4 + 11))
+					blatantBtnCorner.Parent = var338
+					blatantBtnCorner.Name = "UICorner_4"
+					blatantBtnCorner.CornerRadius = UDim.new(0.200, 0)
+					LoadingFill.Parent = sliderInner
+					LoadingFill.Name = "Fill"
+					LoadingFill.BackgroundColor3 = Color3.new(1, 1, 1)
+					LoadingFill.BorderSizePixel = 0
+					LoadingFill.Position = UDim2.new(0, 0, -0.329, 0)
+					LoadingFill.Size = UDim2.new(1, 0, 0.650, 0)
+					uiGradient.Parent = LoadingFill
+					uiGradient.Name = "UIGradient_3"
+					uiGradient.Color = ColorSequence.new({
+						ColorSequenceKeypoint.new(0.00, Color3.new(1, 0, 0)),
+						ColorSequenceKeypoint.new(0.20, Color3.new(1, 1, 0)),
+						ColorSequenceKeypoint.new(0.40, Color3.new(0, 1, 0)),
+						ColorSequenceKeypoint.new(0.60, Color3.new(0, 1, 1)),
+						ColorSequenceKeypoint.new(0.80, Color3.new(0, 0, 1)),
+						ColorSequenceKeypoint.new(1.00, Color3.new(1, 0, 1)),
+					})
+					nameDisplay.Parent = colorPickerFrame
+					nameDisplay.Name = "NameDisplay"
+					nameDisplay.BackgroundTransparency = 1
+					nameDisplay.BorderSizePixel = 0
+					nameDisplay.TextXAlignment = Enum.TextXAlignment.Left
+					nameDisplay.TextColor3 = Color3.new(1, 1, 1)
+					nameDisplay.TextScaled = true
+					nameDisplay.TextSize = (9 + 1)
+					nameDisplay.Position = UDim2.new(-0.005, 0, 0.198, 0)
+					nameDisplay.Size = UDim2.new(1.005, 0, 0.470, 0)
+					nameDisplay.Font = Enum.Font.GothamBold
+					nameDisplay.Text = moduleName
+					textLimit.Parent = nameDisplay
+					textLimit.Name = "UITextSizeConstraint_5"
+					textLimit.MaxTextSize = (10 + 1)
+					uiPadding.Parent = nameDisplay
+					uiPadding.Name = "UIPadding_2"
+					uiPadding.PaddingLeft = UDim.new(0, (27 + 3))
+					local function colorAtPosition(LoadingPercentage)
+						local gradientKeypoints = uiGradient.Color.Keypoints
+						local lastGradientKey = gradientKeypoints[#gradientKeypoints]
+						local firstKeypoint = gradientKeypoints[1]
+						local colorLerpResult
+						for _k = 1, (#gradientKeypoints - 1) do
+							if
+								(gradientKeypoints[_k].Time <= LoadingPercentage)
+								and (gradientKeypoints[_k + 1].Time >= LoadingPercentage)
+							then
+								lastGradientKey = gradientKeypoints[_k + 1]
+								firstKeypoint = gradientKeypoints[_k]
+								LoadingPercentage = ((LoadingPercentage - firstKeypoint.Time) / (lastGradientKey.Time - firstKeypoint.Time))
+								colorLerpResult = firstKeypoint.Value:lerp(lastGradientKey.Value, LoadingPercentage)
+								return colorLerpResult
+							end
+						end
+					end
+					local isDragging = false
+					task.spawn(function()
+						sliderBar.MouseButton1Down:Connect(function()
+							isDragging = true
+						end)
+					end)
+					task.spawn(function()
+						UserInputService.InputEnded:Connect(function(input)
+							if input.UserInputType == Enum.UserInputType.MouseButton1 then
+								isDragging = false
+							end
+						end)
+					end)
+					task.spawn(function()
+						OnToggleCallback(redValue, greenValue, blueValue)
+					end)
+					task.spawn(function()
+						dropdownButton.Activated:Connect(function()
+							colorPickerFrame.Visible = not colorPickerFrame.Visible
+							task.spawn(function()
+								repeat
+									task.wait()
+									if isDragging == true then
+										local mouseLocation = UserInputService:GetMouseLocation().X
+										local sliderAbsX = colorPickerFrame.AbsolutePosition.X
+										local sliderBarPos = sliderBar.Position
+										local sliderWidth = colorPickerFrame.AbsoluteSize.X
+										local dragProgress = ((mouseLocation - sliderAbsX) / sliderWidth)
+										local LoadingPercentage = math.clamp(dragProgress, 0, 1)
+										local tweenInfo = TweenInfo.new(
+											0.1,
+											Enum.EasingStyle.Linear,
+											Enum.EasingDirection.InOut,
+											0,
+											false,
+											0
+										)
+										local var584 = TweenService:Create(
+											sliderBar,
+											tweenInfo,
+											{ Position = UDim2.new(LoadingPercentage, 0, sliderBarPos.Y.Scale, 0) }
+										)
+										var584:Play()
+										local colorLerpResult = colorAtPosition(LoadingPercentage)
+										var338.BackgroundColor3 = colorLerpResult
+										Config[parentModule][moduleName].Percentage = LoadingPercentage
+										Config[parentModule][moduleName].Value =
+											tostring(colorLerpResult.R .. "," .. colorLerpResult.G .. "," .. colorLerpResult.B)
+										OnToggleCallback()
+									end
+								until shared[SharedUninjectKey] == true or colorPickerFrame.Visible == false
+							end)
+						end)
+					end)
+				end
+				task.spawn(function()
+					subLib:CreateKeybind()
+				end)
+				return subLib, toggleButton
+			end
+			return toggleLib
+		end
+		function CreateNotification(NotificationTime, NotificationText)
+			NotificationCount = NotificationCount + 1
+			local notification = Instance.new("Frame")
+			notification.Parent = AlSploitGui
+			notification.Name = "Notification"
+			notification.BackgroundTransparency = 0.15
+			notification.BackgroundColor3 = Color3.new(0, 0, 0)
+			notification.Position = UDim2.new(1, 0, NotificationYOffset, 0)
+			notification.Size = UDim2.new(0.178, 0, 0.084, 0)
+			table.insert(NotificationList, notification)
+			local corner = Instance.new("UICorner")
+			corner.Parent = notification
+			corner.CornerRadius = UDim.new(0.06, 0)
+			local uiStroke = Instance.new("UIStroke")
+			uiStroke.Parent = notification
+			uiStroke.Transparency = 0.5
+			local sliderFrame = Instance.new("Frame")
+			sliderFrame.Parent = notification
+			sliderFrame.Name = "Slider"
+			sliderFrame.BackgroundColor3 = Color3.new(0, 0, 0)
+			sliderFrame.BorderSizePixel = 0
+			sliderFrame.Position = UDim2.new(0.219, 0, 0.734, 0)
+			sliderFrame.Size = UDim2.new(0.631, 0, 0.058, 0)
+			local notifSliderCorner = Instance.new("UICorner")
+			notifSliderCorner.Parent = sliderFrame
+			notifSliderCorner.Name = "UICorner2"
+			notifSliderCorner.CornerRadius = UDim.new(1, 0)
+			local LoadingFill = Instance.new("Frame")
+			LoadingFill.Parent = sliderFrame
+			LoadingFill.Name = "Fill"
+			LoadingFill.BackgroundColor3 = Color3.new(0.45098, 0, 1)
+			LoadingFill.BorderSizePixel = 0
+			LoadingFill.Size = UDim2.new(1, 0, 1, 0)
+			local textLabel = Instance.new("TextLabel")
+			textLabel.Parent = notification
+			textLabel.Name = "Text"
+			textLabel.BackgroundTransparency = 1
+			textLabel.TextColor3 = Color3.new(1, 1, 1)
+			textLabel.TextScaled = true
+			textLabel.Position = UDim2.new(0, 0, 0.1, 0)
+			textLabel.Font = Enum.Font.GothamBold
+			textLabel.Size = UDim2.new(1, 0, 0.47, 0)
+			textLabel.Text = NotificationText
+			local textSizeLimit2 = Instance.new("UITextSizeConstraint")
+			textSizeLimit2.Parent = textLabel
+			textSizeLimit2.MaxTextSize = (6 + 8)
+			local timeLeftLabel = Instance.new("TextLabel")
+			timeLeftLabel.Parent = notification
+			timeLeftLabel.Name = "TimeLeft"
+			timeLeftLabel.BackgroundTransparency = 1
+			timeLeftLabel.TextColor3 = Color3.new(1, 1, 1)
+			timeLeftLabel.TextScaled = true
+			timeLeftLabel.Position = UDim2.new(0, 0, 0.53, 0)
+			timeLeftLabel.Font = Enum.Font.GothamBold
+			timeLeftLabel.Size = UDim2.new(0.221, 0, 0.47, 0)
+			timeLeftLabel.Text = tostring(NotificationTime)
+			local notifTimeLimit = Instance.new("UITextSizeConstraint")
+			notifTimeLimit.Parent = timeLeftLabel
+			notifTimeLimit.Name = "UITextSizeConstraint2"
+			notifTimeLimit.MaxTextSize = (9 + 5)
+			task.spawn(function()
+				local notifTargetPos = UDim2.new(0.81, 0, NotificationYOffset, 0)
+				NotificationYOffset = NotificationYOffset - 0.105
+				local tweenInfo = TweenInfo.new(0.3, Enum.EasingStyle.Cubic, Enum.EasingDirection.Out, 0, false, 0)
+				local var584 = TweenService:Create(notification, tweenInfo, { Position = notifTargetPos })
+				var584:Play()
+				task.wait(NotificationTime)
+				notifTargetPos = UDim2.new(1, 0, notification.Position.Y.Scale, 0)
+				tweenInfo = TweenInfo.new(0.3, Enum.EasingStyle.Sine, Enum.EasingDirection.Out, 0, false, 0)
+				var584 = TweenService:Create(notification, tweenInfo, { Position = notifTargetPos })
+				NotificationYOffset = NotificationYOffset + 0.105
+				var584:Play()
+				NotificationRemovedEvent:Fire({ Name = "NotificationRemoved", Position = notifTargetPos })
+				NotificationCount = NotificationCount - 1
+				task.wait(tweenInfo.Time)
+				for _k, _v in next, NotificationList do
+					if _v == notification then
+						table.remove(NotificationList, _k)
+						notification:Destroy()
+						break
+					end
+				end
+			end)
+			task.spawn(function()
+				local notifStartTime = tick()
+				repeat
+					task.wait()
+					timeLeftLabel.Text = string.format("%.1f", (NotificationTime - (tick() - notifStartTime)))
+				until (tick() - notifStartTime) >= NotificationTime
+				timeLeftLabel.Text = "0.0"
+			end)
+			local tweenInfo =
+				TweenInfo.new(NotificationTime, Enum.EasingStyle.Linear, Enum.EasingDirection.Out, 0, false, 0)
+			local fadeTween = TweenService:Create(LoadingFill, tweenInfo, { Size = UDim2.new(0, 0, 1, 0) })
+			fadeTween:Play()
+		end
+		local function createAirtimeBar(maxValue)
+			local frame = Instance.new("Frame")
+			local corner = Instance.new("UICorner")
+			local uiStroke = Instance.new("UIStroke")
+			local textLabel = Instance.new("TextLabel")
+			local textSizeLimit2 = Instance.new("UITextSizeConstraint")
+			local displayBackground = Instance.new("Frame")
+			local corner2 = Instance.new("UICorner")
+			local displayFrame = Instance.new("Frame")
+			local uiCorner = Instance.new("UICorner")
+			frame.Parent = AlSploitGui
+			frame.Name = "Background"
+			frame.BackgroundTransparency = 0.25
+			frame.BackgroundColor3 = Color3.new(0, 0, 0)
+			frame.BorderSizePixel = 0
+			frame.Position = UDim2.new(0.410, 0, 0.698, 0)
+			frame.Size = UDim2.new(0.178, 0, 0.085, 0)
+			corner.Parent = frame
+			corner.Name = "UICorner"
+			corner.CornerRadius = UDim.new(0.1, 0)
+			uiStroke.Parent = frame
+			uiStroke.Name = "UIStroke"
+			uiStroke.ApplyStrokeMode = Enum.ApplyStrokeMode.Border
+			uiStroke.Thickness = 2
+			uiStroke.Color = Color3.new(0, 0.6, 1)
+			textLabel.Parent = frame
+			textLabel.Name = "Text"
+			textLabel.BackgroundTransparency = 1
+			textLabel.BorderSizePixel = 0
+			textLabel.Position = UDim2.new(0, 0, 0.510, 0)
+			textLabel.TextColor3 = Color3.new(0, 0.6, 1)
+			textLabel.TextScaled = true
+			textLabel.TextSize = (18 + 2)
+			textLabel.Size = UDim2.new(1, 0, 0.489, 0)
+			textLabel.Font = Enum.Font.GothamBold
+			textLabel.Text = maxValue
+			textSizeLimit2.Parent = textLabel
+			textSizeLimit2.Name = "UITextSizeConstraint"
+			textSizeLimit2.MaxTextSize = (15 + 5)
+			displayBackground.Parent = frame
+			displayBackground.Name = "DisplayBackground"
+			displayBackground.BackgroundColor3 = Color3.new(0, 0, 0)
+			displayBackground.BorderSizePixel = 0
+			displayBackground.Position = UDim2.new(0.229, 0, 0.267, 0)
+			displayBackground.Size = UDim2.new(0.545, 0, 0.150, 0)
+			corner2.Parent = displayBackground
+			corner2.Name = "UICorner_2"
+			corner2.CornerRadius = UDim.new(0.4, 0)
+			displayFrame.Parent = displayBackground
+			displayFrame.Name = "Display"
+			displayFrame.BackgroundColor3 = Color3.new(0, 0.6, 1)
+			displayFrame.BorderSizePixel = 0
+			displayFrame.Position = UDim2.new(0, 0, 0, 0)
+			displayFrame.ZIndex = 2
+			displayFrame.Size = UDim2.new(1, 0, 1, 0)
+			uiCorner.Parent = displayFrame
+			uiCorner.Name = "UICorner_3"
+			uiCorner.CornerRadius = UDim.new(0.4, 0)
+			task.spawn(function()
+				local tweenInfo = TweenInfo.new(maxValue, Enum.EasingStyle.Sine, Enum.EasingDirection.Out, 0, false, 0)
+				local fadeTween = TweenService:Create(displayFrame, tweenInfo, { Size = UDim2.new(0, 0, 1, 0) })
+				fadeTween:Play()
+				fadeTween.Completed:Connect(function()
+					frame:Destroy()
+				end)
+			end)
+			task.spawn(function()
+				repeat
+					task.wait()
+					local LoadingPercentage = math.clamp(displayFrame.Size.X.Scale, 0, 1)
+					local loadingPercentInt = DecimalRound((LoadingPercentage * maxValue), 1)
+					textLabel.Text = loadingPercentInt
+				until shared[SharedUninjectKey] == true or not frame
+			end)
+			return frame
+		end
+		local function createMobileKeybind(moduleName)
+			local mobileKeybind = Instance.new("TextButton")
+			local corner = Instance.new("UICorner")
+			local textSizeLimit2 = Instance.new("UITextSizeConstraint")
+			mobileKeybind.Parent = MobileKeybindHolder
+			mobileKeybind.Name = moduleName
+			mobileKeybind.BackgroundColor3 = Color3.new(0.0784314, 0.0784314, 0.203922)
+			mobileKeybind.BorderSizePixel = 0
+			mobileKeybind.TextColor3 = Color3.new(1, 1, 1)
+			mobileKeybind.TextScaled = true
+			mobileKeybind.Size = UDim2.new(0.15, 0, 0.25, 0)
+			mobileKeybind.Font = Enum.Font.GothamBold
+			mobileKeybind.Text = moduleName
+			corner.Parent = mobileKeybind
+			corner.CornerRadius = UDim.new(1, 0)
+			textSizeLimit2.Parent = mobileKeybind
+			textSizeLimit2.MaxTextSize = (7 + 23)
+			mobileKeybind.Activated:Connect(function()
+				ToggleToggleFunction:Fire(moduleName)
+			end)
+			return mobileKeybind
+		end
+		local function createArrayList()
+			local arrayList = { Functions = {}, Modules = {} }
+			local arrayListFrame = Instance.new("Frame")
+			local listLayout = Instance.new("UIListLayout")
+			arrayListFrame.Parent = AlSploitGui
+			arrayListFrame.Name = "ArrayHolder"
+			arrayListFrame.BackgroundTransparency = 1
+			arrayListFrame.BorderSizePixel = 0
+			arrayListFrame.Position = UDim2.new(0.835, 0, 0.015, 0)
+			arrayListFrame.ZIndex = -1
+			arrayListFrame.Size = UDim2.new(0.103, 0, 0.94, 0)
+			listLayout.Parent = arrayListFrame
+			listLayout.HorizontalAlignment = Enum.HorizontalAlignment.Right
+			listLayout.SortOrder = Enum.SortOrder.LayoutOrder
+			function arrayList.Functions:UpdateOrder()
+				table.sort(arrayList.Modules, function(leftModule, rightModule)
+					return leftModule.TextBounds.X > rightModule.TextBounds.X
+				end)
+				for _k, _v in next, arrayList.Modules do
+					_v.ColorBar.Visible = Config.ArrayList.ColorBar.Value
+					_v.LayoutOrder = _k
+				end
+			end
+			function arrayList.Functions:RemoveModule(moduleEntry)
+				for _k, _v in next, arrayList.Modules do
+					if _v == moduleEntry then
+						table.remove(arrayList.Modules, _k)
+						break
+					end
+				end
+				arrayList.Functions:UpdateOrder()
+				local tweenInfo = TweenInfo.new(0.15, Enum.EasingStyle.Back, Enum.EasingDirection.In, 0, false, 0)
+				local notifCloseTween = TweenService:Create(
+					moduleEntry,
+					tweenInfo,
+					{ Size = UDim2.new(0, 0, 0.02, 0), BackgroundTransparency = 1, TextTransparency = 1 }
+				)
+				notifCloseTween:Play()
+				notifCloseTween.Completed:Connect(function()
+					moduleEntry:Destroy()
+				end)
+			end
+			function arrayList.Functions:AddModule(moduleLabel)
+				local moduleEntry = Instance.new("TextLabel")
+				local textSizeLimit2 = Instance.new("UITextSizeConstraint")
+				local colorBar = Instance.new("Frame")
+				moduleEntry.Parent = arrayListFrame
+				moduleEntry.Name = "Module"
+				moduleEntry.BackgroundColor3 = Color3.fromRGB((5 + 20), (14 + 11), (19 + 6))
+				moduleEntry.BackgroundTransparency = 0.25
+				moduleEntry.TextTransparency = 0.1
+				moduleEntry.BorderSizePixel = 0
+				moduleEntry.TextColor3 = Color3.new(1, 1, 1)
+				moduleEntry.TextSize = (11 + 2)
+				moduleEntry.Size = UDim2.new(0, 0, 0.02, 0)
+				moduleEntry.Font = Enum.Font.GothamBold
+				moduleEntry.Text = moduleLabel
+				textSizeLimit2.Parent = moduleEntry
+				textSizeLimit2.MaxTextSize = (5 + 8)
+				colorBar.Parent = moduleEntry
+				colorBar.Name = "ColorBar"
+				colorBar.BackgroundColor3 = Color3.new(0.45098, 0, 1)
+				colorBar.BorderSizePixel = 0
+				colorBar.Position = UDim2.new(1, 0, 0, 0)
+				colorBar.Visible = Config.ArrayList.ColorBar.Value
+				colorBar.Size = UDim2.new(0, 6, 1, 0)
+				table.insert(arrayList.Modules, moduleEntry)
+				arrayList.Functions:UpdateOrder()
+				task.spawn(function()
+					local tweenInfo = TweenInfo.new(0.2, Enum.EasingStyle.Back, Enum.EasingDirection.Out, 0, false, 0)
+					local arraySlideTween = TweenService:Create(
+						moduleEntry,
+						tweenInfo,
+						{ Size = UDim2.new(0, (moduleEntry.TextBounds.X + (7 + 3)), 0.02, 0) }
+					)
+					arraySlideTween:Play()
+					task.wait(0.05)
+					local tweenInfo = TweenInfo.new(0.15, Enum.EasingStyle.Quad, Enum.EasingDirection.Out, 0, false, 0)
+					local colorBarFadeTween = TweenService:Create(colorBar, tweenInfo, { BackgroundTransparency = 0 })
+					local tweenFade =
+						TweenService:Create(moduleEntry, tweenInfo, { BackgroundTransparency = 0.25, TextTransparency = 0.1 })
+					colorBarFadeTween:Play()
+					tweenFade:Play()
+				end)
+				return moduleEntry
+			end
+			task.spawn(function()
+				local waveBaseColor = Color3.new(0.45098, 0, 1)
+				local waveStrength = Config.ArrayList.WaveStrength.Value / (6 + 4)
+				local waveAmount = Config.ArrayList.WaveAmount.Value
+				local waveSpeed = Config.ArrayList.WaveSpeed.Value / (1 + 9)
+				local waveSize = Config.ArrayList.WaveSize.Value / (8 + 2)
+				local darkBase = Color3.new(0.0980392, 0.0980392, 0.0980392)
+				task.spawn(function()
+					repeat
+						task.wait()
+						waveStrength = Config.ArrayList.WaveStrength.Value / (9 + 1)
+						waveAmount = Config.ArrayList.WaveAmount.Value
+						waveSpeed = Config.ArrayList.WaveSpeed.Value / (5 + 5)
+						waveSize = Config.ArrayList.WaveSize.Value / (6 + 4)
+						local colorParts = string.split(Config.ArrayList.WaveColor.Value, ",")
+						local redValue = colorParts[1]
+						local greenValue = colorParts[2]
+						local blueValue = colorParts[3]
+						waveBaseColor = Color3.new(redValue, greenValue, blueValue)
+					until shared[SharedUninjectKey] == true
+				end)
+				while shared[SharedUninjectKey] == false do
+					local activeModuleCount = #arrayList.Modules
+					local startTime = tick()
+					for _k, _v in next, arrayList.Modules do
+						local dragProgress = (_k / activeModuleCount) * waveAmount - (startTime * waveSpeed) % 1
+						local waveAlpha = math.clamp(1 - (math.abs(dragProgress % 1 - 0.5) / waveSize), 0, 1) * waveStrength
+						_v.BackgroundColor3 = darkBase:Lerp(waveBaseColor, waveAlpha)
+					end
+					RunService.Heartbeat:Wait()
+				end
+			end)
+			return arrayList, arrayListFrame
+		end
+		local function buildTargetHud()
+			local frame = Instance.new("Frame")
+			local corner = Instance.new("UICorner")
+			local uiStroke = Instance.new("UIStroke")
+			local displayBackground = Instance.new("Frame")
+			local corner2 = Instance.new("UICorner")
+			local displayFrame = Instance.new("Frame")
+			local uiCorner = Instance.new("UICorner")
+			local playerNameLabel = Instance.new("TextLabel")
+			local healthLabel = Instance.new("TextLabel")
+			local hundredHpLabel = Instance.new("TextLabel")
+			local statusLabel = Instance.new("TextLabel")
+			frame.Parent = AlSploitGui
+			frame.Name = "Background"
+			frame.BackgroundTransparency = 0.15
+			frame.BackgroundColor3 = Color3.new(0, 0, 0)
+			frame.BorderSizePixel = 0
+			frame.AnchorPoint = Vector2.new(0.5, 0)
+			frame.Position = UDim2.new(0.5, 0, 0.65, 0)
+			frame.Size = UDim2.new(0.219, 0, 0.116, 0)
+			corner.Parent = frame
+			corner.Name = "UICorner"
+			corner.CornerRadius = UDim.new(0.09, 0)
+			uiStroke.Parent = frame
+			uiStroke.Name = "UIStroke"
+			uiStroke.ApplyStrokeMode = Enum.ApplyStrokeMode.Border
+			uiStroke.Thickness = 1
+			displayBackground.Parent = frame
+			displayBackground.Name = "DisplayBackground"
+			displayBackground.BackgroundColor3 = Color3.new(0, 0, 0)
+			displayBackground.BorderSizePixel = 0
+			displayBackground.Position = UDim2.new(0.226, 0, 0.825, 0)
+			displayBackground.Size = UDim2.new(0.545, 0, 0.0729, 0)
+			corner2.Parent = displayBackground
+			corner2.Name = "UICorner_2"
+			corner2.CornerRadius = UDim.new(0.015, 0)
+			displayFrame.Parent = displayBackground
+			displayFrame.Name = "Display"
+			displayFrame.BorderSizePixel = 0
+			displayFrame.Position = UDim2.new(0, 0, 0, 0)
+			displayFrame.Size = UDim2.new(1, 0, 1, 0)
+			displayFrame.ZIndex = 2
+			uiCorner.Parent = displayFrame
+			uiCorner.Name = "UICorner3"
+			uiCorner.CornerRadius = UDim.new(0, 6)
+			playerNameLabel.Parent = frame
+			playerNameLabel.Name = "PlayerName"
+			playerNameLabel.BackgroundTransparency = 1
+			playerNameLabel.BorderSizePixel = 0
+			playerNameLabel.TextColor3 = Color3.new(1, 1, 1)
+			playerNameLabel.Position = UDim2.new(0, 0, 0, 0)
+			playerNameLabel.TextSize = (11 + 7)
+			playerNameLabel.Size = UDim2.new(1, 0, 0.480, 0)
+			playerNameLabel.Font = Enum.Font.GothamBold
+			playerNameLabel.Text = ""
+			healthLabel.Parent = frame
+			healthLabel.Name = "Health"
+			healthLabel.BackgroundTransparency = 1
+			healthLabel.BorderSizePixel = 0
+			healthLabel.Position = UDim2.new(0, 0, 0.471, 0)
+			healthLabel.TextColor3 = Color3.new(1, 1, 1)
+			healthLabel.TextSize = (6 + 9)
+			healthLabel.Size = UDim2.new(1, 0, 0.354, 0)
+			healthLabel.Font = Enum.Font.GothamBold
+			healthLabel.Text = "Health: 100"
+			hundredHpLabel.Parent = frame
+			hundredHpLabel.Name = "100HP"
+			hundredHpLabel.BackgroundTransparency = 1
+			hundredHpLabel.BorderSizePixel = 0
+			hundredHpLabel.Position = UDim2.new(0.770, 0, 0.725, 0)
+			hundredHpLabel.TextColor3 = Color3.new(1, 1, 1)
+			hundredHpLabel.TextSize = (13 + 2)
+			hundredHpLabel.Size = UDim2.new(0.230, 0, 0.249, 0)
+			hundredHpLabel.Font = Enum.Font.GothamBold
+			hundredHpLabel.Text = "100 HP"
+			statusLabel.Parent = frame
+			statusLabel.Name = "Status"
+			statusLabel.BackgroundTransparency = 1
+			statusLabel.BorderSizePixel = 0
+			statusLabel.Position = UDim2.new(0, 0, 0.725, 0)
+			statusLabel.TextColor3 = Color3.new(0, 1, 0)
+			statusLabel.TextSize = (8 + 7)
+			statusLabel.Size = UDim2.new(0.228, 0, 0.249, 0)
+			statusLabel.Font = Enum.Font.GothamBold
+			statusLabel.Text = "Win"
+			return frame, uiStroke, playerNameLabel, displayFrame, healthLabel, hundredHpLabel, statusLabel
+		end
+		local function buildFlyHud()
+			local frame = Instance.new("Frame")
+			local corner = Instance.new("UICorner")
+			local uiStroke = Instance.new("UIStroke")
+			local textLabel = Instance.new("TextLabel")
+			local textSizeLimit2 = Instance.new("UITextSizeConstraint")
+			local displayBackground = Instance.new("Frame")
+			local corner2 = Instance.new("UICorner")
+			local displayFrame = Instance.new("Frame")
+			local uiCorner = Instance.new("UICorner")
+			frame.Parent = AlSploitGui
+			frame.Name = "Background"
+			frame.BackgroundTransparency = 0.25
+			frame.BackgroundColor3 = Color3.new(0, 0, 0)
+			frame.BorderSizePixel = 0
+			frame.AnchorPoint = Vector2.new(0.5, 0)
+			frame.Position = UDim2.new(0.5, 0, 0.6, 0)
+			frame.Visible = false
+			frame.Size = UDim2.new(0.178, 0, 0.07, 0)
+			corner.Parent = frame
+			uiStroke.Name = "UICorner"
+			corner.CornerRadius = UDim.new(0.08, 0)
+			uiStroke.Parent = frame
+			uiStroke.Name = "UIStroke"
+			uiStroke.ApplyStrokeMode = Enum.ApplyStrokeMode.Border
+			uiStroke.Transparency = 0.95
+			uiStroke.Thickness = 1
+			uiStroke.Color = Color3.new(0, 0, 0)
+			textLabel.Parent = frame
+			textLabel.Name = "Text"
+			textLabel.BackgroundTransparency = 1
+			textLabel.BackgroundColor3 = Color3.new(1, 1, 1)
+			textLabel.TextColor3 = Color3.new(1, 1, 1)
+			textLabel.TextScaled = true
+			textLabel.Position = UDim2.new(0, 0, 0.511, 0)
+			textLabel.TextSize = (2 + 14)
+			textLabel.Size = UDim2.new(1, 0, 0.450, 0)
+			textLabel.Font = Enum.Font.GothamBold
+			textSizeLimit2.Parent = textLabel
+			textSizeLimit2.Name = "UITextSizeConstraint"
+			textSizeLimit2.MaxTextSize = (15 + 1)
+			displayBackground.Parent = frame
+			displayBackground.Name = "DisplayBackground"
+			displayBackground.BackgroundColor3 = Color3.new(0, 0, 0)
+			displayBackground.BorderSizePixel = 0
+			displayBackground.Position = UDim2.new(0.229, 0, 0.267, 0)
+			displayBackground.Size = UDim2.new(0.545, 0, 0.130, 0)
+			corner2.Parent = displayBackground
+			corner2.Name = "UICorner_2"
+			corner2.CornerRadius = UDim.new(0.1, 4)
+			displayFrame.Parent = displayBackground
+			displayFrame.Name = "Display"
+			displayFrame.BackgroundColor3 = Color3.new(0, 0.6, 1)
+			displayFrame.BorderColor3 = Color3.new(0, 0, 0)
+			displayFrame.Position = UDim2.new(0, 0, 0, 0)
+			displayFrame.Size = UDim2.new(0, 0, 1, 0)
+			uiCorner.Parent = displayFrame
+			uiCorner.Name = "UICorner_3"
+			uiCorner.CornerRadius = UDim.new(0.1, 4)
+			return frame, textLabel, displayFrame, uiStroke
+		end
+		local function createGamePercentLabel()
+			local textLabel = Instance.new("TextLabel")
+			textLabel.Parent = AlSploitGui
+			textLabel.Name = "Text"
+			textLabel.BackgroundTransparency = 1
+			textLabel.TextTransparency = 1
+			textLabel.BorderSizePixel = 0
+			textLabel.TextColor3 = Color3.new(1, 1, 1)
+			textLabel.TextSize = (10 + 10)
+			textLabel.Position = UDim2.new(0.038, 0, 0.779, 0)
+			textLabel.Size = UDim2.new(0.135, 0, 0.061, 0)
+			textLabel.Font = Enum.Font.GothamBold
+			textLabel.Text = "Game Percentage: 0%"
+			return textLabel
+		end
+		local function createCoordsLabel()
+			local textLabel = Instance.new("TextLabel")
+			textLabel.Parent = AlSploitGui
+			textLabel.Name = "Text"
+			textLabel.BackgroundTransparency = 1
+			textLabel.TextTransparency = 1
+			textLabel.BorderSizePixel = 0
+			textLabel.TextColor3 = Color3.new(1, 1, 1)
+			textLabel.TextSize = (5 + 15)
+			textLabel.Position = UDim2.new(0.038, 0, 0.818, 0)
+			textLabel.Size = UDim2.new(0.135, 0, 0.061, 0)
+			textLabel.Font = Enum.Font.GothamBold
+			textLabel.Text = "XYZ: (Nan, Nan, Nan)"
+			task.spawn(function()
+				repeat
+					task.wait()
+					if Config.AirtimeDisplay.Value == true then
+						textLabel.Position = UDim2.new(0.038, 0, 0.818, 0)
+					end
+					if Config.AirtimeDisplay.Value == false then
+						textLabel.Position = UDim2.new(0.038, 0, 0.857, 0)
+					end
+				until shared[SharedUninjectKey] == true
+			end)
+			return textLabel
+		end
+		local function createAirtimeLabel()
+			local textLabel = Instance.new("TextLabel")
+			textLabel.Parent = AlSploitGui
+			textLabel.Name = "Text"
+			textLabel.BackgroundTransparency = 1
+			textLabel.TextTransparency = 1
+			textLabel.BorderSizePixel = 0
+			textLabel.TextColor3 = Color3.new(1, 1, 1)
+			textLabel.TextSize = (15 + 5)
+			textLabel.Position = UDim2.new(0.038, 0, 0.857, 0)
+			textLabel.Size = UDim2.new(0.135, 0, 0.061, 0)
+			textLabel.Font = Enum.Font.GothamBold
+			textLabel.Text = "Airtime: 0"
+			return textLabel
+		end
+		local function createSpeedLabel()
+			local textLabel = Instance.new("TextLabel")
+			textLabel.Parent = AlSploitGui
+			textLabel.Name = "Text"
+			textLabel.BackgroundTransparency = 1
+			textLabel.TextTransparency = 1
+			textLabel.BorderSizePixel = 0
+			textLabel.TextColor3 = Color3.new(1, 1, 1)
+			textLabel.TextSize = (11 + 9)
+			textLabel.Position = UDim2.new(0.038, 0, 0.896, 0)
+			textLabel.Size = UDim2.new(0.135, 0, 0.061, 0)
+			textLabel.Font = Enum.Font.GothamBold
+			textLabel.Text = "Speed: Nan"
+			return textLabel
+		end
+		local Base64Lib = loadstring(
+			game:HttpGet(
+				"https://raw.githubusercontent.com/AlSploit/AlSploit/refs/heads/main/Bedwars/Libraries/Base64.lua"
+			)
+		)()
+		local RequestLimits = {
+			SetInvItem = {
+				MaxRequestPerMinute = (176 + 24),
+				CurrentRequests = 0,
+			},
+		}
+		local AnticheatConstants = {
+			MAX_IDLE_TELEPORT_DISTANCE = 27.7,
+			MIN_IDLE_BEFORE_TELEPORT = 0.85,
+			MAX_CONTINUOUS_FLY_TIME = 2,
+			MAX_CONTINUOUS_SPEED = ((1426 + 675) / (55 + 35)),
+		}
+		task.spawn(function()
+			local rateLimitTick = tick()
+			repeat
+				task.wait()
+				if (tick() - rateLimitTick) >= (1 + 59) then
+					for _k, _v in next, RequestLimits do
+						_v.CurrentRequests = 0
+					end
+					rateLimitTick = tick()
+				end
+			until shared[SharedUninjectKey] == true
+		end)
+		local Viewmodel = Camera:WaitForChild("Viewmodel", 3)
+		local RightWristC1 = Viewmodel:WaitForChild("RightHand"):WaitForChild("RightWrist").C1
+		local RightWristC0 = Viewmodel:WaitForChild("RightHand"):WaitForChild("RightWrist").C0
+		local AllBlocks = CollectionService:GetTagged("block")
+		local KrystalDisablerActive = false
+		local IsFlying = false
+		local DamageBoostActive = false
+		local LastCatPounceTime = 0
+		local LastJadeHammerTime = 0
+		local WindOrbCount = 0
+		local NormalIds = {
+			Enum.NormalId.Top,
+			Enum.NormalId.Left,
+			Enum.NormalId.Right,
+			Enum.NormalId.Back,
+			Enum.NormalId.Front,
+		}
+		local bedwarsDeps
+		local loaderFetchOk, loaderSource = pcall(function()
+			return game:HttpGet("https://gitlab.com/stxvv/bedwarsdeps/-/raw/main/loader.lua?ref_type=heads")
+		end)
+		if loaderFetchOk == true then
+			bedwarsDeps = loadstring(loaderSource)()
+		else
+			local loaderFetchOk2, loaderSource2 = pcall(function()
+				return game:HttpGet("https://raw.githubusercontent.com/stxxv/BedwarsDeps/refs/heads/main/loader.lua")
+			end)
+			if loaderFetchOk2 == true then
+				bedwarsDeps = loadstring(loaderSource2)()
+			end
+		end
+		local ClientStore = (
+			IsLimitedExecutor == false and require(LocalPlayer.PlayerScripts.TS.ui.store).ClientStore
+			or bedwarsDeps:GetMain("Store")
+		)
+		local Flamework = (
+			IsLimitedExecutor == false
+				and require(ReplicatedStorage["rbxts_include"]["node_modules"]["@flamework"].core.out).Flamework
+			or nil
+		)
+		local NetworkModule
+		if IsLimitedExecutor == true then
+			function DecompileScript(Script)
+				local scriptBytecode = getscriptbytecode_(Script)
+				if not scriptBytecode then
+					return bedwarsDeps:GetMain("Network")
+				end
+				local bytecodeB64 = Base64Lib.Encode(scriptBytecode)
+				local decompileOk, playerModule = pcall(http_request_, {
+					Url = "https://nightly.x2125.xyz/decompile",
+					Method = "POST",
+					Body = HttpService:JSONEncode({
+						script = bytecodeB64,
+						options = {
+							renamingType = "INFER",
+							upvalueComment = true,
+							lineDefinedComment = true,
+						},
+					}),
+					Headers = {
+						["Content-Type"] = "application/json",
+					},
+				})
+				if decompileOk == false then
+					return bedwarsDeps:GetMain("Network")
+				end
+				if not playerModule or playerModule.StatusCode ~= (19 + 181) then
+					return bedwarsDeps:GetMain("Network")
+				end
+				local decompiledBody = playerModule.Body:gsub("Í", " ")
+				if not decompiledBody then
+					CreateNotification(3, "Failed to remove blank spaces from decompiled result")
+					return bedwarsDeps:GetMain("Network")
+				end
+				local upvalueOk, playerModule = pcall(function()
+					return loadstring(decompiledBody)()
+				end)
+				if not upvalueOk then
+					return bedwarsDeps:GetMain("Network")
+				end
+				return playerModule
+			end
+			NetworkModule = DecompileScript(LocalPlayer.PlayerScripts.TS.lib.network)
+		else
+			NetworkModule = require(LocalPlayer.PlayerScripts.TS.lib.network)
+		end
+		local CurrentKit = ClientStore:getState().Bedwars.kit
+		local knitUpvalue, knitModule
+		task.spawn(function()
+			if IsLimitedExecutor == false then
+				repeat
+					task.wait()
+					pcall(function()
+						knitUpvalue, knitModule = pcall(function()
+							return debug.getupvalue(require(LocalPlayer.PlayerScripts.TS.knit).setup, 9)
+						end)
+					end)
+				until knitUpvalue or shared[SharedUninjectKey] == true
+			end
+		end)
+		task.wait(0.1)
+		local limitedSwordCtrl = {
+			SwordController = bedwarsDeps:GetController("SwordController"),
+		}
+		local Controllers = {
+			BlockPlacementController = (
+				IsLimitedExecutor == false and (knitUpvalue and knitModule.Controllers.BlockPlacementController or nil)
+				or nil
+			),
+			ViewModelController = (
+				IsLimitedExecutor == false and (knitUpvalue and knitModule.Controllers.ViewmodelController)
+			) or bedwarsDeps:GetController("ViewmodelController"),
+			SprintController = (IsLimitedExecutor == false and (knitUpvalue and knitModule.Controllers.SprintController))
+				or bedwarsDeps:GetController("SprintController"),
+			SwordController = (IsLimitedExecutor == false and (knitUpvalue and knitModule.Controllers.SwordController))
+				or limitedSwordCtrl.SwordController,
+			FovController = (IsLimitedExecutor == false and (knitUpvalue and knitModule.Controllers.FovController))
+				or bedwarsDeps:GetController("FovController"),
+		}
+		local GlobalControllers = {
+			ProjectileController = (IsLimitedExecutor == false and require(
+				LocalPlayer.PlayerScripts.TS.controllers.global.combat.projectile["projectile-controller"]
+			).ProjectileController or nil),
+			BlockBreakController = (IsLimitedExecutor == false and require(
+				LocalPlayer.PlayerScripts.TS.controllers.game["block-break-controller"]
+			).BlockBreakController or nil),
+			ViewModelController = LocalPlayer.PlayerScripts.TS.controllers.global.viewmodel["viewmodel-controller"],
+			AbilityController = (
+				IsLimitedExecutor == true and bedwarsDeps:GetController("AbilityController")
+				or (
+					Flamework
+						and Flamework.resolveDependency(
+							"@easy-games/game-core:client/controllers/ability/ability-controller@AbilityController"
+						)
+					or nil
+				)
+			),
+			BlockController = (IsLimitedExecutor == false and require(
+				ReplicatedStorage["rbxts_include"]["node_modules"]["@easy-games"]["block-engine"].out
+			).BlockEngine or bedwarsDeps:GetController("BlockController")),
+			SwordController = (IsLimitedExecutor == false and require(
+				LocalPlayer.PlayerScripts.TS.controllers.global.combat.sword["sword-controller"]
+			) or nil),
+		}
+		local Utils = {
+			InventoryUtil = (
+				IsLimitedExecutor == false and require(ReplicatedStorage.TS.inventory["inventory-util"]).InventoryUtil
+			) or bedwarsDeps:GetMain("Inventory").InventoryUtil,
+			KnockbackUtil = (
+				IsLimitedExecutor == false and require(ReplicatedStorage.TS.damage["knockback-util"]).KnockbackUtil
+			) or nil,
+		}
+		local CombatUtil =
+			{
+				CombatConstant = (IsLimitedExecutor == false and require(
+					ReplicatedStorage.TS.combat["combat-constant"]
+				).CombatConstant or nil),
+				KnockbackUtil = ReplicatedStorage.TS.damage["knockback-util"],
+				CPSConstants = (
+					IsLimitedExecutor == false and require(ReplicatedStorage.TS["shared-constants"]).CpsConstants or nil
+				),
+			}
+		local limitedExecutor = {}
+		if IsLimitedExecutor == false then
+			limitedExecutor = {
+				ControlModule = require(LocalPlayer.PlayerScripts.PlayerModule).controls,
+			}
+		end
+		local Meta = {}
+		if IsLimitedExecutor == true then
+			Meta = {
+				ProjectileMeta = HttpService:JSONDecode(
+					game:HttpGet(
+						"https://raw.githubusercontent.com/AlSploit/AlSploit/refs/heads/main/Bedwars/Metas/ProjectileMeta"
+					)
+				),
+				ItemMeta = HttpService:JSONDecode(
+					game:HttpGet(
+						"https://raw.githubusercontent.com/AlSploit/AlSploit/refs/heads/main/Bedwars/Metas/ItemMeta"
+					)
+				),
+			}
+			Meta.ItemMeta.getItemMeta = function(itemType)
+				return Meta.ItemMeta.items[itemType]
+			end
+		else
+			Meta = {
+				ProjectileMeta = require(ReplicatedStorage.TS.projectile["projectile-meta"]).ProjectileMeta,
+				ItemMeta = require(ReplicatedStorage.TS.item["item-meta"]),
+			}
+		end
+		local BedwarsFunctions = {
+			EntityDamageEventZap = NetworkModule.EntityDamageEventZap,
+			GetInventory = Utils.InventoryUtil.getInventory,
+			GetItemMeta = Meta.ItemMeta.getItemMeta,
+		}
+		local NetManaged = ReplicatedStorage:WaitForChild("rbxts_include")
+			:WaitForChild("node_modules")
+			:WaitForChild("@rbxts")
+			:WaitForChild("net")
+			:WaitForChild("out")
+			:WaitForChild("_NetManaged")
+		local Remotes = {
+			TabFreezeAnticheat_ClientToServerReportRemote = NetManaged:WaitForChild(
+				"TabFreezeAnticheat_ClientToServerReport"
+			),
+			VoidWalker_ClientUsedWarpAbility = NetManaged:WaitForChild("VoidWalker_ClientUsedWarpAbility"),
+			SummonerClawAttackRequestRemote = NetManaged:WaitForChild("SummonerClawAttackRequest"),
+			CollectCollectableEntityRemote = NetManaged:WaitForChild("CollectCollectableEntity"),
+			DestroyPetrifiedPlayerRemote = NetManaged:WaitForChild("DestroyPetrifiedPlayer"),
+			BedwarsPurchaseItemRemote = NetManaged:WaitForChild("BedwarsPurchaseItem"),
+			HannahPromptTriggerRemote = NetManaged:WaitForChild("HannahPromptTrigger"),
+			TrinitySetAngelTypeRemote = NetManaged:WaitForChild("SetAngelType"),
+			SpawnWindWalkerOrbRemote = NetManaged:WaitForChild("SpawnWindWalkerOrb"),
+			SendUserInputTypeRemote = NetManaged:WaitForChild("SendUserInputType"),
+			SetObservedChestRemote = NetManaged:WaitForChild("Inventory/SetObservedChest"),
+			HellBladeReleaseRemote = NetManaged:WaitForChild("HellBladeRelease"),
+			SetArmorInvItemRemote = NetManaged:WaitForChild("SetArmorInvItem"),
+			SwordSwingMissRemote = NetManaged:WaitForChild("SwordSwingMiss"),
+			MomentumUpdateRemote = NetManaged:WaitForChild("MomentumUpdate"),
+			ConsumeTreeOrbRemote = NetManaged:WaitForChild("ConsumeTreeOrb"),
+			ProjectileFireRemote = NetManaged:WaitForChild("ProjectileFire"),
+			PickupItemDropRemote = NetManaged:WaitForChild("PickupItemDrop"),
+			SkyScytheSpinRemote = NetManaged:WaitForChild("SkyScytheSpin"),
+			ChestGetItemRemote = NetManaged:WaitForChild("Inventory/ChestGetItem"),
+			BlockPlacingRemote = ReplicatedStorage:WaitForChild("rbxts_include")
+				:WaitForChild("node_modules")
+				:WaitForChild("@easy-games")
+				:WaitForChild("block-engine")
+				:WaitForChild("node_modules")
+				:WaitForChild("@rbxts")
+				:WaitForChild("net")
+				:WaitForChild("out")
+				:WaitForChild("_NetManaged")
+				:WaitForChild("PlaceBlock"),
+			ReportPlayerRemote = NetManaged:WaitForChild("ReportPlayer"),
+			ConsumeItemRemote = NetManaged:WaitForChild("ConsumeItem"),
+			DamageBlockRemote = ReplicatedStorage:WaitForChild("rbxts_include")
+				:WaitForChild("node_modules")
+				:WaitForChild("@easy-games")
+				:WaitForChild("block-engine")
+				:WaitForChild("node_modules")
+				:WaitForChild("@rbxts")
+				:WaitForChild("net")
+				:WaitForChild("out")
+				:WaitForChild("_NetManaged")
+				:WaitForChild("DamageBlock"),
+			UseAbilityRemote = ReplicatedStorage["events-@easy-games/game-core:shared/game-core-networking@getEvents.Events"].useAbility,
+			SetInvItemRemote = NetManaged:WaitForChild("SetInvItem"),
+			JoinQueueRemote = ReplicatedStorage
+				:WaitForChild("events-@easy-games/lobby:shared/event/lobby-events@getEvents.Events")
+				:WaitForChild("joinQueue"),
+			GroundHitRemote = NetManaged:WaitForChild("GroundHit"),
+			SwordHitRemote = NetManaged:WaitForChild("SwordHit"),
+			AfkInfoRemote = NetManaged:WaitForChild("AfkInfo"),
+		}
+		task.spawn(function()
+			Remotes.TabFreezeAnticheat_ClientToServerReportRemote.Parent = ReplicatedStorage
+			task.wait(2.5)
+			Remotes.TabFreezeAnticheat_ClientToServerReportRemote.Parent = NetManaged
+		end)
+		local function getBestArrowSetup(player)
+			local projGravity, bestDPS, fireDelay, launchSpeed, item2, bestDamage, projectileType, projectileItem =
+				0, 0, 0, 0, nil, 0, nil, nil
+			for _k, _v in next, GetInventory(player).items do
+				local itemMeta = BedwarsFunctions.GetItemMeta(_v.itemType)
+				if itemMeta and itemMeta.projectileSource and itemMeta.projectileSource.ammoItemTypes then
+					local bestProjItem, ammoCount, launchVelocity, gravAccel =
+						GetBestProjectile(itemMeta.projectileSource, player)
+					local fireDelaySec = itemMeta.projectileSource.fireDelaySec
+					if bestProjItem and ammoCount > 0 and fireDelaySec then
+						local ammoRatio = (ammoCount / fireDelaySec)
+						if ammoRatio > bestDPS then
+							gravAccel = gravAccel
+							fireDelay = fireDelaySec
+							launchSpeed = launchVelocity
+							bestDPS = ammoRatio
+							item2 = _v
+							bestDamage = ammoCount
+							projectileType = itemMeta.projectileSource.projectileType(bestProjItem.itemType)
+							projectileItem = bestProjItem
+						end
+					end
+				end
+			end
+			return projGravity, fireDelay, launchSpeed, item2, projectileType, projectileItem
+		end
+		local function findNearestHiddenMetal(searchRange)
+			local nearestMetal = nil
+			local searchRange = searchRange or math.huge
+			for _k, _v in next, CollectionService:GetTagged("hidden-metal") do
+				local metalPart = _v.PrimaryPart or _v:FindFirstChildWhichIsA("BasePart", true)
+				if metalPart then
+					local distanceTo = (metalPart.Position - LocalPlayer.Character.PrimaryPart.Position).Magnitude
+					if distanceTo < searchRange then
+						nearestMetal = _v
+						searchRange = distanceTo
+					end
+				end
+			end
+			return nearestMetal
+		end
+		local function findNearestLuckyBlock(searchRange)
+			local var429 = nil
+			local searchRange = searchRange or math.huge
+			for _k, _v in next, AllBlocks do
+				if _v.Name:lower():find("lucky") then
+					local distanceTo = (_v.Position - LocalPlayer.Character.PrimaryPart.Position).Magnitude
+					if distanceTo < searchRange then
+						var429 = _v
+						searchRange = distanceTo
+					end
+				end
+			end
+			return var429
+		end
+		local function findOwnBed()
+			for _k, _v in next, CollectionService:GetTagged("bed") do
+				local bedColorInfo = (
+					_v:FindFirstChild("Bed") and _v:FindFirstChild("Bed").BrickColor
+					or _v:FindFirstChild("bed"):FindFirstChild("Bed") and _v
+						:FindFirstChild("bed")
+						:FindFirstChild("Bed").BrickColor
+					or nil
+				)
+				if bedColorInfo and bedColorInfo == __safeTeamColor(LocalPlayer) then
+					return _v
+				end
+			end
+			return nil
+		end
+		local function roundToGrid(dragProgress)
+			local blockX = math.round(dragProgress.X / 3)
+			local roundedBlockY = math.round(dragProgress.Y / 3)
+			local blockZ = math.round(dragProgress.Z / 3)
+			return Vector3.new(blockX, roundedBlockY, blockZ)
+		end
+		local function findNearestTreeOrb(searchRange)
+			local nearestTreeOrbDist = searchRange or math.huge
+			local nearestOrb
+			for _k, _v in next, game:GetService("CollectionService"):GetTagged("treeOrb") do
+				if _v:FindFirstChild("Spirit") then
+					local distanceTo = (_v.Spirit.Position - LocalPlayer.Character.PrimaryPart.Position).Magnitude
+					if distanceTo < nearestTreeOrbDist then
+						nearestTreeOrbDist = distanceTo
+						nearestOrb = _v
+					end
+				end
+			end
+			return nearestOrb, nearestTreeOrbDist
+		end
+		function FindNearestPlayer(searchRange, RaycastCheck)
+			RaycastCheck = RaycastCheck or false
+			local nearestPlayerDist = searchRange or math.huge
+			local targetPlayer
+			for _k, _v in next, Players:GetPlayers() do
+				if
+					IsAlive(_v) == true
+					and _v ~= LocalPlayer
+					and IsAlive(LocalPlayer) == true
+					and _v.Team ~= LocalPlayer.Team
+				then
+					local distanceTo = (_v.Character.PrimaryPart.Position - LocalPlayer.Character.PrimaryPart.Position).Magnitude
+					if RaycastCheck == true then
+						local raycastParams = RaycastParams.new()
+						raycastParams.FilterDescendantsInstances = { LocalPlayer.Character, _v.Character }
+						raycastParams.FilterType = Enum.RaycastFilterType.Exclude
+						local directionToTarget = (
+							_v.Character.PrimaryPart.Position - LocalPlayer.Character.PrimaryPart.Position
+						)
+						local wallRaycast = Workspace:Raycast(LocalPlayer.Character.PrimaryPart.Position, directionToTarget, raycastParams)
+						if not wallRaycast then
+							if distanceTo < nearestPlayerDist then
+								nearestPlayerDist = distanceTo
+								targetPlayer = _v
+							end
+						end
+					end
+					if RaycastCheck == false then
+						if distanceTo < nearestPlayerDist then
+							nearestPlayerDist = distanceTo
+							targetPlayer = _v
+						end
+					end
+				end
+			end
+			return targetPlayer, nearestPlayerDist
+		end
+		local function findNearestEntity(searchRange, FindAPlayer, Wallcheck, fovAngle)
+			local entityDistance, nearestEntity = (searchRange and searchRange or math.huge), nil
+			local isPrimary = true
+			FindAPlayer = FindAPlayer and FindAPlayer or false
+			Wallcheck = (Wallcheck and Wallcheck or false)
+			fovAngle = (fovAngle and fovAngle or (189 + 171))
+			task.spawn(function()
+				for _k, _v in next, CollectionService:GetTagged("entity") do
+					if _v.Name:find("desert") then
+						local distanceTo = (_v.PrimaryPart.Position - LocalPlayer.Character.PrimaryPart.Position).Magnitude
+						if distanceTo < entityDistance then
+							entityDistance = distanceTo
+							nearestEntity = _v
+						end
+					end
+				end
+			end)
+			task.spawn(function()
+				for _k, _v in next, CollectionService:GetTagged("Titan") do
+					if _v.PrimaryPart and _v:GetAttribute("Team") ~= LocalPlayer:GetAttribute("Team") then
+						local distanceTo = (_v.PrimaryPart.Position - LocalPlayer.Character.PrimaryPart.Position).Magnitude
+						if distanceTo < entityDistance and ValidateTarget(_v, Wallcheck, fovAngle) == true then
+							entityDistance = distanceTo
+							nearestEntity = _v
+						end
+					end
+				end
+			end)
+			task.spawn(function()
+				local titanRoot = Workspace:FindFirstChild("Titan")
+				if titanRoot and titanRoot.PrimaryPart then
+					local distanceTo = (titanRoot.PrimaryPart.Position - LocalPlayer.Character.PrimaryPart.Position).Magnitude
+					if distanceTo < entityDistance then
+						if distanceTo < entityDistance and ValidateTarget(titanRoot, Wallcheck, fovAngle) == true then
+							entityDistance = distanceTo
+							nearestEntity = titanRoot
+						end
+					end
+				end
+			end)
+			task.spawn(function()
+				for _k, _v in next, CollectionService:GetTagged("GuardianOfDream") do
+					if _v.PrimaryPart then
+						local distanceTo = (_v.PrimaryPart.Position - LocalPlayer.Character.PrimaryPart.Position).Magnitude
+						if distanceTo < entityDistance then
+							if distanceTo < entityDistance and ValidateTarget(_v, Wallcheck, fovAngle) == true then
+								entityDistance = distanceTo
+								nearestEntity = _v
+							end
+						end
+					end
+				end
+			end)
+			task.spawn(function()
+				for _k, _v in next, CollectionService:GetTagged("GolemBoss") do
+					if _v.PrimaryPart then
+						local distanceTo = (_v.PrimaryPart.Position - LocalPlayer.Character.PrimaryPart.Position).Magnitude
+						if distanceTo < entityDistance then
+							if distanceTo < entityDistance and ValidateTarget(_v, Wallcheck, fovAngle) == true then
+								entityDistance = distanceTo
+								nearestEntity = _v
+							end
+						end
+					end
+				end
+			end)
+			task.spawn(function()
+				for _k, _v in next, CollectionService:GetTagged("jellyfish") do
+					if _v.PrimaryPart then
+						local distanceTo = (_v.PrimaryPart.Position - LocalPlayer.Character.PrimaryPart.Position).Magnitude
+						if distanceTo < entityDistance then
+							if distanceTo < entityDistance and ValidateTarget(_v, Wallcheck, fovAngle) == true then
+								entityDistance = distanceTo
+								nearestEntity = _v
+							end
+						end
+					end
+				end
+			end)
+			for _k, _v in next, CollectionService:GetTagged("DiamondGuardian") do
+				if _v.PrimaryPart then
+					local distanceTo = (_v.PrimaryPart.Position - LocalPlayer.Character.PrimaryPart.Position).Magnitude
+					if distanceTo < entityDistance then
+						if distanceTo < entityDistance and ValidateTarget(_v, Wallcheck, fovAngle) == true then
+							entityDistance = distanceTo
+							nearestEntity = _v
+						end
+					end
+				end
+			end
+			task.spawn(function()
+				for _k, _v in next, CollectionService:GetTagged("Monster") do
+					if _v.PrimaryPart and _v:GetAttribute("Team") ~= LocalPlayer:GetAttribute("Team") then
+						local distanceTo = (_v.PrimaryPart.Position - LocalPlayer.Character.PrimaryPart.Position).Magnitude
+						if distanceTo < entityDistance then
+							if distanceTo < entityDistance and ValidateTarget(_v, Wallcheck, fovAngle) == true then
+								entityDistance = distanceTo
+								nearestEntity = _v
+							end
+						end
+					end
+				end
+			end)
+			if FindAPlayer == true then
+				for _k, _v in next, Players:GetPlayers() do
+					if IsAlive(_v) == true and _v ~= LocalPlayer and _v.Team ~= LocalPlayer.Team then
+						local distanceTo = (
+							_v.Character.PrimaryPart.Position - LocalPlayer.Character.PrimaryPart.Position
+						).Magnitude
+						if distanceTo < entityDistance and ValidateTarget(_v, Wallcheck, fovAngle) == true then
+							entityDistance = distanceTo
+							nearestEntity = _v
+							isPrimary = false
+						end
+					end
+				end
+			end
+			if nearestEntity then
+				return (isPrimary == true and nearestEntity or nearestEntity.Character), entityDistance
+			end
+			return nil
+		end
+		local function findWeakestBlock(dragProgress)
+			local weakestBlockHealth, weakestBlock = math.huge, nil
+			local minBlockHealth = 0
+			for _k, _v in next, NormalIds do
+				for index, item in next, FindPlacedBlocks(dragProgress, _v) do
+					local blockHealth = BedwarsFunctions.GetItemMeta(item.Name).block
+					if blockHealth then
+						minBlockHealth = (blockHealth.health and blockHealth.health or (1 + 9))
+					end
+					if minBlockHealth <= weakestBlockHealth then
+						weakestBlockHealth = minBlockHealth
+						weakestBlock = item
+					end
+				end
+			end
+			return weakestBlockHealth, weakestBlock
+		end
+		function GetBestProjectile(Projectile, player)
+			local projGravity, bestDamage, launchSpeed, projectileItem = 0, 0, nil
+			for _k, _v in GetInventory(player).items do
+				if table.find(Projectile.ammoItemTypes, _v.itemType) then
+					local projMeta = Meta.ProjectileMeta[_v.itemType]
+					local projGravityValue = (
+						projMeta.gravitationalAcceleration and projMeta.gravitationalAcceleration
+						or Workspace.Gravity
+					)
+					local launchSpeed = (projMeta.launchVelocity and projMeta.launchVelocity or (54 + 46))
+					if projMeta then
+						local projDamage = -1
+						pcall(function()
+							if projMeta.combat.damage then
+								projDamage = (projMeta.combat.damage and projMeta.combat.damage or -1)
+							end
+						end)
+						if projDamage > bestDamage then
+							projGravity = projGravityValue
+							launchSpeed = launchSpeed
+							bestDamage = projDamage
+							projectileItem = _v
+						end
+					end
+				end
+			end
+			return projectileItem, bestDamage, launchSpeed, projGravity
+		end
+		local function findNearestChest(searchRange)
+			local currentChest = nil
+			local searchRange = searchRange or math.huge
+			for _k, _v in next, CollectionService:GetTagged("chest") do
+				if
+					_v:FindFirstChild("ChestFolderValue")
+					and #_v:FindFirstChild("ChestFolderValue").Value:GetChildren() >= 1
+				then
+					local distanceTo = (_v.Position - LocalPlayer.Character.PrimaryPart.Position).Magnitude
+					if distanceTo < searchRange then
+						currentChest = _v
+						searchRange = distanceTo
+					end
+				end
+			end
+			return currentChest
+		end
+		local function findNearestGhostId(searchRange)
+			local ghostId = nil
+			local searchRange = searchRange or math.huge
+			for _k, _v in next, CollectionService:GetTagged("ghost") do
+				if _v:GetAttribute("Id") then
+					local distanceTo = (_v.PrimaryPart.Position - LocalPlayer.Character.PrimaryPart.Position).Magnitude
+					if distanceTo < searchRange then
+						ghostId = _v:GetAttribute("Id")
+						searchRange = distanceTo
+					end
+				end
+			end
+			return ghostId
+		end
+		function FindPlacedBlocks(dragProgress, Side)
+			local lastPlacedBlock, placedBlockList = nil, {}
+			for _k = 1, (4 + 16) do
+				local blockPosition = (dragProgress + (Vector3.FromNormalId(Side) * (_k * 3)))
+				local isFullySurrounded = isFullySurrounded(blockPosition)
+				local foundBlock = getBlockAt(blockPosition)
+				if foundBlock then
+					if
+						foundBlock.Name ~= "bed"
+						and foundBlock.Name ~= "ceramic"
+						and foundBlock.Name ~= "iron_ore"
+						and IsBlockBreakable(blockPosition) == true
+					then
+						table.insert(placedBlockList, foundBlock)
+					end
+					lastPlacedBlock = foundBlock
+				end
+				if isFullySurrounded == false then
+					break
+				end
+				if not foundBlock then
+					break
+				end
+			end
+			return placedBlockList
+		end
+		function IsBlockBreakable(blockPosition)
+			local isBreakable = false
+			if GlobalControllers.BlockController then
+				if GlobalControllers.BlockController:isBlockBreakable({ blockPosition = blockPosition }, LocalPlayer) then
+					isBreakable = true
+				end
+			else
+				isBreakable = true
+			end
+			return isBreakable
+		end
+		local function isOnGround(player, RayDown)
+			RayDown = RayDown or -3.5
+			player = player or LocalPlayer
+			local raycastParams = RaycastParams.new()
+			raycastParams.FilterDescendantsInstances = { player.Character }
+			raycastParams.FilterType = Enum.RaycastFilterType.Exclude
+			local groundHitRay = Workspace:Blockcast(
+				player.Character.PrimaryPart.CFrame,
+				Vector3.new(2.5, 0.5, 2.5),
+				Vector3.new(0, RayDown, 0),
+				raycastParams
+			)
+			if groundHitRay and groundHitRay.Instance.CanCollide == true then
+				return true
+			end
+			return false
+		end
+		local function predictLaunchPos(gravityAccel, LaunchSpeed, targetPos, TargetVelocity, TargetHipHeight, TargetJump)
+			local hipOffset = Vector3.new(0, TargetHipHeight + TargetJump, 0)
+			local gravityDir = Vector3.new(0, -math.abs(gravityAccel), 0)
+			local cameraPos = Camera and Camera.CFrame.Position or Vector3.zero
+			local distanceTo = (targetPos - cameraPos).Magnitude
+			local startTime = distanceTo / math.max(LaunchSpeed, 1)
+			for _k = 1, 8 do
+				local nextPos = targetPos + hipOffset + (TargetVelocity * startTime)
+				local predictedOffset = nextPos - cameraPos - (0.5 * gravityDir * startTime * startTime)
+				local predictedDistance = predictedOffset / startTime
+				local predictedMagnitude = predictedDistance.Magnitude
+				local predictedLaunchSpeed = startTime * (predictedMagnitude / math.max(LaunchSpeed, 0.001))
+				if math.abs(predictedLaunchSpeed - startTime) < 0.001 then
+					startTime = predictedLaunchSpeed
+					break
+				end
+				startTime = predictedLaunchSpeed
+			end
+			return targetPos + hipOffset + (TargetVelocity * startTime)
+		end
+		function getBlockAt(dragProgress)
+			if GlobalControllers.BlockController then
+				local blockPosition = GlobalControllers.BlockController:getBlockPosition(dragProgress)
+				return GlobalControllers.BlockController:getStore():getBlockAt(blockPosition), blockPosition
+			else
+				local blockRayParams = RaycastParams.new()
+				blockRayParams.FilterDescendantsInstances = { LocalPlayer.Character }
+				blockRayParams.FilterType = Enum.RaycastFilterType.Exclude
+				local directionToTarget = (dragProgress - LocalPlayer.Character.PrimaryPart.Position).Unit
+				local blockRaycast = Workspace:Raycast(LocalPlayer.Character.PrimaryPart.Position, directionToTarget, blockRayParams)
+				if blockRaycast then
+					if blockRaycast.Position and blockRaycast.Instance and blockRaycast.Instance.CanCollide == true then
+						return true
+					end
+				end
+				return false
+			end
+		end
+		local function isItemEquipped(Item)
+			if LocalPlayer.Character.HandInvItem.Value and LocalPlayer.Character.HandInvItem.Value == Item then
+				return true
+			end
+			return false
+		end
+		local function findNearestBlock(searchRange, OnlyBelow)
+			local blockSearchDist = searchRange or math.huge
+			local nearestBlockPart = nil
+			for _k, _v in next, CollectionService:GetTagged("block") do
+				if IsAlive(LocalPlayer) == true then
+					local localPlayerPos = LocalPlayer.Character.PrimaryPart.Position
+					if not OnlyBelow or _v.Position.Y <= localPlayerPos.Y then
+						local entityDistance2 = (localPlayerPos - _v.Position).Magnitude
+						if entityDistance2 < blockSearchDist then
+							blockSearchDist = entityDistance2
+							nearestBlockPart = _v
+						end
+					end
+				end
+			end
+			return nearestBlockPart, blockSearchDist
+		end
+		function FindNearestBed(IgnoreBedSheildEndTime, searchRange)
+			local bedSearchRange = searchRange or math.huge
+			local nearestBed = nil
+			local enemyBedCount = 0
+			if IsAlive(LocalPlayer) == true then
+				for _k, _v in next, CollectionService:GetTagged("bed") do
+					local bedColorInfo = (
+						_v:FindFirstChild("Bed") and _v:FindFirstChild("Bed").BrickColor
+						or _v:FindFirstChild("bed"):FindFirstChild("Bed") and _v
+							:FindFirstChild("bed")
+							:FindFirstChild("Bed").BrickColor
+						or nil
+					)
+					if bedColorInfo and bedColorInfo ~= __safeTeamColor(LocalPlayer) then
+						enemyBedCount = (enemyBedCount + 1)
+					end
+				end
+				if IgnoreBedSheildEndTime == false then
+					for _k, _v in next, CollectionService:GetTagged("bed") do
+						local bedColorInfo = (
+							_v:FindFirstChild("Bed") and _v:FindFirstChild("Bed").BrickColor
+							or _v:FindFirstChild("bed"):FindFirstChild("Bed") and _v
+								:FindFirstChild("bed")
+								:FindFirstChild("Bed").BrickColor
+							or nil
+						)
+						if bedColorInfo and bedColorInfo ~= __safeTeamColor(LocalPlayer) then
+							if
+								_v:GetAttribute("BedShieldEndTime")
+								and (
+									_v:GetAttribute("BedShieldEndTime") > Workspace:GetServerTimeNow()
+										and enemyBedCount == 1
+									or _v:GetAttribute("BedShieldEndTime") < Workspace:GetServerTimeNow()
+								)
+							then
+								local distanceTo = (_v.Position - LocalPlayer.Character.PrimaryPart.Position).Magnitude
+								if distanceTo < bedSearchRange then
+									bedSearchRange = distanceTo
+									nearestBed = _v
+								end
+							end
+							if not _v:GetAttribute("BedShieldEndTime") then
+								local distanceTo = (_v.Position - LocalPlayer.Character.PrimaryPart.Position).Magnitude
+								if distanceTo < bedSearchRange then
+									bedSearchRange = distanceTo
+									nearestBed = _v
+								end
+							end
+						end
+					end
+				end
+				if IgnoreBedSheildEndTime == true then
+					for _k, _v in next, CollectionService:GetTagged("bed") do
+						local bedColorInfo = (
+							_v:FindFirstChild("Bed") and _v:FindFirstChild("Bed").BrickColor
+							or _v:FindFirstChild("bed"):FindFirstChild("Bed") and _v
+								:FindFirstChild("bed")
+								:FindFirstChild("Bed").BrickColor
+							or nil
+						)
+						if bedColorInfo and bedColorInfo ~= __safeTeamColor(LocalPlayer) then
+							local distanceTo = (_v.Position - LocalPlayer.Character.PrimaryPart.Position).Magnitude
+							if distanceTo < bedSearchRange then
+								bedSearchRange = distanceTo
+								nearestBed = _v
+							end
+						end
+					end
+				end
+			end
+			return nearestBed, bedSearchRange
+		end
+		local function findNearestShop(searchRange)
+			local searchRange = searchRange or math.huge
+			local var242 = nil
+			task.spawn(function()
+				for _k, _v in next, CollectionService:GetTagged("BedwarsTeamUpgrader") do
+					local distanceTo = (_v.Position - LocalPlayer.Character.PrimaryPart.Position).Magnitude
+					if distanceTo < searchRange then
+						searchRange = distanceTo
+						var242 = _v
+					end
+				end
+			end)
+			task.spawn(function()
+				for _k, _v in next, CollectionService:GetTagged("BedwarsItemShop") do
+					local distanceTo = (_v.Position - LocalPlayer.Character.PrimaryPart.Position).Magnitude
+					if distanceTo < searchRange then
+						searchRange = distanceTo
+						var242 = _v
+					end
+				end
+			end)
+			return var242
+		end
+		local function findNearestOre(searchRange)
+			local oreSearchDist = searchRange or math.huge
+			local nearestOre = nil
+			for _k, _v in next, AllBlocks do
+				if _v.Name:lower():find("ore") then
+					local distanceTo = (_v.Position - LocalPlayer.Character.PrimaryPart.Position).Magnitude
+					if distanceTo < oreSearchDist then
+						oreSearchDist = distanceTo
+						nearestOre = _v
+					end
+				end
+			end
+			return nearestOre
+		end
+		function ValidateTarget(_v, Wallcheck, fovAngle)
+			if fovAngle < (25 + 335) then
+				local lookVector = LocalPlayer.Character.PrimaryPart.CFrame.LookVector
+				local targetDirection = (_v.PrimaryPart.Position - Camera.CFrame.Position).Unit
+				local targetAngle = math.deg(math.acos(math.clamp(targetDirection:Dot(lookVector), -1, 1))) * 2
+				if targetAngle < fovAngle then
+					if Wallcheck == true then
+						local raycastParams = RaycastParams.new()
+						raycastParams.FilterDescendantsInstances = { Workspace:FindFirstChild("Map") }
+						raycastParams.FilterType = Enum.RaycastFilterType.Include
+						local directionToTarget = (_v.PrimaryPart.Position - LocalPlayer.Character.PrimaryPart.Position)
+						local wallRaycast = Workspace:Raycast(LocalPlayer.Character.PrimaryPart.Position, directionToTarget, raycastParams)
+						if not wallRaycast then
+							return true
+						end
+						if wallRaycast then
+							print(wallRaycast)
+						end
+						return false
+					else
+						return true
+					end
+				else
+					return false
+				end
+			else
+				if Wallcheck == true then
+					local raycastParams = RaycastParams.new()
+					raycastParams.FilterDescendantsInstances = { Workspace:FindFirstChild("Map") }
+					raycastParams.FilterType = Enum.RaycastFilterType.Include
+					local directionToTarget = (_v.PrimaryPart.Position - LocalPlayer.Character.PrimaryPart.Position)
+					local wallRaycast = Workspace:Raycast(LocalPlayer.Character.PrimaryPart.Position, directionToTarget, raycastParams)
+					if not wallRaycast then
+						return true
+					end
+					return false
+				else
+					return true
+				end
+			end
+		end
+		function isFullySurrounded(dragProgress)
+			local blocksSurrounded = 0
+			for _k, _v in next, NormalIds do
+				local blockPosition = (dragProgress + (Vector3.FromNormalId(_v) * 3))
+				local woolBlock = getBlockAt(blockPosition)
+				if woolBlock then
+					blocksSurrounded = blocksSurrounded + 1
+				end
+			end
+			return blocksSurrounded == 5
+		end
+		local function playAnimFrames(animFrames)
+			if Viewmodel and RightWristC0 then
+				for _k, _v in next, animFrames do
+					local tweenInfo =
+						TweenInfo.new(_v.Time, Enum.EasingStyle.Linear, Enum.EasingDirection.In, 0, false, 0)
+					local wristTween = TweenService:Create(
+						Viewmodel.RightHand.RightWrist,
+						tweenInfo,
+						{ C0 = (RightWristC0 * _v.CFrame) }
+					)
+					wristTween:Play()
+					task.wait(_v.Time)
+				end
+			end
+		end
+		local function getDeviceType()
+			if UserInputService.TouchEnabled == true and UserInputService.KeyboardEnabled == false then
+				return "Mobile"
+			end
+			return "PC"
+		end
+		local function getMatchState()
+			return ClientStore:getState().Game.matchState
+		end
+		local function tryBuyItem(configInfo, inventory)
+			local inventory = (inventory and inventory.items or GetInventory(LocalPlayer).items)
+			for _k, _v in next, inventory do
+				if
+					_v.itemType == configInfo[1]["shopItem"]["currency"]
+					and _v.amount >= configInfo[1]["shopItem"]["price"]
+				then
+					Remotes.BedwarsPurchaseItemRemote:InvokeServer(unpack(configInfo))
+				end
+			end
+		end
+		local function getQueueType()
+			if IsLimitedExecutor == true then
+				return Workspace:GetAttribute("QueueType") or "bedwars_test"
+			else
+				local clientState = ClientStore:getState()
+				return clientState.Game.queueType or Workspace:GetAttribute("QueueType") or "bedwars_test"
+			end
+		end
+		function GetInventory(player)
+			local player = player or LocalPlayer
+			if IsLimitedExecutor == true and not BedwarsFunctions.GetInventory then
+				local inventoryItems = (
+					IsAlive(player) == true
+						and LocalPlayer.Character:FindFirstChild("InventoryFolder").Value:GetChildren()
+					or {}
+				)
+				local inventory = {}
+				for _k, _v in next, inventoryItems do
+					inventory[_v] = {
+						tool = _v,
+						itemType = tostring(_v),
+						amount = _v:GetAttribute("Amount"),
+					}
+				end
+				return inventory
+			else
+				local inventory = BedwarsFunctions.GetInventory(player)
+				return inventory
+			end
+		end
+		local function cloneCharacter(KeepCape, ControlMovements)
+			LocalPlayer.Character.Archivable = true
+			local characterClone = LocalPlayer.Character:Clone()
+			LocalPlayer.Character.Archivable = false
+			for _k, _v in next, characterClone:GetDescendants() do
+				if _v:IsA("Script") or _v:IsA("LocalScript") then
+					_v:Destroy()
+				end
+				if _v:IsA("BasePart") then
+					_v.CanCollide = false
+				end
+			end
+			if KeepCape == false then
+				for _k, _v in next, characterClone:GetDescendants() do
+					if _v:IsA("BasePart") and _v.Name == "Cape" then
+						_v:Destroy()
+					end
+				end
+			end
+			characterClone.Parent = Workspace
+			characterClone.Name = "Clone"
+			characterClone.PrimaryPart.Anchored = true
+			characterClone.PrimaryPart.CFrame = LocalPlayer.Character.PrimaryPart.CFrame
+			Camera.CameraSubject = characterClone.Humanoid
+			local charAnimator = LocalPlayer.Character.Humanoid:FindFirstChild("Animator")
+			local cloneAnimator = characterClone.Humanoid:FindFirstChild("Animator")
+			local loadedAnimTracks = {}
+			local function copyAnimTrack(animTrackArg)
+				local animId = animTrackArg.Animation.AnimationId
+				if loadedAnimTracks[animId] then
+					loadedAnimTracks[animId]:Stop()
+				end
+				local clonedAnimTrack = cloneAnimator:LoadAnimation(animTrackArg.Animation)
+				clonedAnimTrack:Play(0, animTrackArg.WeightCurrent, animTrackArg.Speed)
+				loadedAnimTracks[animId] = clonedAnimTrack
+			end
+			for _k, _v in next, charAnimator:GetPlayingAnimationTracks() do
+				copyAnimTrack(_v)
+			end
+			UILib["CloneConnection2"] = charAnimator.AnimationPlayed:Connect(function(animTrack)
+				copyAnimTrack(animTrack)
+			end)
+			task.spawn(function()
+				UILib["CloneConnection"] = RunService.RenderStepped:Connect(function()
+					if characterClone and characterClone.Parent then
+						if ControlMovements == true then
+							characterClone.PrimaryPart.CFrame = CFrame.new(
+								LocalPlayer.Character.PrimaryPart.Position.X,
+								characterClone.PrimaryPart.Position.Y,
+								LocalPlayer.Character.PrimaryPart.Position.Z
+							) * (LocalPlayer.Character.PrimaryPart.CFrame - LocalPlayer.Character.PrimaryPart.CFrame.Position)
+						end
+					else
+						characterClone = nil
+						UILib["CloneConnection"]:Disconnect()
+						UILib["CloneConnection2"]:Disconnect()
+					end
+				end)
+			end)
+			return characterClone
+		end
+		local function damageBlock(dragProgress, Bed)
+			if Bed == false or Bed == nil then
+				Remotes.DamageBlockRemote:InvokeServer({
+					blockRef = {
+						blockPosition = roundToGrid(dragProgress),
+					},
+					hitPosition = roundToGrid(dragProgress),
+					hitNormal = Vector3.yAxis,
+				})
+			end
+			if Bed == true then
+				Remotes.DamageBlockRemote:InvokeServer({
+					blockRef = {
+						blockPosition = roundToGrid(dragProgress),
+					},
+					hitPosition = dragProgress,
+					hitNormal = Vector3.FromNormalId(NormalIds[3]),
+				})
+			end
+		end
+		function DecimalRound(Number, DigitsPast0)
+			DigitsPast0 = math.pow((4 + 6), DigitsPast0)
+			Number = (Number * DigitsPast0)
+			if Number >= 0 then
+				Number = math.floor(Number + 0.5)
+			end
+			if Number < 0 then
+				Number = math.ceil(Number - 0.5)
+			end
+			return (Number / DigitsPast0)
+		end
+		local function getBestSword(player)
+			local bestSwordDPS, bestSwordItem = -math.huge, nil
+			local bestAttackSpeed = 0
+			for _k, _v in next, GetSwords(player) do
+				local swordMeta = BedwarsFunctions.GetItemMeta(_v.itemType).sword
+				local swordDPS = (swordMeta.damage / swordMeta.attackSpeed)
+				if swordDPS > bestSwordDPS then
+					bestSwordDPS = swordDPS
+					bestSwordItem = _v
+					bestAttackSpeed = swordMeta.attackSpeed
+				end
+			end
+			return bestSwordDPS, bestSwordItem, bestAttackSpeed
+		end
+		local function getSnowball(player)
+			for _k, _v in next, GetInventory(player).items do
+				if _v.itemType:find("snowball") then
+					local snowballMeta = Meta.ProjectileMeta[_v.itemType]
+					local projGravityValue = (
+						snowballMeta.gravitationalAcceleration and snowballMeta.gravitationalAcceleration
+						or Workspace.Gravity
+					)
+					local launchSpeed = (snowballMeta.launchVelocity and snowballMeta.launchVelocity or (22 + 78))
+					return _v, projGravityValue, launchSpeed
+				end
+			end
+			return nil, 0, nil
+		end
+		local function getFireball(player)
+			for _k, _v in next, GetInventory(player).items do
+				if _v.itemType == "fireball" then
+					local fireballMeta = Meta.ProjectileMeta[_v.itemType]
+					local projGravityValue = (
+						fireballMeta.gravitationalAcceleration and fireballMeta.gravitationalAcceleration or Workspace.Gravity
+					)
+					local launchSpeed = (fireballMeta.launchVelocity and fireballMeta.launchVelocity or (44 + 56))
+					return _v, projGravityValue, launchSpeed
+				end
+			end
+			return nil, 0, nil
+		end
+		local function equipItem(Item)
+			if RequestLimits.SetInvItem.CurrentRequests < RequestLimits.SetInvItem.MaxRequestPerMinute then
+				RequestLimits.SetInvItem.CurrentRequests = RequestLimits.SetInvItem.CurrentRequests + 1
+				Remotes.SetInvItemRemote:InvokeServer({ hand = Item })
+			end
+		end
+		local function playSoundAtPlayer(SoundId, soundVolume)
+			soundVolume = soundVolume or 0.5
+			local soundHolder = Instance.new("Part")
+			soundHolder.Parent = Workspace
+			soundHolder.Name = "SoundHolder"
+			soundHolder.Transparency = 1
+			soundHolder.CanCollide = false
+			soundHolder.Anchored = true
+			soundHolder.Position = Vector3.new(0, 0, 0)
+			soundHolder.CFrame = (
+				IsAlive(LocalPlayer) == true and LocalPlayer.Character.PrimaryPart.CFrame
+				or CFrame.new(Vector3.new(0, 0, 0))
+			)
+			soundHolder.Size = Vector3.new(1, 1, 1)
+			local soundVolume = Instance.new("Sound")
+			soundVolume.Parent = soundHolder
+			soundVolume.RollOffMinDistance = (1 + 9)
+			soundVolume.RollOffMaxDistance = (18 + 42)
+			soundVolume.RollOffMode = Enum.RollOffMode.InverseTapered
+			soundVolume.SoundId = SoundId
+			soundVolume.Volume = 0.5
+			soundVolume.Ended:Connect(function()
+				soundHolder:Destroy()
+			end)
+			soundVolume:Play()
+		end
+		function GetSwords(player)
+			player = player or LocalPlayer
+			local swordList = {}
+			for _k, _v in next, GetInventory(player).items do
+				local swordMeta = BedwarsFunctions.GetItemMeta(_v.itemType).sword
+				if swordMeta then
+					table.insert(swordList, _v)
+				end
+			end
+			return swordList
+		end
+		function GetSpeed()
+			local speedValue = 0
+			local speedBoostAttr = LocalPlayer.Character:GetAttribute("SpeedBoost")
+			if speedBoostAttr and speedBoostAttr > 1 then
+				speedValue = (speedValue + (8 * (speedBoostAttr - 1)))
+			end
+			if LocalPlayer.Character:GetAttribute("GrimReaperChannel") then
+				speedValue = (speedValue + (7 + 13))
+			end
+			if WindOrbCount > 0 then
+				speedValue = speedValue + (5 + 14) + (WindOrbCount / 5)
+			end
+			if (tick() - LastCatPounceTime) <= 1.4 then
+				speedValue = (speedValue + (IsGhostMode == true and 2 or (3 + 17)))
+			end
+			if (tick() - LastJadeHammerTime) <= 0.5 then
+				speedValue = (speedValue + (IsGhostMode == true and 2 or (21 + 4)))
+			end
+			if KrystalDisablerActive == true then
+				speedValue = speedValue + (IsGhostMode == true and 2 or Config.KrystalDisabler.DisablerSpeed.Value)
+			end
+			if DamageBoostActive == true then
+				speedValue = (speedValue + (IsGhostMode == true and 2 or (16 + 4)))
+			end
+			speedValue = ((speedValue + Config.Speed.Speed.Value) - (14 + 6))
+			return speedValue
+		end
+		local function getWool(WoolOnly)
+			local blockList = nil
+			for _k, _v in next, GetInventory(LocalPlayer).items do
+				local blockMeta = BedwarsFunctions.GetItemMeta(_v.itemType)
+				if blockMeta and blockMeta.block then
+					if WoolOnly == true then
+						if _v.itemType:find("wool") then
+							return _v
+						end
+					else
+						blockList = {}
+						table.insert(blockList, _v)
+					end
+				end
+			end
+			return blockList
+		end
+		local function getArmorReduction(player)
+			player = player or LocalPlayer
+			if IsAlive(player) == true then
+				local armor0Ok = pcall(function()
+					return Workspace[player.Name].ArmorInvItem_0.Value.Name
+				end)
+				local helmet
+				if armor0Ok then
+					helmet = Workspace[player.Name].ArmorInvItem_0.Value.Name
+				end
+				local helmetReduction = 0
+				local armor1Ok = pcall(function()
+					return Workspace[player.Name].ArmorInvItem_1.Value.Name
+				end)
+				local chestplate
+				if armor1Ok then
+					chestplate = Workspace[player.Name].ArmorInvItem_1.Value.Name
+				end
+				local armorBootsReduction = 0
+				local armor2Ok = pcall(function()
+					return Workspace[player.Name].ArmorInvItem_2.Value.Name
+				end)
+				local boots
+				if armor2Ok then
+					boots = Workspace[player.Name].ArmorInvItem_2.Value.Name
+				end
+				local bootsReduction = 0
+				if helmet then
+					helmetReduction = BedwarsFunctions.GetItemMeta(helmet).armor.damageReductionMultiplier
+				end
+				if chestplate then
+					armorBootsReduction = BedwarsFunctions.GetItemMeta(chestplate).armor.damageReductionMultiplier
+				end
+				if boots then
+					bootsReduction = BedwarsFunctions.GetItemMeta(boots).armor.damageReductionMultiplier
+				end
+				local totalArmorReduction = (helmetReduction + armorBootsReduction + bootsReduction)
+				return totalArmorReduction, helmet, chestplate, boots
+			end
+		end
+		function HasItem(moduleName, Find)
+			Find = Find or false
+			for _k, _v in next, GetInventory(LocalPlayer).items do
+				if _v.itemType == moduleName or Find == true and _v.itemType:find(moduleName) or false then
+					return _v
+				end
+			end
+			return nil
+		end
+		function IsAlive(player)
+			if not player.Character then
+				return false
+			end
+			if not player.Character:FindFirstChildOfClass("Humanoid") then
+				return false
+			end
+			if player.Character:GetAttribute("Health") <= 0 then
+				return false
+			end
+			if not player.Character.PrimaryPart then
+				return false
+			end
+			return true
+		end
+		local combatTab = UILib:CreateTab(
+			"Combat",
+			"rbxassetid://139561980250202",
+			UDim2.new(0.260, 0, 0.743),
+			UDim2.new(0.745, 0, 0.3, 0)
+		)
+		local blatantTab = UILib:CreateTab(
+			"Blatant",
+			"rbxassetid://114128273804873",
+			UDim2.new(0.179, 0, 0.800, 0),
+			UDim2.new(0.8, 0, 0.168, 0)
+		)
+		local utilityTab = UILib:CreateTab(
+			"Utility",
+			"rbxassetid://115536000607176",
+			UDim2.new(0.132, 0, 0.6, 0),
+			UDim2.new(0.808, 0, 0.25, 0)
+		)
+		local worldTab = UILib:CreateTab(
+			"World",
+			"rbxassetid://79274861207680",
+			UDim2.new(0.132, 0, 0.6, 0),
+			UDim2.new(0.8, 0, 0.28, 0)
+		)
+		local otherTab =
+			UILib:CreateTab("Other", "rbxassetid://0", UDim2.new(0.260, 0, 0.743), UDim2.new(0.745, 0, 0.3, 0))
+		task.spawn(function()
+			local jadeHammerToggle = combatTab:CreateToggle({
+				Name = "JadeHammerExploit",
+				Function = function()
+					repeat
+						task.wait(1 / Config.JadeHammerExploit.SpamSpeed.Value)
+						if IsAlive(LocalPlayer) == true and getMatchState() ~= 0 then
+							local jadeHammer = HasItem("jade_hammer", true)
+							if
+								jadeHammer
+								and (tick() - LastJadeHammerTime) > 6
+								and LocalPlayer.Character.Humanoid.MoveDirection.Magnitude > 0
+							then
+								local nearestEntity = FindNearestPlayer((5 + 15))
+								if not nearestEntity then
+									if Config.JadeHammerExploit.Entities.Value == true then
+										local nearestEntityJade = findNearestEntity((19 + 1))
+										if nearestEntityJade then
+											nearestEntity = nearestEntityJade
+										end
+									end
+								else
+									nearestEntity = nearestEntity.Character
+								end
+								if nearestEntity and Config.JadeHammerExploit.Smash.Value == true and IsGhostMode == false then
+									LocalPlayer.Character.PrimaryPart.CFrame = CFrame.new(
+										LocalPlayer.Character.PrimaryPart.Position + Vector3.new(0, (73 + 77), 0)
+									)
+									task.wait(0.5)
+									task.spawn(function()
+										task.wait(0.1)
+										repeat
+											task.wait()
+											local directionToTarget = Vector3.new(
+												nearestEntity.PrimaryPart.Position.X
+													- LocalPlayer.Character.PrimaryPart.Position.X,
+												0,
+												nearestEntity.PrimaryPart.Position.Z
+													- LocalPlayer.Character.PrimaryPart.Position.Z
+											).Unit * 23.3
+											LocalPlayer.Character.PrimaryPart.AssemblyLinearVelocity = Vector3.new(
+												directionToTarget.X,
+												LocalPlayer.Character.PrimaryPart.AssemblyLinearVelocity.Y,
+												directionToTarget.Z
+											)
+										until (tick() - LastJadeHammerTime) > 2.3
+									end)
+									LastJadeHammerTime = tick()
+									equipItem(jadeHammer.tool)
+									LocalPlayer.Character.HandInvItem.Value = jadeHammer.tool
+									GlobalControllers.AbilityController:useAbility("jade_hammer_jump")
+								end
+								if Config.JadeHammerExploit.Speed.Value == true then
+									LastJadeHammerTime = tick()
+									equipItem(jadeHammer.tool)
+									LocalPlayer.Character.HandInvItem.Value = jadeHammer.tool
+									GlobalControllers.AbilityController:useAbility("jade_hammer_jump")
+								end
+							end
+						end
+					until Config.JadeHammerExploit.Value == false or shared[SharedUninjectKey] == true
+				end,
+				HoverText = "Auto Uses The Hammer To Reach High Speeds And A Lot Of Damage 😅",
+			})
+			jadeHammerToggle:CreateSlider({
+				Name = "SpamSpeed",
+				Function = function() end,
+				MaximumValue = (61 + 39),
+				DefaultValue = (74 + 26),
+			})
+			jadeHammerToggle:CreateToggle({
+				Name = "Entities",
+				Function = function() end,
+				DefaultValue = false,
+			})
+			jadeHammerToggle:CreateToggle({
+				Name = "Speed",
+				Function = function() end,
+				DefaultValue = false,
+			})
+			jadeHammerToggle:CreateToggle({
+				Name = "Smash",
+				Function = function() end,
+				DefaultValue = true,
+			})
+			task.spawn(function()
+				repeat
+					task.wait()
+					if
+						IsAlive(LocalPlayer) == true
+						and (tick() - LastJadeHammerTime) <= 1
+						and Config.JadeHammerExploit.Value == true
+					then
+						local jadeHammer = HasItem("jade_hammer", true)
+						if jadeHammer then
+							equipItem(jadeHammer.tool)
+							LocalPlayer.Character.HandInvItem.Value = jadeHammer.tool
+						end
+					end
+				until shared[SharedUninjectKey] == true
+			end)
+		end)
+		task.spawn(function()
+			local originalLaunchCalc = GlobalControllers.ProjectileController.calculateImportantLaunchValues
+			local projAimbotToggle = combatTab:CreateToggle({
+				Name = "ProjectileAimbot",
+				Function = function()
+					if Config.ProjectileAimbot.Value == true then
+						originalLaunchCalc = GlobalControllers.ProjectileController.calculateImportantLaunchValues
+						GlobalControllers.ProjectileController.calculateImportantLaunchValues = function(
+							self,
+							projMeta,
+							shooter,
+							projectileDef,
+							explicitLaunchPos,
+							...
+						)
+							if IsAlive(LocalPlayer) == true then
+								local targetEntity
+								if Config.ProjectileAimbot.Targets.Entities.Value == true then
+									local nearestEntity = findNearestEntity(
+										Config.ProjectileAimbot.Range.Value,
+										false,
+										(IsGhostMode == true and true or Config.ProjectileAimbot.WallCheck.Value),
+										Config.ProjectileAimbot.Angle.Value
+									)
+									if nearestEntity then
+										targetEntity = {
+											PrimaryPart = nearestEntity.PrimaryPart,
+											Humanoid = {
+												HipHeight = (nearestEntity.Humanoid and nearestEntity.Humanoid.HipHeight or 0),
+												Jump = (nearestEntity.Humanoid and nearestEntity.Humanoid.Jump or false),
+											},
+										}
+									end
+								end
+								if Config.ProjectileAimbot.Targets.Players.Value == true then
+									local targetPlayer = FindNearestPlayer(
+										Config.ProjectileAimbot.Range.Value,
+										(IsGhostMode == true and true or Config.ProjectileAimbot.WallCheck.Value),
+										Config.ProjectileAimbot.Angle.Value
+									)
+									if targetPlayer then
+										targetEntity = targetPlayer.Character
+									end
+								end
+								if targetEntity then
+									local launchPos = (explicitLaunchPos or self:getLaunchPosition(projectileDef))
+									if not launchPos then
+										return originalLaunchCalc(self, projMeta, shooter, projectileDef, explicitLaunchPos)
+									end
+									local projMeta2 = projMeta:getProjectileMeta()
+									launchPos = launchPos + (projMeta.fromPositionOffset or Vector3.zero)
+									local gravityAccel = (projMeta2.gravitationalAcceleration or 196.2)
+										* (projMeta.gravityMultiplier or 1)
+									local launchSpeed = (projMeta2.launchVelocity or (56 + 44))
+										* (projMeta.velocityMultiplier or 1)
+									local predictedPos = predictLaunchPos(
+										gravityAccel,
+										launchSpeed,
+										targetEntity.PrimaryPart.Position + Vector3.new(0, 1, 0),
+										targetEntity.PrimaryPart.Velocity,
+										targetEntity.Humanoid.HipHeight,
+										targetEntity.Humanoid.Jump and 0.5 or 0
+									)
+									local entityDistance2 = (
+										LocalPlayer.Character.PrimaryPart.Position - targetEntity.PrimaryPart.Position
+									).Magnitude
+									local aimJumpModifier = (
+										targetEntity.Humanoid.Jump
+											and (entityDistance2 > (48 + 2) and entityDistance2 / (78 + 72) or entityDistance2 > (66 + 34) and entityDistance2 / (31 + 34) or entityDistance2 > (55 + 95) and entityDistance2 / (11 + 19))
+										or 0
+									)
+									return {
+										initialVelocity = ((predictedPos + Vector3.new(0, aimJumpModifier, 0)) - launchPos).Unit * launchSpeed,
+										positionFrom = launchPos,
+										deltaT = (projMeta2.predictionLifetimeSec or projMeta2.lifetimeSec or 4),
+										gravitationalAcceleration = gravityAccel,
+										drawDurationSeconds = math.random(0, 3),
+									}
+								end
+								return originalLaunchCalc(self, projMeta, shooter, projectileDef, explicitLaunchPos, ...)
+							end
+							return originalLaunchCalc(self, projMeta, shooter, projectileDef, explicitLaunchPos, ...)
+						end
+					end
+					if Config.ProjectileAimbot.Value == false then
+						GlobalControllers.ProjectileController.calculateImportantLaunchValues = originalLaunchCalc
+					end
+				end,
+				HoverText = "Automatically Aims Towards Players ⚾",
+			})
+			projAimbotToggle:CreateToggle({
+				Name = "WallCheck",
+				Function = function() end,
+				DefaultValue = false,
+			})
+			projAimbotToggle:CreateSlider({
+				Name = "Angle",
+				Function = function() end,
+				MaximumValue = (244 + 116),
+				DefaultValue = (111 + 249),
+			})
+			projAimbotToggle:CreateSlider({
+				Name = "Range",
+				Function = function() end,
+				MaximumValue = (72 + 228),
+				DefaultValue = (254 + 46),
+			})
+			local aimbotTargetsDropdown = projAimbotToggle:CreateDropdown({
+				Name = "Targets",
+				HoverText = "Which Entities Will Be Targetted While Using ProjectileAimbot",
+			})
+			aimbotTargetsDropdown:CreateToggle({
+				Name = "Entities",
+				Function = function() end,
+				DefaultValue = false,
+			})
+			aimbotTargetsDropdown:CreateToggle({ Name = "Players", Function = function() end, DefaultValue = true })
+			UnInjectEvent.Event:Connect(function()
+				GlobalControllers.ProjectileController.calculateImportantLaunchValues = originalLaunchCalc
+			end)
+		end)
+		task.spawn(function()
+			if IsGhostMode == false then
+				local projectileLastFire = {
+					Snowballs = tick(),
+					Fireballs = tick(),
+					Arrows = tick(),
+				}
+				local function spawnProjectileTrail(cameraPos, directionToTarget, Duration)
+					local trailPart = Instance.new("Part")
+					trailPart.Parent = Workspace
+					trailPart.Name = "ProjectileTrail"
+					trailPart.Transparency = 1
+					trailPart.CanCollide = false
+					trailPart.Anchored = true
+					trailPart.CFrame = CFrame.lookAt(cameraPos, cameraPos + directionToTarget)
+					trailPart.Size = Vector3.new(1, 1, 1)
+					local trailAttachment0 = Instance.new("Attachment")
+					trailAttachment0.Position = Vector3.new(0, 0, -0.15)
+					trailAttachment0.Parent = trailPart
+					local trailAttachment = Instance.new("Attachment")
+					trailAttachment.Position = Vector3.new(0, 0, 0.15)
+					trailAttachment.Parent = trailPart
+					local trail = Instance.new("Trail")
+					trail.Parent = trailPart
+					trail.Name = "Trail"
+					trail.LightEmission = 1
+					trail.Attachment0 = trailAttachment0
+					trail.Attachment1 = trailAttachment
+					trail.WidthScale = NumberSequence.new(0.3)
+					trail.FaceCamera = true
+					trail.MinLength = 0.01
+					trail.Lifetime = 0.5
+					local trailLookCFrame = CFrame.lookAt(Vector3.new(0, 0, 0), directionToTarget)
+					local trailStartTime = tick()
+					local projectileTrailConn
+					projectileTrailConn = RunService.RenderStepped:Connect(function()
+						if (tick() - trailStartTime) >= Duration then
+							projectileTrailConn:Disconnect()
+							trailPart:Destroy()
+							return
+						end
+						trailPart.CFrame = CFrame.new(cameraPos + directionToTarget * (tick() - trailStartTime)) * trailLookCFrame
+					end)
+				end
+				local function generateShotId()
+					local shotGuid = HttpService:GenerateGUID(false)
+					return string.upper((shotGuid:split("-"))[1])
+				end
+				local projectileAuraToggle = combatTab:CreateToggle({
+					Name = "ProjectileAura",
+					Function = function()
+						repeat
+							task.wait(0)
+							if getMatchState() ~= 0 then
+								local targetEntity
+								if Config.ProjectileAura.Targets.Entities.Value == true then
+									local nearestEntity = findNearestEntity(Config.ProjectileAura.Range.Value, false, true)
+									if nearestEntity then
+										targetEntity = {
+											PrimaryPart = nearestEntity.PrimaryPart,
+											Humanoid = {
+												HipHeight = (nearestEntity.Humanoid and nearestEntity.Humanoid.HipHeight or 0),
+												Jump = (nearestEntity.Humanoid and nearestEntity.Humanoid.Jump or false),
+											},
+										}
+									end
+								end
+								if Config.ProjectileAura.Targets.Players.Value == true then
+									local targetPlayer = FindNearestPlayer(Config.ProjectileAura.Range.Value, true)
+									if targetPlayer then
+										targetEntity = targetPlayer.Character
+									end
+								end
+								if targetEntity then
+									local lookVector = (targetEntity.PrimaryPart.Position - Camera.CFrame.Position).Unit
+									local cameraAngleDiff = Camera.CFrame.LookVector:Dot(lookVector)
+									local fovAngle = math.deg(math.acos(cameraAngleDiff)) * 2
+									if fovAngle > Config.ProjectileAura.Angle.Value then
+										return
+									end
+									task.spawn(function()
+										if Config.ProjectileAura.Projectiles.Snowballs.Value == true then
+											local snowballItem, projGravityValue, launchSpeed = getSnowball(LocalPlayer)
+											if snowballItem and (tick() - projectileLastFire.Snowballs) > 0.1 then
+												projectileLastFire.Snowballs = tick()
+												task.spawn(function()
+													if Config.ProjectileAura.SwitchToItem.Value == true then
+														equipItem(snowballItem.tool)
+													end
+												end)
+												local entityDistance2 = (
+													LocalPlayer.Character.PrimaryPart.Position
+													- targetEntity.PrimaryPart.Position
+												).Magnitude
+												local predictedPos = predictLaunchPos(
+													projGravityValue,
+													launchSpeed,
+													targetEntity.PrimaryPart.Position,
+													targetEntity.PrimaryPart.Velocity,
+													targetEntity.Humanoid.HipHeight,
+													(targetEntity.Humanoid.Jump and 0.5 or 0)
+												)
+												local directionToTarget = CFrame.lookAt(
+													LocalPlayer.Character.PrimaryPart.Position,
+													(predictedPos - Vector3.new(0, 4, 0))
+												).LookVector * launchSpeed
+												Remotes.ProjectileFireRemote:InvokeServer(
+													snowballItem.tool,
+													snowballItem.itemType,
+													snowballItem.itemType,
+													LocalPlayer.Character.Head.Position,
+													LocalPlayer.Character.PrimaryPart.Position,
+													directionToTarget,
+													generateShotId(),
+													{
+														shotId = generateShotId(),
+														drawDurationSec = 0.85,
+													},
+													Workspace:GetServerTimeNow() - 0.045
+												)
+												if Config.ProjectileAura.ProjectileTrail.Value == true then
+													spawnProjectileTrail(
+														LocalPlayer.Character.Head.Position,
+														directionToTarget,
+														entityDistance2 / launchSpeed
+													)
+												end
+												local launchSounds =
+													BedwarsFunctions.GetItemMeta(snowballItem.itemType).projectileSource.launchSound
+												if launchSounds then
+													local soundVolume = launchSounds[math.random(1, #launchSounds)]
+													playSoundAtPlayer(soundVolume)
+												end
+											end
+										end
+									end)
+									task.spawn(function()
+										if Config.ProjectileAura.Projectiles.Fireballs.Value == true then
+											local fireballItem, projGravityValue, launchSpeed = getFireball(LocalPlayer)
+											if fireballItem and (tick() - projectileLastFire.Fireballs) > 0.1 then
+												projectileLastFire.Fireballs = tick()
+												task.spawn(function()
+													if Config.ProjectileAura.SwitchToItem.Value == true then
+														equipItem(fireballItem.tool)
+													end
+												end)
+												local entityDistance2 = (
+													LocalPlayer.Character.PrimaryPart.Position
+													- targetEntity.PrimaryPart.Position
+												).Magnitude
+												local predictedPos = predictLaunchPos(
+													projGravityValue,
+													launchSpeed,
+													targetEntity.PrimaryPart.Position,
+													targetEntity.PrimaryPart.Velocity,
+													targetEntity.Humanoid.HipHeight,
+													(targetEntity.Humanoid.Jump and 0.5 or 0)
+												)
+												local directionToTarget = CFrame.lookAt(
+													LocalPlayer.Character.PrimaryPart.Position,
+													(predictedPos - Vector3.new(0, 4, 0))
+												).LookVector * launchSpeed
+												Remotes.ProjectileFireRemote:InvokeServer(
+													fireballItem.tool,
+													fireballItem.itemType,
+													fireballItem.itemType,
+													LocalPlayer.Character.Head.Position,
+													LocalPlayer.Character.PrimaryPart.Position,
+													directionToTarget,
+													generateShotId(),
+													{
+														shotId = generateShotId(),
+														drawDurationSec = 0.85,
+													},
+													Workspace:GetServerTimeNow() - 0.045
+												)
+												if Config.ProjectileAura.ProjectileTrail.Value == true then
+													spawnProjectileTrail(
+														LocalPlayer.Character.Head.Position,
+														directionToTarget,
+														entityDistance2 / launchSpeed
+													)
+												end
+												local launchSounds =
+													BedwarsFunctions.GetItemMeta(fireballItem.itemType).projectileSource.launchSound
+												if launchSounds then
+													local soundVolume = launchSounds[math.random(1, #launchSounds)]
+													playSoundAtPlayer(soundVolume)
+												end
+											end
+										end
+									end)
+									task.spawn(function()
+										if Config.ProjectileAura.Projectiles.Arrows.Value == true then
+											local projGravity, fireDelay, launchSpeed, item2, projectileType, projectileItem =
+												getBestArrowSetup(LocalPlayer)
+											if
+												fireDelay
+												and item2
+												and projectileItem
+												and (tick() - projectileLastFire.Arrows) > fireDelay
+											then
+												projectileLastFire.Arrows = tick()
+												task.spawn(function()
+													if Config.ProjectileAura.SwitchToItem.Value == true then
+														equipItem(item2.tool)
+													end
+												end)
+												local predictedPos = predictLaunchPos(
+													projGravity,
+													launchSpeed,
+													targetEntity.PrimaryPart.Position,
+													targetEntity.PrimaryPart.Velocity,
+													targetEntity.Humanoid.HipHeight,
+													(targetEntity.Humanoid.Jump and -6 or 0)
+												)
+												local entityDistance2 = (
+													LocalPlayer.Character.PrimaryPart.Position
+													- targetEntity.PrimaryPart.Position
+												).Magnitude
+												local aimJumpModifier = (
+													targetEntity.Humanoid.Jump
+														and (entityDistance2 > (21 + 29) and entityDistance2 / (111 + 39) or entityDistance2 > (25 + 75) and entityDistance2 / (58 + 7) or entityDistance2 > (89 + 61) and entityDistance2 / (1 + 29))
+													or 0
+												)
+												local directionToTarget = CFrame.lookAt(
+													LocalPlayer.Character.PrimaryPart.Position,
+													(predictedPos + Vector3.new(0, aimJumpModifier, 0))
+												).LookVector * launchSpeed
+												local playerModule = Remotes.ProjectileFireRemote:InvokeServer(
+													item2.tool,
+													projectileItem.itemType,
+													projectileType,
+													LocalPlayer.Character.Head.Position,
+													LocalPlayer.Character.PrimaryPart.Position,
+													directionToTarget,
+													generateShotId(),
+													{
+														shotId = generateShotId(),
+														drawDurationSec = (
+															item2.itemType == "wood_bow" and 0.85 or 0
+														),
+													},
+													Workspace:GetServerTimeNow() - 0.045
+												)
+												if Config.ProjectileAura.ProjectileTrail.Value == true then
+													spawnProjectileTrail(
+														LocalPlayer.Character.Head.Position,
+														directionToTarget,
+														entityDistance2 / launchSpeed
+													)
+												end
+												if playerModule then
+													local launchSounds =
+														BedwarsFunctions.GetItemMeta(item2.itemType).projectileSource.launchSound
+													if launchSounds then
+														local soundVolume = launchSounds[math.random(1, #launchSounds)]
+														playSoundAtPlayer(soundVolume)
+													end
+												end
+											end
+										end
+									end)
+								end
+							end
+						until Config.ProjectileAura.Value == false or shared[SharedUninjectKey] == true
+					end,
+					HoverText = "Automatically Shoots Players 🐜",
+				})
+				projectileAuraToggle:CreateToggle({
+					Name = "ProjectileTrail",
+					Function = function() end,
+					DefaultValue = true,
+				})
+				projectileAuraToggle:CreateToggle({
+					Name = "SwitchToItem",
+					Function = function() end,
+					DefaultValue = true,
+				})
+				projectileAuraToggle:CreateSlider({
+					Name = "Angle",
+					Function = function() end,
+					MaximumValue = (115 + 245),
+					DefaultValue = (24 + 336),
+				})
+				projectileAuraToggle:CreateSlider({
+					Name = "Range",
+					Function = function() end,
+					MaximumValue = (29 + 171),
+					DefaultValue = (24 + 126),
+				})
+				local projectileDropdown = projectileAuraToggle:CreateDropdown({
+					Name = "Projectiles",
+					HoverText = "Which Projectiles Will Be Thrown While Using ProjectileAura",
+				})
+				projectileDropdown:CreateToggle({
+					Name = "Snowballs",
+					Function = function() end,
+					DefaultValue = true,
+				})
+				projectileDropdown:CreateToggle({
+					Name = "Fireballs",
+					Function = function() end,
+					DefaultValue = true,
+				})
+				projectileDropdown:CreateToggle({
+					Name = "Arrows",
+					Function = function() end,
+					DefaultValue = true,
+				})
+				local aimbotTargetsDropdown = projectileAuraToggle:CreateDropdown({
+					Name = "Targets",
+					HoverText = "Which Entities Will Be Targetted While Using ProjectileAura",
+				})
+				aimbotTargetsDropdown:CreateToggle({
+					Name = "Entities",
+					Function = function() end,
+					DefaultValue = false,
+				})
+				aimbotTargetsDropdown:CreateToggle({
+					Name = "Players",
+					Function = function() end,
+					DefaultValue = true,
+				})
+			end
+		end)
+		task.spawn(function()
+			if Controllers.SwordController and (IsLimitedExecutor == false or IsGhostMode == false) then
+				local origClickFastFn
+				local noClickDelayToggle = combatTab:CreateToggle({
+					Name = "NoClickDelay",
+					Function = function()
+						if Config.NoClickDelay.Value == true then
+							origClickFastFn = Controllers.SwordController.isClickingTooFast
+							Controllers.SwordController.isClickingTooFast = function(self)
+								self.lastSwing = tick()
+								return false
+							end
+						end
+						if Config.NoClickDelay.Value == false then
+							Controllers.SwordController.isClickingTooFast = origClickFastFn
+						end
+					end,
+					HoverText = "Removes The Delay While Clicking 🌪",
+				})
+				UnInjectEvent.Event:Connect(function()
+					Controllers.SwordController.isClickingTooFast = origClickFastFn
+				end)
+			end
+		end)
+		task.spawn(function()
+			local swordInHand = false
+			local swordEquipped = false
+			local rhythmState = {
+				RhythmPhase = 0,
+				BurstTarget = 0,
+				LastJitter = 0,
+				IsBursting = false,
+				BurstCount = 0,
+				Fatigue = 0,
+			}
+			local function isMouseOverGui()
+				local mouseLocation = UserInputService:GetMouseLocation()
+				local uiUnderMouse = LocalPlayer.PlayerGui:GetGuiObjectsAtPosition(mouseLocation.X, mouseLocation.Y)
+				for _k, _v in uiUnderMouse do
+					if
+						_v.Visible
+						and _v.BackgroundTransparency < 1
+						and (
+							_v:IsA("TextButton")
+							or _v:IsA("ImageButton")
+							or _v:IsA("TextBox")
+							or _v:IsA("Frame")
+						)
+					then
+						return true
+					end
+				end
+				return false
+			end
+			local function computeLegitDelay(BaseDelay)
+				if Config.Autoclicker.LegitMode.Value == true or IsGhostMode == true then
+					rhythmState.RhythmPhase += 0.3
+					rhythmState.Fatigue = (math.random() < 0.01 and 0 or rhythmState.Fatigue + 0.0005)
+					if rhythmState.IsBursting == false and math.random() < 0.03 then
+						rhythmState.IsBursting = true
+						rhythmState.BurstCount = 0
+						rhythmState.BurstTarget = math.random(2, 4)
+					end
+					local clickDelay = BaseDelay
+					if rhythmState.IsBursting == true then
+						clickDelay -= BaseDelay * 0.05
+						rhythmState.BurstCount += 1
+						if rhythmState.BurstCount >= rhythmState.BurstTarget then
+							rhythmState.IsBursting = false
+						end
+					end
+					clickDelay = (clickDelay + math.sin(rhythmState.RhythmPhase) * BaseDelay * 0.02)
+					local clickJitter = ((math.random() * 2 - 1) * BaseDelay * 0.05)
+					clickDelay = clickDelay + clickJitter
+					if math.random() < 0.04 then
+						clickDelay = (clickDelay + BaseDelay * (0.1 + math.random() * 0.15))
+					end
+					clickDelay = clickDelay + rhythmState.Fatigue
+					if rhythmState.LastJitter < -BaseDelay * 0.04 then
+						clickDelay = (clickDelay + BaseDelay * 0.02)
+					end
+					rhythmState.LastJitter = clickJitter
+					return math.max(BaseDelay * 0.5, clickDelay)
+				else
+					return BaseDelay
+				end
+			end
+			local autoclickerToggle = combatTab:CreateToggle({
+				Name = "Autoclicker",
+				Function = function()
+					repeat
+						local clickDelay = computeLegitDelay(
+							1
+								/ (
+									(Config.Autoclicker.LegitMode.Value == true or IsGhostMode)
+										and math.min(Config.Autoclicker.Cps.Value, (1 + 16))
+									or Config.Autoclicker.Cps.Value
+								)
+						)
+						task.wait(clickDelay)
+						if
+							Config.Autoclicker.MouseDown.Value == true
+							and UserInputService:IsMouseButtonPressed(Enum.UserInputType.MouseButton1) == false
+						then
+							return
+						end
+						swordInHand = false
+						swordEquipped = false
+						task.spawn(function()
+							local swordList = GetSwords()
+							if swordList then
+								for _k, _v in next, swordList do
+									if isItemEquipped(_v.tool) then
+										swordInHand = true
+									end
+								end
+							end
+							if swordInHand == true then
+								if IsLimitedExecutor == true then
+									if isMouseOverGui() == false then
+										VirtualUser:ClickButton1(
+											Vector2.new(
+												Workspace.CurrentCamera.ViewportSize.X / 2,
+												Workspace.CurrentCamera.ViewportSize.Y / 2
+											)
+										)
+									end
+								else
+									Controllers.SwordController:swingSwordAtMouse()
+								end
+							end
+						end)
+						task.spawn(function()
+							if Config.Autoclicker.PlaceBlocks.Value == true then
+								local woolBlock = getWool(true)
+								if woolBlock then
+									if isItemEquipped(woolBlock.tool) == true then
+										if IsLimitedExecutor == true then
+											VirtualUser:ClickButton1(
+												Vector2.new(
+													workspace.CurrentCamera.ViewportSize.X / 2,
+													workspace.CurrentCamera.ViewportSize.Y / 2
+												)
+											)
+										else
+											local upvalueOk, blockPlacer = pcall(function()
+												return Controllers.BlockPlacementController.blockPlacer
+											end)
+											if upvalueOk and blockPlacer then
+												local blockInfo =
+													blockPlacer.clientManager:getBlockSelector():getMouseInfo(0)
+												if blockInfo then
+													blockPlacer:placeBlock(blockInfo.placementPosition, blockInfo)
+												end
+											end
+										end
+									end
+								end
+							end
+						end)
+					until shared[SharedUninjectKey] == true or Config.Autoclicker.Value == false
+				end,
+				HoverText = "Clicks At The Desired Speed 🎮",
+			})
+			local autoclickerCpsSlider = autoclickerToggle:CreateSlider({
+				Name = "Cps",
+				Function = function() end,
+				MaximumValue = (44 + 56),
+				DefaultValue = 5,
+			})
+			local autoclickerPlaceBlocks = autoclickerToggle:CreateToggle({
+				Name = "PlaceBlocks",
+				Function = function() end,
+				DefaultValue = true,
+			})
+			local autoclickerMouseDown = autoclickerToggle:CreateToggle({
+				Name = "MouseDown",
+				Function = function() end,
+				DefaultValue = false,
+			})
+			local autoclickerLegitMode = autoclickerToggle:CreateToggle({
+				Name = "LegitMode",
+				Function = function() end,
+				DefaultValue = false,
+			})
+		end)
+		task.spawn(function()
+			if IsGhostMode == false then
+				local instantKillToggle = combatTab:CreateToggle({
+					Name = "InstantKill",
+					Function = function()
+						repeat
+							task.wait((1 / Config.InstantKill.Speed.Value) + 0.2)
+							if IsAlive(LocalPlayer) == true then
+								local nearestEntity = findNearestEntity((2 + 16), true)
+								if getMatchState() ~= 0 and nearestEntity then
+									if Config.InstantKill.Method.InfernalSaber.Value == true then
+										local infernalSaberItem = HasItem("infernal_saber")
+										if infernalSaberItem then
+											Remotes.HellBladeReleaseRemote:FireServer({
+												chargeTime = 1.2,
+												player = LocalPlayer,
+												weapon = infernalSaberItem,
+											})
+										end
+									end
+									if Config.InstantKill.Method.SkyScythe.Value == true then
+										local skyScytheItem = HasItem("sky_scythe")
+										if skyScytheItem then
+											Remotes.SkyScytheSpinRemote:FireServer()
+										end
+									end
+								end
+							end
+						until Config.InstantKill.Value == false or shared[SharedUninjectKey] == true
+					end,
+					HoverText = "Kills The Enemies Instantly 💫 (Infernal Saber / Sky Scythe Needed)",
+				})
+				instantKillToggle:CreateSlider({
+					Name = "Speed",
+					Function = function() end,
+					MaximumValue = (5 + 5),
+					DefaultValue = (3 + 7),
+				})
+				local instantKillMethodDropdown = instantKillToggle:CreateDropdown({
+					Name = "Method",
+					Function = function() end,
+					HoverText = "Pick What Method You Want The InstantKill To Be 🐯",
+				})
+				instantKillMethodDropdown:CreateToggle({
+					Name = "InfernalSaber",
+					Function = function() end,
+					DefaultValue = true,
+				})
+				instantKillMethodDropdown:CreateToggle({
+					Name = "SkyScythe",
+					Function = function() end,
+					DefaultValue = true,
+				})
+			end
+		end)
+		task.spawn(function()
+			local aimAssistToggle = combatTab:CreateToggle({
+				Name = "AimAssist",
+				Function = function()
+					repeat
+						task.wait()
+						if
+							Config.AimAssist.MouseDown.Value == true
+							and UserInputService:IsMouseButtonPressed(Enum.UserInputType.MouseButton1) == false
+						then
+							return
+						end
+						if IsAlive(LocalPlayer) == true and getMatchState() ~= 0 then
+							local targetPlayer = FindNearestPlayer(Config.AimAssist.Range.Value)
+							local nearestEntity = findNearestEntity(Config.AimAssist.Range.Value, false)
+							if (targetPlayer and IsAlive(targetPlayer)) or (nearestEntity and IsAlive(nearestEntity)) then
+								local targetPrimaryPart
+								if Config.AimAssist.FaceEntities.Value == true and nearestEntity then
+									targetPrimaryPart = nearestEntity.PrimaryPart
+								end
+								if targetPlayer then
+									targetPrimaryPart = targetPlayer.Character.PrimaryPart
+								end
+								local lookVector = (targetPrimaryPart.Position - Camera.CFrame.Position).Unit
+								local cameraAngleDiff = Camera.CFrame.LookVector:Dot(lookVector)
+								local fovAngle = math.deg(math.acos(cameraAngleDiff)) * 2
+								if Config.AimAssist.LegitMode.Value == true or IsGhostMode == true then
+									if fovAngle <= math.min(Config.AimAssist.Angle.Value, (9 + 21)) then
+										local targetVelocity = targetPlayer and targetPlayer.Character.PrimaryPart.AssemblyLinearVelocity
+											or (nearestEntity and nearestEntity.PrimaryPart.AssemblyLinearVelocity or Vector3.zero)
+										local targetSpeed = Vector3.new(targetVelocity.X, 0, targetVelocity.Z).Magnitude / (5 + 11)
+										local aimJitterScale = math.clamp(0.35 + targetSpeed * 0.65, 0.35, 1.8)
+											* (math.abs(targetVelocity.Y) > 2 and 5 or 3)
+										local aimJitter = (
+											targetSpeed
+											* 0.025
+											* (
+												1
+												+ (
+														1
+														- math.clamp(
+															fovAngle / math.min(Config.AimAssist.Angle.Value, (9 + 21)),
+															0,
+															1
+														)
+													)
+													* 2
+											)
+										)
+										local startTime = os.clock()
+										Camera.CFrame = Camera.CFrame:Lerp(
+											CFrame.lookAt(Camera.CFrame.Position, Camera.CFrame.Position + lookVector)
+												* CFrame.Angles(
+													math.sin(startTime * (4 + 10)) * 0.1 * aimJitterScale
+														+ math.sin(startTime * (12 + 6)) * aimJitter,
+													math.cos(startTime * (2 + 15)) * 0.1 * aimJitterScale
+														+ math.cos(startTime * (15 + 8)) * aimJitter,
+													0
+												),
+											math.clamp(-0.34 + aimJitter, 0.34, 0.42)
+										)
+									end
+								else
+									if fovAngle <= Config.AimAssist.Angle.Value then
+										Camera.CFrame = Camera.CFrame:Lerp(
+											CFrame.new(Camera.CFrame.Position, (Camera.CFrame.Position + lookVector)),
+											2 / math.max(Config.AimAssist.Smoothness.Value, 1)
+										)
+									end
+								end
+							end
+						end
+					until shared[SharedUninjectKey] == true or Config.AimAssist.Value == false
+				end,
+				HoverText = "Makes Your Camera Face The Disered Entity 🕹",
+			})
+			local aimAssistFaceEntities = aimAssistToggle:CreateToggle({
+				Name = "FaceEntities",
+				Function = function() end,
+				DefaultValue = false,
+			})
+			local autoclickerMouseDown = aimAssistToggle:CreateToggle({
+				Name = "MouseDown",
+				Function = function() end,
+				DefaultValue = false,
+			})
+			local autoclickerLegitMode = aimAssistToggle:CreateToggle({
+				Name = "LegitMode",
+				Function = function() end,
+				DefaultValue = false,
+			})
+			local aimAssistAngleSlider = aimAssistToggle:CreateSlider({
+				Name = "Smoothness",
+				Function = function() end,
+				MaximumValue = (60 + 40),
+				DefaultValue = (5 + 5),
+			})
+			local aimAssistAngleSlider = aimAssistToggle:CreateSlider({
+				Name = "Angle",
+				Function = function() end,
+				MaximumValue = (140 + 220),
+				DefaultValue = (198 + 162),
+			})
+			local aimAssistRangeSlider = aimAssistToggle:CreateSlider({
+				Name = "Range",
+				Function = function() end,
+				MaximumValue = (1 + 24),
+				DefaultValue = (13 + 6),
+			})
+		end)
+		task.spawn(function()
+			if IsLimitedExecutor == false and Utils.KnockbackUtil then
+				local origKnockback = Utils.KnockbackUtil.applyKnockback
+				local velocityToggle = combatTab:CreateToggle({
+					Name = "Velocity",
+					Function = function()
+						if Config.Velocity.Value == true then
+							origKnockback = Utils.KnockbackUtil.applyKnockback
+							Utils.KnockbackUtil.applyKnockback = function(
+								attacker,
+								victim,
+								directionToTarget,
+								knockbackOptions,
+								...
+							)
+								knockbackOptions = knockbackOptions or {}
+								local kbHorizontal = (knockbackOptions.horizontal and knockbackOptions.horizontal or 1)
+								local kbVertical = (knockbackOptions.vertical and knockbackOptions.vertical or 1)
+								if IsGhostMode == true then
+									knockbackOptions.horizontal = (
+										kbHorizontal * (Config.Velocity.Horizontal.Value / (969 + 31))
+									)
+									knockbackOptions.vertical = (kbVertical * (Config.Velocity.Vertical.Value / (249 + 751)))
+								else
+									knockbackOptions.horizontal = (kbHorizontal * (Config.Velocity.Horizontal.Value / (56 + 44)))
+									knockbackOptions.vertical = (kbVertical * (Config.Velocity.Vertical.Value / (26 + 74)))
+								end
+								return origKnockback(attacker, victim, directionToTarget, knockbackOptions, ...)
+							end
+						end
+						if Config.Velocity.Value == false then
+							Utils.KnockbackUtil.applyKnockback = origKnockback
+						end
+					end,
+					HoverText = "Changes The Knockback Direction, 100 Being Normal Value ☂",
+				})
+				local kbHorizontal = velocityToggle:CreateSlider({
+					Name = "Horizontal",
+					Function = function() end,
+					MaximumValue = (52 + 48),
+					DefaultValue = 0,
+				})
+				local kbVertical = velocityToggle:CreateSlider({
+					Name = "Vertical",
+					Function = function() end,
+					MaximumValue = (58 + 42),
+					DefaultValue = 0,
+				})
+				UnInjectEvent.Event:Connect(function()
+					Utils.KnockbackUtil.applyKnockback = origKnockback
+				end)
+			else
+				local kbDirectionStrength = CombatUtil.KnockbackUtil:GetAttribute("ConstantManager_kbDirectionStrength")
+				local kbUpwardStrength = CombatUtil.KnockbackUtil:GetAttribute("ConstantManager_kbUpwardStrength")
+				local velocityToggle = combatTab:CreateToggle({
+					Name = "Velocity",
+					Function = function()
+						if Config.Velocity.Value == true then
+							CombatUtil.KnockbackUtil:SetAttribute(
+								"ConstantManager_kbDirectionStrength",
+								kbDirectionStrength
+									* (
+										1
+										- Config.Velocity.Horizontal.Value
+											/ (IsGhostMode == true and (872 + 128) or (8 + 92))
+									)
+							)
+							CombatUtil.KnockbackUtil:SetAttribute(
+								"ConstantManager_kbUpwardStrength",
+								kbDirectionStrength
+									* (
+										1
+										- Config.Velocity.Vertical.Value
+											/ (IsGhostMode == true and (536 + 464) or (98 + 2))
+									)
+							)
+						end
+						if Config.Velocity.Value == false then
+							CombatUtil.KnockbackUtil:SetAttribute("ConstantManager_kbDirectionStrength", kbDirectionStrength)
+							CombatUtil.KnockbackUtil:SetAttribute("ConstantManager_kbUpwardStrength", kbUpwardStrength)
+						end
+					end,
+					HoverText = "Changes The Knockback Direction, 100 Being Normal Value 🤖",
+				})
+				local kbHorizontal = velocityToggle:CreateSlider({
+					Name = "Horizontal",
+					Function = function()
+						if Config.Velocity.Value == true and shared[SharedUninjectKey] == false then
+							CombatUtil.KnockbackUtil:SetAttribute(
+								"ConstantManager_kbDirectionStrength",
+								kbDirectionStrength
+									* (
+										1
+										- Config.Velocity.Horizontal.Value
+											/ (IsGhostMode == true and (495 + 505) or (83 + 17))
+									)
+							)
+						end
+					end,
+					MaximumValue = (58 + 42),
+					DefaultValue = 0,
+				})
+				local kbVertical = velocityToggle:CreateSlider({
+					Name = "Vertical",
+					Function = function()
+						if Config.Velocity.Value == true and shared[SharedUninjectKey] == false then
+							CombatUtil.KnockbackUtil:SetAttribute(
+								"ConstantManager_kbUpwardStrength",
+								kbDirectionStrength
+									* (
+										1
+										- Config.Velocity.Vertical.Value
+											/ (IsGhostMode == true and (990 + 10) or (88 + 12))
+									)
+							)
+						end
+					end,
+					MaximumValue = (52 + 48),
+					DefaultValue = 0,
+				})
+				UnInjectEvent.Event:Connect(function()
+					CombatUtil.KnockbackUtil:SetAttribute("ConstantManager_kbDirectionStrength", kbDirectionStrength)
+					CombatUtil.KnockbackUtil:SetAttribute("ConstantManager_kbUpwardStrength", kbUpwardStrength)
+				end)
+			end
+		end)
+		task.spawn(function()
+			local currentAnimName = nil
+			local particleEffect
+			local targetBox
+			local DeviceType = getDeviceType()
+			local customAnimPlaying = false
+			local animations = {
+				AlSploitHeartbeat = {
+					{
+						CFrame = CFrame.new(0.2, 0, -1.3)
+							* CFrame.Angles(math.rad((67 + 33)), math.rad((18 + 82)), math.rad((40 + 90))),
+						Time = 0.15,
+					},
+					{
+						CFrame = CFrame.new(0, -0.2, -1.7)
+							* CFrame.Angles(math.rad((19 + 21)), math.rad((107 + 4)), math.rad((176 + 4))),
+						Time = 0.15,
+					},
+				},
+				AlSploitClassic = {
+					{
+						CFrame = CFrame.new(0.2, 0, -1.3)
+							* CFrame.Angles(math.rad((105 + 6)), math.rad((65 + 46)), math.rad((26 + 104))),
+						Time = 0.17,
+					},
+					{
+						CFrame = CFrame.new(0, -0.2, -1.7)
+							* CFrame.Angles(math.rad((15 + 15)), math.rad((92 + 19)), math.rad((161 + 29))),
+						Time = 0.17,
+					},
+				},
+				AlSploitOld = {
+					{
+						CFrame = CFrame.new(0, 0, 0)
+							* CFrame.Angles(math.rad((83 + 137)), math.rad((99 + 1)), math.rad((8 + 92))),
+						Time = 0.25,
+					},
+					{
+						CFrame = CFrame.new(0, 0, 0) * CFrame.Angles(math.rad(0), math.rad(0), math.rad(0)),
+						Time = 0.25,
+					},
+				},
+				Neutral = {
+					{
+						CFrame = CFrame.new(0, 0, 0) * CFrame.Angles(math.rad(0), math.rad(0), math.rad(0)),
+						Time = 0.05,
+					},
+				},
+			}
+			local lastKillauraHitTick = tick()
+			local lastSwingTime = tick()
+			local lastKillTarget = nil
+			local function killauraDealDamage(Entity, EntityDistance, bestSwordItem)
+				if (tick() - lastSwingTime) < 0.1111111111111111 then
+					if math.random(0, (25 + 75)) > (57 + 33) then
+						Remotes.SwordSwingMissRemote:FireServer({
+							weapon = bestSwordItem.tool,
+							chargeRatio = 0,
+						})
+					end
+				end
+				if
+					(tick() - lastSwingTime)
+					< 0.3
+						+ ((IsGhostMode == true or Config.Killaura.LegitMode.Value == true) and math.random(
+							1,
+							(25 + 75)
+						) / (1999 + 1) or 0)
+				then
+					return
+				end
+				if IsLimitedExecutor == false and Controllers.SwordController then
+					if
+						Config.Killaura.LegitAnimation.Value == true
+						or (IsGhostMode or Config.Killaura.LegitMode.Value == true)
+					then
+						Controllers.SwordController:swingSwordAtMouse()
+					end
+				else
+					if
+						Config.Killaura.LegitAnimation.Value == true
+						or (IsGhostMode or Config.Killaura.LegitMode.Value == true)
+					then
+						limitedSwordCtrl.SwordController:playSwordEffect(bestSwordItem.tool)
+					end
+				end
+				if GlobalControllers.SwordController then
+					GlobalControllers.SwordController.lastAttack = Workspace:GetServerTimeNow()
+				end
+				local humanoidRootPart = LocalPlayer.Character.HumanoidRootPart
+				local targetPrimaryPart2 = Entity.PrimaryPart
+				local mouseDirection = Ray.new(Camera.CFrame.Position, Entity.PrimaryPart.Position).Unit.Direction
+				local lookVector = CFrame.lookAt(humanoidRootPart.Position, targetPrimaryPart2.Position).LookVector
+				local targetAimDir = (
+					(math.max(EntityDistance - 14.39999, 0) * lookVector) + LocalPlayer.Character.PrimaryPart.Position
+				)
+				lastSwingTime = tick()
+				if IsGhostMode == true or Config.Killaura.LegitMode.Value == true then
+					Remotes.SwordHitRemote:FireServer({
+						weapon = bestSwordItem.tool,
+						chargedAttack = { chargeRatio = 0 },
+						entityInstance = Entity,
+						validate = {
+							raycast = {
+								cameraPosition = { value = Camera.CFrame.Position },
+								cursorDirection = { value = Mouse.UnitRay.Direction },
+							},
+							targetPosition = { value = targetPrimaryPart2.Position },
+							selfPosition = { value = LocalPlayer.Character.PrimaryPart.Position },
+						},
+					})
+				else
+					Remotes.SwordHitRemote:FireServer({
+						weapon = bestSwordItem.tool,
+						chargedAttack = { chargeRatio = 0 },
+						entityInstance = Entity,
+						validate = {
+							raycast = {
+								cameraPosition = { value = humanoidRootPart.Position },
+								cursorDirection = { value = mouseDirection },
+							},
+							targetPosition = { value = targetPrimaryPart2.Position },
+							selfPosition = { value = targetAimDir },
+						},
+					})
+				end
+				task.spawn(function()
+					if CurrentKit == "summoner" then
+						Remotes.SummonerClawAttackRequestRemote:FireServer({
+							clientTime = tick(),
+							direction = LocalPlayer.Character.PrimaryPart.CFrame.LookVector,
+							position = LocalPlayer.Character.PrimaryPart.Position,
+						})
+					end
+				end)
+			end
+			local function killauraCloseHit(nearestEntity, entityDistance, bestSwordItem)
+				if entityDistance <= 12.6 then
+					killauraDealDamage(nearestEntity, entityDistance, bestSwordItem)
+				end
+			end
+			local function killauraMobileHit(nearestEntity, entityDistance, bestSwordItem)
+				local aimRay = Camera:ViewportPointToRay((Camera.ViewportSize / 2).X, (Camera.ViewportSize / 2).Y)
+				local raycastParams = RaycastParams.new()
+				raycastParams.FilterDescendantsInstances = { LocalPlayer.Character }
+				raycastParams.FilterType = Enum.RaycastFilterType.Exclude
+				local wallRaycast = Workspace:Raycast(aimRay.Origin, aimRay.Direction * (191 + 9), raycastParams)
+				if wallRaycast and wallRaycast.Instance then
+					local entityDistance2 = (LocalPlayer.Character.PrimaryPart.Position - wallRaycast.Instance.Position).Magnitude
+					if entityDistance2 <= 14.4 then
+						killauraDealDamage(nearestEntity, entityDistance, bestSwordItem)
+					end
+				else
+					killauraCloseHit(nearestEntity, entityDistance, bestSwordItem)
+				end
+			end
+			local function killauraPcHit(nearestEntity, entityDistance, bestSwordItem)
+				local raycastParams = RaycastParams.new()
+				raycastParams.FilterDescendantsInstances = { LocalPlayer.Character }
+				raycastParams.FilterType = Enum.RaycastFilterType.Exclude
+				local wallRaycast = Workspace:Raycast(Mouse.UnitRay.Origin, Mouse.UnitRay.Direction * (77 + 123), raycastParams)
+				if wallRaycast and wallRaycast.Instance then
+					local entityDistance2 = (LocalPlayer.Character.PrimaryPart.Position - wallRaycast.Instance.Position).Magnitude
+					if entityDistance2 <= 14.4 then
+						killauraDealDamage(nearestEntity, entityDistance, bestSwordItem)
+					end
+				else
+					killauraCloseHit(nearestEntity, entityDistance, bestSwordItem)
+				end
+			end
+			local killauraToggle = combatTab:CreateToggle({
+				Name = "Killaura",
+				Function = function() end,
+				HoverText = "Automatically Hits Entities For You 🍓",
+			})
+			local killauraCustomAnimation = killauraToggle:CreateToggle({
+				Name = "CustomAnimation",
+				Function = function() end,
+				DefaultValue = true,
+			})
+			local killauraSwitchWeapon =
+				killauraToggle:CreateToggle({ Name = "SwitchToWeapon", Function = function() end, DefaultValue = true })
+			local killauraCustomAnimation = killauraToggle:CreateToggle({
+				Name = "LegitAnimation",
+				Function = function() end,
+				DefaultValue = false,
+			})
+			local particleEffect = killauraToggle:CreateToggle({
+				Name = "ParticleEffect",
+				Function = function() end,
+				DefaultValue = true,
+			})
+			local killauraShowEnemy = killauraToggle:CreateToggle({
+				Name = "ShowEnemy",
+				Function = function() end,
+				DefaultValue = true,
+			})
+			local autoclickerLegitMode = killauraToggle:CreateToggle({
+				Name = "LegitMode",
+				Function = function() end,
+				DefaultValue = false,
+			})
+			local killauraWallCheck = killauraToggle:CreateToggle({
+				Name = "WallCheck",
+				Function = function() end,
+				DefaultValue = false,
+			})
+			local killauraHitChance = killauraToggle:CreateSlider({
+				Name = "HitChance",
+				Function = function() end,
+				DefaultValue = (98 + 2),
+				MaximumValue = (7 + 93),
+			})
+			local aimAssistRangeSlider = killauraToggle:CreateSlider({
+				Name = "Range",
+				Function = function() end,
+				DefaultValue = (12 + 7),
+				MaximumValue = (9 + 10),
+			})
+			local fovAngle = killauraToggle:CreateSlider({
+				Name = "Angle",
+				Function = function() end,
+				DefaultValue = (126 + 234),
+				MaximumValue = (260 + 100),
+			})
+			local killauraExeptionsDropdown = killauraToggle:CreateDropdown({
+				Name = "Exeptions",
+				HoverText = "What Is Required For Killaura To Work",
+			})
+			local autoclickerMouseDown = killauraExeptionsDropdown:CreateToggle({
+				Name = "MouseDown",
+				Function = function() end,
+				DefaultValue = false,
+			})
+			local killauraGuiClosed = killauraExeptionsDropdown:CreateToggle({
+				Name = "GuiClosed",
+				Function = function() end,
+				DefaultValue = false,
+			})
+			local killauraAnimDropdown = killauraToggle:CreateDropdown({
+				Name = "Animations",
+				HoverText = "Pick The Animation Of Your Choice",
+			})
+			local killauraAnimHeartbeat = killauraAnimDropdown:CreateToggle({
+				Name = "AlSploitHeartbeat",
+				Function = function()
+					if Config.Killaura.Animations.AlSploitHeartbeat.Value == true then
+						currentAnimName = "AlSploitHeartbeat"
+					end
+				end,
+				DefaultValue = false,
+			})
+			local killauraAnimHeartbeat = killauraAnimDropdown:CreateToggle({
+				Name = "AlSploitClassic",
+				Function = function()
+					if Config.Killaura.Animations.AlSploitClassic.Value == true then
+						currentAnimName = "AlSploitClassic"
+					end
+				end,
+				DefaultValue = true,
+			})
+			local killauraAnimHeartbeat = killauraAnimDropdown:CreateToggle({
+				Name = "AlSploitOld",
+				Function = function()
+					if Config.Killaura.Animations.AlSploitOld.Value == true then
+						currentAnimName = "AlSploitOld"
+					end
+				end,
+				DefaultValue = false,
+			})
+			local killauraTargetBoxColor = killauraToggle:CreateColorSlider({
+				Name = "TargetBoxColor",
+				Function = function() end,
+				DefaultValue = Color3.new(1, 0.278431, 0.290196),
+			})
+ActiveConnections["KillauraConnection"] = RunService.Heartbeat:Connect(function(deltaTime)
+    if type(Config.Killaura) ~= "table"
+        or type(Config.Killaura.HitChance) ~= "table"
+        or type(Config.Killaura.HitChance.Value) ~= "number"
+        or type(Config.Killaura.Exeptions) ~= "table"
+        or type(Config.Killaura.Animations) ~= "table"
+    then
+        return
+    end
+    local killauraHitChance = (
+        Config.Killaura.HitChance.Value == (55 + 45) and 1
+        or math.random(1, ((99 + 1) / Config.Killaura.HitChance.Value))
+    )
+				if
+					IsAlive(LocalPlayer) == true
+					and getMatchState() ~= 0
+					and killauraHitChance == 1
+					and Config.Killaura.Value == true
+				then
+					local nearestEntity, entityDistance = findNearestEntity(Config.Killaura.Range.Value, true)
+					local bestSwordDPS, bestSwordItem = getBestSword(LocalPlayer)
+					if not lastKillTarget and nearestEntity then
+						lastKillTarget = nearestEntity
+					end
+					if nearestEntity ~= lastKillTarget then
+						lastKillTarget = nearestEntity
+						lastKillauraHitTick = tick()
+					end
+					if nearestEntity and bestSwordItem then
+						task.spawn(function()
+							if
+								(IsGhostMode == false and Config.Killaura.LegitMode.Value == false)
+								and Config.Killaura.CustomAnimation.Value == true
+								and customAnimPlaying == false
+							then
+								customAnimPlaying = true
+								playAnimFrames(animations[currentAnimName])
+								customAnimPlaying = false
+							end
+						end)
+						task.spawn(function()
+							if Config.Killaura.ParticleEffect.Value == true and not particleEffect and nearestEntity then
+								particleEffect = Instance.new("Part")
+								particleEffect.Parent = Workspace
+								particleEffect.Name = "ParticleEffect"
+								particleEffect.Transparency = 1
+								particleEffect.CanCollide = false
+								particleEffect.Anchored = true
+								particleEffect.Size = Vector3.new(3.63, 4.27, 0.001)
+								local particleEmitter = Instance.new("ParticleEmitter")
+								particleEmitter.Parent = particleEffect
+								particleEmitter.Name = "ParticleEmitter"
+								particleEmitter.EmissionDirection = Enum.NormalId.Front
+								particleEmitter.Transparency = NumberSequence.new({
+									NumberSequenceKeypoint.new(0, 0, 0),
+									NumberSequenceKeypoint.new(0.5, 0.125, 0),
+									NumberSequenceKeypoint.new(1, 0.5499999523162842, 0),
+								})
+								particleEmitter.Brightness = 1
+								particleEmitter.Lifetime = NumberRange.new(0.75, 1.75)
+								particleEmitter.Texture = "rbxassetid://98715730126785"
+								particleEmitter.Color = ColorSequence.new({
+									ColorSequenceKeypoint.new(0, Color3.new((108 + 5) / (5 + 250), 4 / (40 + 45), 1)),
+									ColorSequenceKeypoint.new(1, Color3.new((55 + 58) / (163 + 92), 4 / (52 + 33), 1)),
+								})
+								particleEmitter.Speed = NumberRange.new(3)
+								particleEmitter.Size = NumberSequence.new({
+									NumberSequenceKeypoint.new(0, 0.6, 0),
+									NumberSequenceKeypoint.new(1, 0, 0),
+								})
+								particleEmitter.Rate = (16 + 7)
+							end
+							if Config.Killaura.ShowEnemy.Value == true and not targetBox and nearestEntity then
+								targetBox = Instance.new("Part")
+								targetBox.Parent = Workspace
+								targetBox.Name = "KillauraBox"
+								targetBox.Transparency = 0.6
+								targetBox.CanCollide = false
+								targetBox.CanQuery = false
+								targetBox.Anchored = true
+								targetBox.Material = Enum.Material.SmoothPlastic
+								targetBox.CFrame = nearestEntity.PrimaryPart.CFrame
+								local colorParts = string.split(Config.Killaura.TargetBoxColor.Value, ",")
+								local redValue = colorParts[1]
+								local greenValue = colorParts[2]
+								local blueValue = colorParts[3]
+								targetBox.Color = Color3.new(redValue, greenValue, blueValue)
+								targetBox.Size = Vector3.new(4, 6, 4)
+							end
+							if particleEffect then
+								particleEffect.CFrame = (
+									nearestEntity.PrimaryPart.CFrame - (nearestEntity.PrimaryPart.CFrame.LookVector * 1.2)
+								)
+							end
+							if targetBox then
+								targetBox.CFrame = nearestEntity.PrimaryPart.CFrame
+								local colorParts = string.split(Config.Killaura.TargetBoxColor.Value, ",")
+								local redValue = colorParts[1]
+								local greenValue = colorParts[2]
+								local blueValue = colorParts[3]
+								targetBox.Color = Color3.new(redValue, greenValue, blueValue)
+							end
+						end)
+						if Config.Killaura.LegitMode.Value == true and (tick() - lastKillauraHitTick) < 0.8 then
+							return
+						end
+						if (tick() - LastJadeHammerTime) <= 3 then
+							return
+						end
+						local lookVector = LocalPlayer.Character.PrimaryPart.CFrame.LookVector
+						local targetDirection = (nearestEntity.PrimaryPart.Position - Camera.CFrame.Position).Unit
+						local killauraAngle2 = 0
+						local fovAngle = math.deg(math.acos(math.clamp(targetDirection:Dot(lookVector), -1, 1))) * 2
+						if IsGhostMode == true or Config.Killaura.LegitMode.Value == true then
+							killauraAngle2 = (111 + 9)
+						else
+							killauraAngle2 = Config.Killaura.Angle.Value
+						end
+						if fovAngle > killauraAngle2 then
+							print("unpassed1")
+							return
+						end
+						local raycastParams = RaycastParams.new()
+						raycastParams.FilterDescendantsInstances = { Workspace:FindFirstChild("Map") }
+						raycastParams.FilterType = Enum.RaycastFilterType.Include
+						local directionToTarget = (nearestEntity.PrimaryPart.Position - LocalPlayer.Character.PrimaryPart.Position)
+						local wallRaycast = Workspace:Raycast(LocalPlayer.Character.PrimaryPart.Position, directionToTarget, raycastParams)
+						if
+							(
+								IsGhostMode == true
+								or Config.Killaura.LegitMode.Value == true and true
+								or Config.Killaura.WallCheck.Value
+							) and (wallRaycast and wallRaycast.Position or false)
+						then
+							print("unpassed2")
+							return
+						end
+						if
+							Config.Killaura.Exeptions.MouseDown.Value == true
+							and UserInputService:IsMouseButtonPressed(Enum.UserInputType.MouseButton1) == false
+						then
+							print("unpassed3")
+							return
+						end
+						if Config.Killaura.Exeptions.GuiClosed.Value == true and ContainerFrame.Visible == true then
+							print("unpassed4")
+							return
+						end
+						if
+							(
+								IsGhostMode == true
+								or Config.Killaura.LegitMode.Value == true and true
+								or Config.Killaura.SwitchToWeapon.Value
+							) and bestSwordItem
+						then
+							equipItem(bestSwordItem.tool)
+						end
+						if IsGhostMode == true or Config.Killaura.LegitMode.Value == true then
+							if DeviceType == "Mobile" then
+								if (Camera.CFrame.Position - Camera.Focus.Position).Magnitude <= 1 then
+									killauraMobileHit(nearestEntity, entityDistance, bestSwordItem)
+								else
+									killauraCloseHit(nearestEntity, entityDistance, bestSwordItem)
+								end
+							end
+							if DeviceType == "PC" then
+								killauraPcHit(nearestEntity, entityDistance, bestSwordItem)
+							end
+						else
+							killauraDealDamage(nearestEntity, entityDistance, bestSwordItem)
+						end
+					else
+						if particleEffect then
+							particleEffect:Destroy()
+							particleEffect = nil
+						end
+						if targetBox then
+							targetBox:Destroy()
+							targetBox = nil
+						end
+					end
+					task.spawn(function()
+						if bestSwordItem and bestSwordItem.tool and not nearestEntity or Config.Killaura.Value == false then
+							playAnimFrames(animations.Neutral)
+						end
+					end)
+				end
+			end)
+			UnInjectEvent.Event:Connect(function()
+				if particleEffect then
+					particleEffect:Destroy()
+				end
+				if targetBox then
+					targetBox:Destroy()
+				end
+			end)
+		end)
+		task.spawn(function()
+			if IsLimitedExecutor == false then
+				local swordBufferMult = ReplicatedStorage.TS.combat["combat-constant"]:GetAttribute(
+					"ConstantManager_swordSwingBufferMultiplier"
+				)
+				local origSwingSword = Controllers.SwordController.swingSwordAtMouse
+				local origGetItemMeta = BedwarsFunctions.GetItemMeta
+				local origSwordRange = CombatUtil.CombatConstant.RAYCAST_SWORD_CHARACTER_DISTANCE
+				local reachToggle = combatTab:CreateToggle({
+					Name = "Reach",
+					Function = function()
+						if Config.Reach.Value == true then
+							ReplicatedStorage.TS.combat["combat-constant"]:SetAttribute(
+								"ConstantManager_swordSwingBufferMultiplier",
+								(2 + 8)
+							)
+						end
+						if Config.Reach.Value == false then
+							ReplicatedStorage.TS.combat["combat-constant"]:SetAttribute(
+								"ConstantManager_swordSwingBufferMultiplier",
+								swordBufferMult
+							)
+						end
+						task.spawn(function()
+							repeat
+								task.wait()
+								if IsAlive(LocalPlayer) == true then
+									local nearestEntity, entityDistance = findNearestEntity(Config.Killaura.Range.Value, true)
+									if nearestEntity then
+										CombatUtil.CombatConstant.RAYCAST_SWORD_CHARACTER_DISTANCE = (entityDistance + 4)
+									end
+								end
+							until shared[SharedUninjectKey] == true or Config.Reach.Value == false
+							CombatUtil.CombatConstant.RAYCAST_SWORD_CHARACTER_DISTANCE = origSwordRange
+						end)
+						task.spawn(function()
+							if Config.Reach.Value == true then
+								origSwingSword = Controllers.SwordController.swingSwordAtMouse
+								Controllers.SwordController.swingSwordAtMouse = function(
+									swordCtrl,
+									lastSwingTime,
+									forceFlag,
+									...
+								)
+									forceFlag = true
+									return origSwingSword(swordCtrl, lastSwingTime, forceFlag, ...)
+								end
+							end
+							if Config.Reach.Value == false then
+								Controllers.SwordController.swingSwordAtMouse = origSwingSword
+							end
+						end)
+						task.spawn(function()
+							if Config.Reach.Value == true then
+								BedwarsFunctions.GetItemMeta = function(moduleName, ...)
+									local baseItemMeta = origGetItemMeta(moduleName, ...)
+									local itemMetaCopy = table.clone(baseItemMeta)
+									if
+										itemMetaCopy.sword
+										and itemMetaCopy.sword.attackRange
+										and shared[SharedUninjectKey] == false
+									then
+										local modifiedSwordMeta = table.clone(itemMetaCopy.sword)
+										modifiedSwordMeta.attackRange = (modifiedSwordMeta.attackRange * 2)
+										itemMetaCopy.sword = modifiedSwordMeta
+									end
+									return itemMetaCopy
+								end
+							end
+							if Config.Reach.Value == false then
+								BedwarsFunctions.GetItemMeta = origGetItemMeta
+							end
+						end)
+					end,
+					HoverText = "Increases Reach And Attack Priority 🐙",
+				})
+				UnInjectEvent.Event:Connect(function()
+					ReplicatedStorage.TS.combat["combat-constant"]:SetAttribute(
+						"ConstantManager_swordSwingBufferMultiplier",
+						swordBufferMult
+					)
+					CombatUtil.CombatConstant.RAYCAST_SWORD_CHARACTER_DISTANCE = origSwordRange
+					Controllers.SwordController.swingSwordAtMouse = origSwingSword
+					BedwarsFunctions.GetItemMeta = origGetItemMeta
+				end)
+			else
+				local swordBufferMult = ReplicatedStorage.TS.combat["combat-constant"]:GetAttribute(
+					"ConstantManager_swordSwingBufferMultiplier"
+				)
+				local reachToggle = combatTab:CreateToggle({
+					Name = "Reach",
+					Function = function()
+						if Config.Reach.Value == true then
+							ReplicatedStorage.TS.combat["combat-constant"]:SetAttribute(
+								"ConstantManager_swordSwingBufferMultiplier",
+								(3 + 7)
+							)
+						end
+						if Config.Reach.Value == false then
+							ReplicatedStorage.TS.combat["combat-constant"]:SetAttribute(
+								"ConstantManager_swordSwingBufferMultiplier",
+								swordBufferMult
+							)
+						end
+					end,
+					HoverText = "Increases Reach And Attack Priority 🦁",
+				})
+				UnInjectEvent.Event:Connect(function()
+					ReplicatedStorage.TS.combat["combat-constant"]:SetAttribute(
+						"ConstantManager_swordSwingBufferMultiplier",
+						swordBufferMult
+					)
+				end)
+			end
+		end)
+		task.spawn(function()
+			if GlobalControllers.AbilityController then
+				local yaminiToggle = blatantTab:CreateToggle({
+					Name = "YaminiPounceExploit",
+					Function = function()
+						repeat
+							task.wait(1 / Config.YaminiPounceExploit.SpamSpeed.Value)
+							if IsAlive(LocalPlayer) == true and getMatchState() ~= 0 and CurrentKit == "cat" then
+								if (tick() - LastCatPounceTime) > 5.2 then
+									repeat
+										task.wait()
+									until LocalPlayer.Character.Humanoid.MoveDirection.Magnitude > 0
+									LastCatPounceTime = tick()
+									GlobalControllers.AbilityController:useAbility("CAT_POUNCE")
+								end
+							end
+						until Config.YaminiPounceExploit.Value == false or shared[SharedUninjectKey] == true
+					end,
+					HoverText = "Auto Uses The Cat Pounce Ability To Reach High Speeds ‼",
+				})
+				yaminiToggle:CreateSlider({
+					Name = "SpamSpeed",
+					Function = function() end,
+					MaximumValue = (1 + 99),
+					DefaultValue = (29 + 71),
+				})
+			end
+		end)
+		task.spawn(function()
+			if IsLimitedExecutor == false then
+				local origPlaceCps = CombatUtil.CPSConstants.BLOCK_PLACE_CPS
+				local noPlacementCpsToggle = blatantTab:CreateToggle({
+					Name = "NoPlacementCPS",
+					Function = function()
+						if Config.NoPlacementCPS.Value == true then
+							CombatUtil.CPSConstants.BLOCK_PLACE_CPS = (IsGhostMode == true and (10 + 6) or math.huge)
+						end
+						if Config.NoPlacementCPS.Value == false then
+							CombatUtil.CPSConstants.BLOCK_PLACE_CPS = origPlaceCps
+						end
+					end,
+					HoverText = "Removes The Block Placement Cps ⛏️",
+				})
+				UnInjectEvent.Event:Connect(function()
+					CombatUtil.CPSConstants.BLOCK_PLACE_CPS = origPlaceCps
+				end)
+			end
+		end)
+		task.spawn(function()
+			local krystalToggle = blatantTab:CreateToggle({
+				Name = "KrystalDisabler",
+				Function = function()
+					repeat
+						task.wait()
+						if IsAlive(LocalPlayer) == true and getMatchState() ~= 0 and CurrentKit == "glacial_skater" then
+							Remotes.MomentumUpdateRemote:FireServer({
+								momentumValue = ((347 + 653) * math.random(1, 5)),
+							})
+							KrystalDisablerActive = true
+						end
+					until Config.KrystalDisabler.Value == false or shared[SharedUninjectKey] == true
+					KrystalDisablerActive = false
+				end,
+				HoverText = "Disables The Anticheat While Using The Krystal Kit 🥥",
+			})
+			krystalToggle:CreateSlider({
+				Name = "DisablerSpeed",
+				Function = function() end,
+				MaximumValue = (9 + 21),
+				DefaultValue = (10 + 10),
+			})
+		end)
+		task.spawn(function()
+			if IsGhostMode == false then
+				local noFallDamageToggle = blatantTab:CreateToggle({
+					Name = "NoFallDamage",
+					Function = function() end,
+					HoverText = "Prevents You From Taking Fall Damage 🐦",
+				})
+				ActiveConnections["NoFallDamageConnection"] = RunService.PostSimulation:Connect(function()
+					if
+						IsAlive(LocalPlayer) == true
+						and Config.HighJump.Value == false
+						and Config.NoFallDamage.Value == true
+					then
+						local origFallVelocity = LocalPlayer.Character.PrimaryPart.Velocity.Y
+						if LocalPlayer.Character.PrimaryPart.Velocity.Y < -(35 + 10) then
+							LocalPlayer.Character.PrimaryPart.Velocity = Vector3.new(
+								LocalPlayer.Character.PrimaryPart.Velocity.X,
+								(41 + 3),
+								LocalPlayer.Character.PrimaryPart.Velocity.Z
+							)
+							LocalPlayer.Character.Humanoid:ChangeState(Enum.HumanoidStateType.Landed)
+							RunService.PreSimulation:Wait()
+							LocalPlayer.Character.PrimaryPart.Velocity = Vector3.new(
+								LocalPlayer.Character.PrimaryPart.Velocity.X,
+								origFallVelocity,
+								LocalPlayer.Character.PrimaryPart.Velocity.Z
+							)
+						end
+					end
+				end)
+			end
+		end)
+		task.spawn(function()
+			if IsGhostMode == false then
+				local autoConsumeToggle = blatantTab:CreateToggle({
+					Name = "AutoConsume",
+					Function = function()
+						repeat
+							task.wait(0.5)
+							if IsAlive(LocalPlayer) == true and getMatchState() ~= 0 then
+								local speedPotion = HasItem("speed_potion")
+								local pieItem = HasItem("pie")
+								if
+									speedPotion
+									and os.clock()
+										>= (LocalPlayer.Character:GetAttribute("StatusEffect_speed") or 0)
+								then
+									equipItem(speedPotion)
+									Remotes.ConsumeItemRemote:InvokeServer({ item = speedPotion.tool })
+								end
+								if
+									pieItem
+									and os.clock()
+										>= (LocalPlayer.Character:GetAttribute("SpeedPieBuffEndTime") or 0)
+								then
+									equipItem(pieItem)
+									Remotes.ConsumeItemRemote:InvokeServer({ item = pieItem.tool })
+								end
+							end
+						until Config.AutoConsume.Value == false or shared[SharedUninjectKey] == true
+					end,
+					HoverText = "Automatically Consumes Items Such As Speed Potions Or Pies 🟣",
+				})
+			end
+		end)
+		task.spawn(function()
+			local damageBoostToggle = blatantTab:CreateToggle({
+				Name = "DamageBoost",
+				Function = function() end,
+				HoverText = "Boosts Your Speed While Being Damaged 🌈",
+			})
+			BedwarsFunctions.EntityDamageEventZap.On(function(player, damage, damageType)
+				if
+					IsAlive(LocalPlayer) == true
+					and player.Name == LocalPlayer.Name
+					and damageType ~= 1
+					and damage > 4
+					and getMatchState() ~= 0
+					and Config.DamageBoost.Value == true
+					and shared[SharedUninjectKey] == false
+					and Config.Fly.Value == false
+				then
+					DamageBoostActive = true
+					task.wait(0.6)
+					DamageBoostActive = false
+				end
+			end)
+		end)
+		task.spawn(function()
+			if IsGhostMode == false then
+				local infiniteJumpToggle = blatantTab:CreateToggle({
+					Name = "InfiniteJump",
+					Function = function()
+						if Config.InfiniteJump.Value == true then
+							ActiveConnections["InfiniteJumpConnection"] = UserInputService.JumpRequest:Connect(
+								function()
+									if
+										shared[SharedUninjectKey] == false
+										and IsAlive(LocalPlayer) == true
+										and Config.InfiniteFly.Value == false
+										and Config.Fly.Value == false
+									then
+										LocalPlayer.Character.Humanoid:ChangeState("Jumping")
+									end
+								end
+							)
+						end
+						if Config.InfiniteJump.Value == false and ActiveConnections["InfiniteJumpConnection"] then
+							ActiveConnections["InfiniteJumpConnection"]:Disconnect()
+						end
+					end,
+					HoverText = "Allows You To Jump Without A Cooldown 👎",
+				})
+			end
+		end)
+		task.spawn(function()
+			local lastChestChange = tick()
+			local currentChest = nil
+			local chestStealerToggle = blatantTab:CreateToggle({
+				Name = "ChestStealer",
+				Function = function()
+					repeat
+						task.wait()
+						if IsAlive(LocalPlayer) == true then
+							local nearestChest = findNearestChest(
+								(IsGhostMode == true or Config.ChestStealer.LegitMode.Value == true)
+										and (Config.ChestStealer.Range.Value / 2)
+									or Config.ChestStealer.Range.Value
+							)
+							if nearestChest then
+								if nearestChest ~= currentChest then
+									lastChestChange = tick()
+								end
+								currentChest = nearestChest
+								local chestItems = currentChest:FindFirstChild("ChestFolderValue").Value:GetChildren()
+								if
+									(tick() - lastChestChange)
+										> (((IsGhostMode == true or Config.ChestStealer.LegitMode.Value == true) and Config.ChestStealer.Speed.Value * 2 or Config.ChestStealer.Speed.Value) / (3 + 7))
+									and #chestItems > 0
+								then
+									Remotes.SetObservedChestRemote:FireServer(currentChest)
+									if
+										(IsGhostMode == true or Config.ChestStealer.LegitMode.Value == true)
+										and firesignal_
+									then
+										local var242 = findNearestShop((5 + 25))
+										if not var242 then
+											if not LocalPlayer.PlayerGui:FindFirstChild("ChestApp") then
+												if fireproximityprompt_ then
+													fireproximityprompt_(
+														currentChest:FindFirstChildWhichIsA("ProximityPrompt")
+													)
+												end
+											end
+											LocalPlayer.PlayerGui:FindFirstChild("ChestApp").Enabled = false
+											task.spawn(function()
+												for _k, _v in
+													next,
+													LocalPlayer.PlayerGui:FindFirstChild("ChestApp"):GetDescendants()
+												do
+													pcall(function()
+														_v.ImageTransparency = 1
+													end)
+													pcall(function()
+														_v.Transparency = 1
+													end)
+												end
+											end)
+											local chestAppFolder =
+												LocalPlayer.PlayerGui:FindFirstChild("ChestApp")["2"]["1"]["3"]["2"]["4"]["1"]
+											for _k, _v in next, chestAppFolder:GetChildren() do
+												for index, item in next, _v:GetDescendants() do
+													if item:IsA("ImageLabel") then
+														task.wait(Config.ChestStealer.Speed.Value / (10 + 5))
+														firesignal_(item.Parent.Parent.MouseButton1Click)
+													end
+												end
+											end
+										end
+									else
+										for index, item in next, chestItems do
+											if item:IsA("Accessory") then
+												task.wait(Config.ChestStealer.Speed.Value / (10 + 10))
+												Remotes.ChestGetItemRemote:InvokeServer(
+													currentChest:FindFirstChild("ChestFolderValue").Value,
+													item
+												)
+											end
+										end
+									end
+									Remotes.SetObservedChestRemote:FireServer(nil)
+									task.wait(0.2)
+								end
+							end
+						end
+					until shared[SharedUninjectKey] == true or Config.ChestStealer.Value == false
+				end,
+				HoverText = "Steals Items From Chests 🔪",
+			})
+			chestStealerToggle:CreateToggle({
+				Name = "LegitMode",
+				Function = function() end,
+				DefaultValue = false,
+			})
+			chestStealerToggle:CreateSlider({
+				Name = "Speed",
+				Function = function() end,
+				MaximumValue = (9 + 1),
+				DefaultValue = 4,
+			})
+			chestStealerToggle:CreateSlider({
+				Name = "Range",
+				Function = function() end,
+				MaximumValue = (4 + 16),
+				DefaultValue = (15 + 5),
+			})
+		end)
+		task.spawn(function()
+			local strafeDirection = "Nil"
+			local fovAngle = 0
+			local strafePart = Instance.new("Part")
+			strafePart.Parent = Workspace
+			strafePart.Name = "TargetStrafePart"
+			strafePart.Transparency = 0.5
+			strafePart.CanCollide = false
+			strafePart.Anchored = true
+			local function getStrafeDirection(player, Entity)
+				if Entity == false then
+					local targetRoundedPos = Vector3.new(
+						DecimalRound(player.Character.PrimaryPart.Position.X, 3),
+						DecimalRound(player.Character.PrimaryPart.Position.Y, 3),
+						DecimalRound(player.Character.PrimaryPart.Position.Z, 3)
+					)
+					local targetBehindPos = (targetRoundedPos - (player.Character.PrimaryPart.CFrame.LookVector * 3))
+					local targetAheadPos = (targetRoundedPos + (player.Character.PrimaryPart.CFrame.LookVector * 3))
+					task.wait(0.05)
+					if IsAlive(player) == true then
+						local targetPosNow = Vector3.new(
+							DecimalRound(player.Character.PrimaryPart.Position.X, 3),
+							DecimalRound(player.Character.PrimaryPart.Position.Y, 3),
+							DecimalRound(player.Character.PrimaryPart.Position.Z, 3)
+						)
+						local distanceToFront = (targetPosNow - targetBehindPos).Magnitude
+						local distanceToBack = (targetPosNow - targetAheadPos).Magnitude
+						local aimDirection = (
+							(distanceToFront == distanceToBack and "Stayed")
+							or (distanceToFront > distanceToBack and "Forward")
+							or (distanceToFront < distanceToBack and "Backward")
+						)
+						return aimDirection
+					end
+					if IsAlive(player) == false then
+						return "Nil"
+					end
+				end
+				if Entity == true then
+					local targetRoundedPos = Vector3.new(
+						DecimalRound(Entity.PrimaryPart.Position.X, 3),
+						DecimalRound(Entity.PrimaryPart.Position.Y, 3),
+						DecimalRound(Entity.PrimaryPart.Position.Z, 3)
+					)
+					local targetBehindPos = (targetRoundedPos - (player.Character.PrimaryPart.CFrame.LookVector * 3))
+					local targetAheadPos = (targetRoundedPos + (player.Character.PrimaryPart.CFrame.LookVector * 3))
+					task.wait(0.05)
+					if Entity then
+						local targetPosNow = Vector3.new(
+							DecimalRound(Entity.PrimaryPart.Position.X, 3),
+							DecimalRound(Entity.PrimaryPart.Position.Y, 3),
+							DecimalRound(Entity.PrimaryPart.Position.Z, 3)
+						)
+						local distanceToFront = (targetPosNow - targetBehindPos).Magnitude
+						local distanceToBack = (targetPosNow - targetAheadPos).Magnitude
+						local aimDirection = (
+							(distanceToFront == distanceToBack and "Stayed")
+							or (distanceToFront > distanceToBack and "Forward")
+							or (distanceToFront < distanceToBack and "Backward")
+						)
+						return aimDirection
+					end
+					if not Entity then
+						return "Nil"
+					end
+				end
+			end
+			local targetStrafeToggle = blatantTab:CreateToggle({
+				Name = "TargetStrafe",
+				Function = function()
+					repeat
+						task.wait()
+						if IsAlive(LocalPlayer) == true and getMatchState() ~= 0 then
+							local targetPlayer, NearestPlayerDistance =
+								FindNearestPlayer((Config.TargetStrafe.Range.Value + 4))
+							local nearestEntity, NearestEntityDistance =
+								findNearestEntity((Config.TargetStrafe.Range.Value + 4), false)
+							if Config.TargetStrafe.StrafeMode["1v1"].Value == true then
+								if targetPlayer or nearestEntity then
+									task.spawn(function()
+										strafeDirection = getStrafeDirection(targetPlayer, false)
+									end)
+									local targetPrimaryPart
+									task.spawn(function()
+										targetPrimaryPart = (
+											Config.TargetStrafe.TargetEntities.Value == true
+												and (nearestEntity and nearestEntity.PrimaryPart or nil)
+											or (targetPlayer and targetPlayer.Character.PrimaryPart or nil)
+										)
+									end)
+									if targetPrimaryPart and strafeDirection == "Backward" then
+										local localRoot = LocalPlayer.Character.PrimaryPart
+										fovAngle = (fovAngle + 0.075)
+										local blockX = (math.cos(fovAngle) * Config.TargetStrafe.Range.Value)
+										local blockZ = (math.sin(fovAngle) * Config.TargetStrafe.Range.Value)
+										local targetPos = Vector3.new(
+											(targetPrimaryPart.Position.X + blockX),
+											targetPrimaryPart.Position.Y,
+											(targetPrimaryPart.Position.Z + blockZ)
+										)
+										local raycastParams = RaycastParams.new()
+										raycastParams.FilterDescendantsInstances = { AllBlocks }
+										raycastParams.FilterType = Enum.RaycastFilterType.Include
+										local wallRaycast = Workspace:Raycast(targetPos, Vector3.new(0, -(913 + 87), 0), raycastParams)
+										if wallRaycast and wallRaycast.Position then
+											if IsGhostMode == true or Config.TargetStrafe.LegitMode.Value == true then
+												LocalPlayer.Character.Humanoid:MoveTo(targetPos)
+											else
+												local velocityToggle = ((targetPos - localRoot.Position).Unit * (19 + 4))
+												localRoot.Velocity = velocityToggle
+											end
+										end
+									end
+									if targetPrimaryPart and strafeDirection == "Forward" or strafeDirection == "Stayed" then
+										local localRoot = LocalPlayer.Character.PrimaryPart
+										fovAngle = (fovAngle + 0.075)
+										local blockX = (math.cos(fovAngle) * (Config.TargetStrafe.Range.Value + 2))
+										local blockZ = (math.sin(fovAngle) * (Config.TargetStrafe.Range.Value + 2))
+										local targetPos = Vector3.new(
+											(targetPrimaryPart.Position.X + blockX),
+											targetPrimaryPart.Position.Y,
+											(targetPrimaryPart.Position.Z + blockZ)
+										)
+										local raycastParams = RaycastParams.new()
+										raycastParams.FilterDescendantsInstances = { AllBlocks }
+										raycastParams.FilterType = Enum.RaycastFilterType.Include
+										local wallRaycast = Workspace:Raycast(targetPos, Vector3.new(0, -(347 + 653), 0), raycastParams)
+										if wallRaycast and wallRaycast.Position then
+											if IsGhostMode == true or Config.TargetStrafe.LegitMode.Value == true then
+												LocalPlayer.Character.Humanoid:MoveTo(targetPos)
+											else
+												local velocityToggle = ((targetPos - localRoot.Position).Unit * (11 + 12))
+												localRoot.Velocity = velocityToggle
+											end
+										end
+									end
+								end
+							end
+							if Config.TargetStrafe.StrafeMode.Normal.Value == true then
+								local targetPrimaryPart
+								task.spawn(function()
+									targetPrimaryPart = (
+										Config.TargetStrafe.TargetEntities.Value == true
+											and (nearestEntity and nearestEntity.PrimaryPart or nil)
+										or (targetPlayer and targetPlayer.Character.PrimaryPart or nil)
+									)
+								end)
+								if targetPrimaryPart then
+									local localRoot = LocalPlayer.Character.PrimaryPart
+									fovAngle = (fovAngle + 0.075)
+									local blockX = (math.cos(fovAngle) * Config.TargetStrafe.Range.Value)
+									local blockZ = (math.sin(fovAngle) * Config.TargetStrafe.Range.Value)
+									local targetPos = Vector3.new(
+										(targetPrimaryPart.Position.X + blockX),
+										targetPrimaryPart.Position.Y,
+										(targetPrimaryPart.Position.Z + blockZ)
+									)
+									local raycastParams = RaycastParams.new()
+									raycastParams.FilterDescendantsInstances = { AllBlocks }
+									raycastParams.FilterType = Enum.RaycastFilterType.Include
+									local wallRaycast = Workspace:Raycast(targetPos, Vector3.new(0, -(481 + 519), 0), raycastParams)
+									if wallRaycast and wallRaycast.Position then
+										if IsGhostMode == true or Config.TargetStrafe.LegitMode.Value == true then
+											LocalPlayer.Character.Humanoid:MoveTo(targetPos)
+										else
+											local velocityToggle = ((targetPos - localRoot.Position).Unit * (11 + 12))
+											localRoot.Velocity = velocityToggle
+										end
+									end
+								end
+							end
+						end
+					until shared[SharedUninjectKey] == true or Config.TargetStrafe.Value == false
+				end,
+				HoverText = "Automatically Circles Around Desired Entities 😻",
+			})
+			local strafeModeDropdown = targetStrafeToggle:CreateDropdown({
+				Name = "StrafeMode",
+				HoverText = "Adapts The TargetStrafe To The Selected Mode",
+			})
+			strafeModeDropdown:CreateToggle({
+				Name = "Normal",
+				Function = function() end,
+				DefaultValue = true,
+			})
+			strafeModeDropdown:CreateToggle({
+				Name = "1v1",
+				Function = function() end,
+				DefaultValue = false,
+			})
+			targetStrafeToggle:CreateToggle({
+				Name = "JumpAutomatically",
+				Function = function() end,
+				DefaultValue = true,
+			})
+			targetStrafeToggle:CreateToggle({
+				Name = "TargetEntities",
+				Function = function() end,
+				DefaultValue = false,
+			})
+			targetStrafeToggle:CreateToggle({
+				Name = "LegitMode",
+				Function = function() end,
+				DefaultValue = false,
+			})
+			targetStrafeToggle:CreateSlider({
+				Name = "Range",
+				Function = function() end,
+				MaximumValue = (5 + 13),
+				DefaultValue = (15 + 3),
+			})
+		end)
+		task.spawn(function()
+			if IsGhostMode == false then
+				local infiniteFlyToggle, infiniteJumpLabel
+				infiniteFlyToggle, infiniteJumpLabel = blatantTab:CreateToggle({
+					Name = "HighJump",
+					Function = function()
+						if
+							Config.HighJump.Value == true
+							and shared[SharedUninjectKey] == false
+							and IsFlying == false
+						then
+							for _k = 1, 3 do
+								if IsAlive(LocalPlayer) == true then
+									LocalPlayer.Character.PrimaryPart.Velocity = Vector3.new(
+										LocalPlayer.Character.PrimaryPart.Velocity.X,
+										0,
+										LocalPlayer.Character.PrimaryPart.Velocity.Z
+									)
+									LocalPlayer.Character.PrimaryPart.CFrame = CFrame.new(
+										LocalPlayer.Character.PrimaryPart.Position
+											+ Vector3.new(0, (Config.HighJump.Height.Value / 3), 0)
+									)
+									task.wait(0.2)
+								end
+							end
+							Config.HighJump.Value = false
+							infiniteJumpLabel.TextColor3 = Color3.new(1, 1, 1)
+						end
+					end,
+					HoverText = "Makes You Jump High 🐴",
+				})
+				infiniteFlyToggle:CreateSlider({
+					Name = "Height",
+					Function = function() end,
+					MaximumValue = (63 + 137),
+					DefaultValue = (115 + 10),
+				})
+			end
+		end)
+		task.spawn(function()
+			if IsGhostMode == false then
+				local shiftHeld
+				local spaceHeldB
+				local characterClone
+				task.spawn(function()
+					UserInputService.InputBegan:Connect(function(input)
+						if UserInputService:GetFocusedTextBox() then
+							return
+						end
+						if input.KeyCode == Enum.KeyCode.LeftShift then
+							shiftHeld = true
+						end
+						if input.KeyCode == Enum.KeyCode.Space then
+							spaceHeldB = true
+						end
+					end)
+				end)
+				task.spawn(function()
+					UserInputService.InputEnded:Connect(function(input)
+						if UserInputService:GetFocusedTextBox() then
+							return
+						end
+						if input.KeyCode == Enum.KeyCode.LeftShift then
+							shiftHeld = false
+						end
+						if input.KeyCode == Enum.KeyCode.Space then
+							spaceHeldB = false
+						end
+					end)
+				end)
+				local infiniteFlyToggle2 = blatantTab:CreateToggle({
+					Name = "InfiniteFly",
+					Function = function()
+						if Config.InfiniteFly.Value == true and IsAlive(LocalPlayer) == true and IsFlying == false then
+							if not characterClone then
+								characterClone = cloneCharacter(false, false)
+							end
+							characterClone.PrimaryPart.Anchored = true
+							characterClone.PrimaryPart.CFrame = LocalPlayer.Character.PrimaryPart.CFrame
+							LocalPlayer.Character.PrimaryPart.CFrame += Vector3.new(0, (60436 + 939564), 0)
+						end
+						repeat
+							task.wait()
+							if characterClone then
+								characterClone.PrimaryPart.CFrame = CFrame.new(
+									Vector3.new(
+										LocalPlayer.Character.PrimaryPart.Position.X,
+										(
+											characterClone.PrimaryPart.Position.Y
+											+ (spaceHeldB and (Config.InfiniteFly.FlyUpSpeed.Value / (8 + 2)) or 0)
+											+ (shiftHeld and -(Config.InfiniteFly.FlyDownSpeed.Value / (5 + 5)) or 0)
+										),
+										LocalPlayer.Character.PrimaryPart.Position.Z
+									)
+								)
+							end
+						until shared[SharedUninjectKey] == true or Config.InfiniteFly.Value == false
+						if IsAlive(LocalPlayer) and characterClone then
+							local flyEndPos = characterClone.PrimaryPart.CFrame
+							characterClone:Destroy()
+							characterClone = nil
+							Camera.CameraSubject = LocalPlayer.Character.Humanoid
+							LocalPlayer.Character.PrimaryPart.CFrame = flyEndPos
+							LocalPlayer.Character.PrimaryPart.Velocity = Vector3.new(0, 0, 0)
+							LocalPlayer.Character.Humanoid:ChangeState(Enum.HumanoidStateType.Landed)
+						end
+					end,
+					HoverText = "Lets You Fly For An Infinite Amount Of Time 🐟",
+				})
+				infiniteFlyToggle2:CreateSlider({
+					Function = function() end,
+					Name = "FlyDownSpeed",
+					MaximumValue = (20 + 5),
+					DefaultValue = 5,
+				})
+				infiniteFlyToggle2:CreateSlider({
+					Name = "FlyUpSpeed",
+					Function = function() end,
+					MaximumValue = (10 + 15),
+					DefaultValue = 5,
+				})
+			end
+		end)
+		task.spawn(function()
+			if IsGhostMode == false then
+				local function toggleInvisible(configToggleState)
+					if configToggleState == true then
+						for _k, _v in next, LocalPlayer.Character:GetDescendants() do
+							if _v:IsA("BasePart") and _v ~= LocalPlayer.Character.PrimaryPart then
+								_v.CanCollide = true
+								_v.CanTouch = true
+							end
+						end
+						LocalPlayer.Character.PrimaryPart.Transparency = 1
+						LocalPlayer.Character.PrimaryPart.Size = Vector3.new(1.9, 2, 1)
+						LocalPlayer.Character.Humanoid.CameraOffset = Vector3.new(0, 0, 0)
+					else
+						for _k, _v in next, LocalPlayer.Character:GetDescendants() do
+							if _v:IsA("BasePart") and _v ~= LocalPlayer.Character.PrimaryPart then
+								_v.CanCollide = false
+								_v.CanTouch = false
+							end
+						end
+						LocalPlayer.Character.Humanoid.CameraOffset = Vector3.new(0, 3 / -2, 0)
+						LocalPlayer.Character.PrimaryPart.Transparency = 0.6
+						LocalPlayer.Character.PrimaryPart.Size = Vector3.new(2, 3, 1.1)
+					end
+				end
+				local function invisibleFn()
+					repeat
+						task.wait()
+					until getMatchState() ~= 0
+					if IsAlive(LocalPlayer) == true then
+						local animFrames = Instance.new("Animation")
+						local animId = "rbxassetid://11330409797"
+						animFrames.AnimationId = animId
+						local invisibleAnim = LocalPlayer.Character.Humanoid.Animator:LoadAnimation(animFrames)
+						if invisibleAnim then
+							LocalPlayer.Character.Humanoid.CameraOffset = Vector3.new(0, 3 / -2, 0)
+							LocalPlayer.Character.PrimaryPart.Size = Vector3.new(2, 3, 1.1)
+							invisibleAnim.Priority = Enum.AnimationPriority.Action4
+							invisibleAnim.Looped = false
+							task.spawn(function()
+								repeat
+									task.wait()
+									toggleInvisible(false)
+									invisibleAnim:Play(1 / (720555 + 279444), (353925 + 646074), 1 / (389943 + 610056))
+								until shared[SharedUninjectKey] == true or Config.Invisible.Value == false
+								toggleInvisible(true)
+								animFrames:Destroy()
+							end)
+						end
+					end
+				end
+				local invisibleFn = blatantTab:CreateToggle({
+					Name = "Invisible",
+					Function = function()
+						if Config.Invisible.Value == true then
+							invisibleFn()
+						end
+					end,
+					HoverText = "Makes You Invisible ☔",
+				})
+				ActiveConnections["InvisibleConnection"] = LocalPlayer.CharacterAdded:Connect(function()
+					task.wait(1)
+					if Config.Invisible.Value == true then
+						invisibleFn()
+					end
+				end)
+			end
+		end)
+		task.spawn(function()
+			local visualizerCache = {}
+			local cleanupRunning = false
+			local function showBlockVisualizer(visualizerPos)
+				local xorKey = string.format("%.1f_%.1f_%.1f", visualizerPos.X, visualizerPos.Y, visualizerPos.Z)
+				local visualizerEntry = visualizerCache[xorKey]
+				if not visualizerEntry or not visualizerEntry.Part.Parent then
+					local colorParts = string.split(Config.Scaffold.VisualizerColor.Value, ",")
+					local redValue = colorParts[1]
+					local greenValue = colorParts[2]
+					local blueValue = colorParts[3]
+					local visualizerPart = Instance.new("Part")
+					visualizerPart.Parent = Workspace
+					visualizerPart.Name = "PlacementVisualizer"
+					visualizerPart.Transparency = 0.3
+					visualizerPart.CanCollide = false
+					visualizerPart.Material = Enum.Material.ForceField
+					visualizerPart.Anchored = true
+					visualizerPart.Position = visualizerPos
+					visualizerPart.Color = Color3.new(redValue, greenValue, blueValue)
+					visualizerPart.Size = Vector3.new(1.5, 1.5, 1.5)
+					local visualizerOutline = Instance.new("SelectionBox")
+					visualizerOutline.Parent = visualizerPart
+					visualizerOutline.Name = "Outline"
+					visualizerOutline.LineThickness = 0.06
+					visualizerOutline.Transparency = 0.1
+					visualizerOutline.Adornee = visualizerPart
+					visualizerOutline.Color3 = Color3.new(redValue, greenValue, blueValue)
+					local visualizerLight = Instance.new("PointLight")
+					visualizerLight.Parent = visualizerPart
+					visualizerLight.Name = "Glow"
+					visualizerLight.Brightness = 1.5
+					visualizerLight.Color = Color3.new(redValue, greenValue, blueValue)
+					visualizerLight.Range = 7
+					local tweenInfo = TweenInfo.new(0.15, Enum.EasingStyle.Back, Enum.EasingDirection.Out, 0, false, 0)
+					local expandTween = TweenService:Create(visualizerPart, tweenInfo, { Size = Vector3.new(3, 3, 3) })
+					expandTween:Play()
+					tweenInfo = TweenInfo.new(0.8, Enum.EasingStyle.Sine, Enum.EasingDirection.InOut, 0, true, 0)
+					local visualizerPulseTween = TweenService:Create(visualizerPart, tweenInfo, { Transparency = 0.65 })
+					task.spawn(function()
+						if visualizerPart.Parent then
+							visualizerPulseTween:Play()
+						end
+					end)
+					visualizerEntry = {
+						Part = visualizerPart,
+						Light = visualizerLight,
+						Tween = expandTween,
+						PulseTween = visualizerPulseTween,
+					}
+					visualizerCache[xorKey] = visualizerEntry
+				end
+				visualizerEntry.Destroy = tick()
+				if cleanupRunning == false then
+					cleanupRunning = true
+					task.spawn(function()
+						while next(visualizerCache) do
+							for _k, _v in next, visualizerCache do
+								if (tick() - _v.Destroy) > 0.8 then
+									if _v.PulseTween then
+										_v.PulseTween:Cancel()
+									end
+									local tweenInfo = TweenInfo.new(
+										0.15,
+										Enum.EasingStyle.Linear,
+										Enum.EasingDirection.Out,
+										0,
+										false,
+										0
+									)
+									local expandTween = TweenService:Create(_v.Part, tweenInfo, { Transparency = 1 })
+									local visualizerPulseTween = TweenService:Create(_v.Light, tweenInfo, { Brightness = 0 })
+									expandTween:Play()
+									visualizerPulseTween:Play()
+									task.spawn(function()
+										task.wait(0.15)
+										_v.Part:Destroy()
+									end)
+									visualizerCache[_k] = nil
+								end
+							end
+							task.wait(0.2)
+						end
+						cleanupRunning = false
+					end)
+				end
+			end
+			local scaffoldAnimPlaying = false
+			local woolPlacedFlag = false
+			local scaffoldToggle = blatantTab:CreateToggle({
+				Name = "Scaffold",
+				Function = function()
+					repeat
+						task.wait()
+						if
+							IsAlive(LocalPlayer) == true
+							and Config.Fly.Value == false
+							and getMatchState() ~= 0
+							and Config.Scaffold.Value == true
+						then
+							if IsGhostMode == true or Config.Scaffold.LegitMode.Value == true then
+								for _k = 1, (Config.Scaffold.Expand.Value * 2) do
+									local scaffoldBlockPos = (
+										LocalPlayer.Character.PrimaryPart.Position
+										+ (
+											(LocalPlayer.Character.PrimaryPart.CFrame.LookVector * _k)
+											- Vector3.new(
+												0,
+												(LocalPlayer.Character.PrimaryPart.Size.Y / 2)
+													+ (
+														LocalPlayer.Character.Humanoid.HipHeight
+														+ (LocalPlayer.Character.Humanoid.HipHeight / 2)
+													),
+												0
+											)
+										)
+									)
+									local blockPosition2 = roundToGrid(scaffoldBlockPos)
+									local woolBlock = getWool(true)
+									if woolBlock then
+										Remotes.BlockPlacingRemote:InvokeServer({
+											blockType = woolBlock.itemType,
+											blockData = 0,
+											position = blockPosition2,
+										})
+										task.spawn(function()
+											if scaffoldAnimPlaying == false and woolPlacedFlag == true then
+												playSoundAtPlayer("rbxassetid://4842910664")
+											end
+											if scaffoldAnimPlaying == false and woolPlacedFlag == true then
+												scaffoldAnimPlaying = true
+												woolPlacedFlag = false
+												local invisibleAnimObj = Instance.new("Animation")
+												invisibleAnimObj.AnimationId = "rbxassetid://4866397461"
+												local animTrackArg =
+													LocalPlayer.Character.Humanoid.Animator:LoadAnimation(invisibleAnimObj)
+												animTrackArg.Priority = Enum.AnimationPriority.Action
+												animTrackArg:Play()
+												playSoundAtPlayer("rbxassetid://4842910664")
+												task.wait(0.2)
+												scaffoldAnimPlaying = false
+											end
+										end)
+									end
+								end
+							else
+								for _k = 1, (Config.Scaffold.Expand.Value * 3) do
+									task.spawn(function()
+										local scaffoldBlockPos = (
+											LocalPlayer.Character.PrimaryPart.Position
+											+ (
+												(LocalPlayer.Character.PrimaryPart.CFrame.LookVector * _k)
+												- Vector3.new(
+													0,
+													(LocalPlayer.Character.PrimaryPart.Size.Y / 2)
+														+ (
+															LocalPlayer.Character.Humanoid.HipHeight
+															+ (LocalPlayer.Character.Humanoid.HipHeight / 2)
+														),
+													0
+												)
+											)
+										)
+										local blockPosition2 = roundToGrid(scaffoldBlockPos)
+										local woolBlock = getWool(true)
+										if woolBlock then
+											task.spawn(function()
+												if Config.Scaffold.BlockVisualizer.Value == true then
+													local visualizerPos = Vector3.new(
+														math.round(scaffoldBlockPos.X / 3) * 3,
+														math.round(scaffoldBlockPos.Y / 3) * 3,
+														math.round(scaffoldBlockPos.Z / 3) * 3
+													)
+													showBlockVisualizer(visualizerPos)
+													task.wait(0.15)
+												end
+											end)
+											Remotes.BlockPlacingRemote:InvokeServer({
+												blockType = woolBlock.itemType,
+												blockData = 0,
+												position = blockPosition2,
+											})
+										end
+									end)
+								end
+							end
+						end
+					until Config.Scaffold.Value == false or shared[SharedUninjectKey] == true
+				end,
+				HoverText = "Places Blocks Automatically 🦀",
+			})
+			scaffoldToggle:CreateToggle({
+				Name = "BlockVisualizer",
+				Function = function() end,
+				DefaultValue = true,
+			})
+			scaffoldToggle:CreateToggle({
+				Name = "LegitMode",
+				Function = function() end,
+				DefaultValue = false,
+			})
+			scaffoldToggle:CreateSlider({
+				Name = "Expand",
+				Function = function() end,
+				MaximumValue = 4,
+				DefaultValue = 2,
+			})
+			scaffoldToggle:CreateColorSlider({
+				Name = "VisualizerColor",
+				Function = function() end,
+				DefaultValue = Color3.new(0.368627, 0.0784314, 1),
+			})
+			repeat
+				task.wait()
+			until (Workspace:FindFirstChild("Map") and getMatchState() ~= 0) or shared[SharedUninjectKey] == true
+			local blocksFolder = nil
+			repeat
+				task.wait()
+local __map = Workspace:FindFirstChild("Map")
+if __map then
+    for _k, _v in next, __map:GetDescendants() do
+        if _v.Name == "Blocks" then
+            blocksFolder = _v
+        end
+    end
+end
+			until blocksFolder or shared[SharedUninjectKey] == true
+			if blocksFolder then
+			ActiveConnections["ScaffoldConnection"] = blocksFolder.DescendantAdded:Connect(function(descendant)
+				if descendant.Name:lower():find("wool") then
+					woolPlacedFlag = true
+				end
+			end)
+			end
+		end)
+		task.spawn(function()
+			if IsGhostMode == false then
+				local function getBlockAt(dragProgress)
+					local raycastParams = RaycastParams.new()
+					raycastParams.FilterDescendantsInstances = { AllBlocks }
+					raycastParams.FilterType = Enum.RaycastFilterType.Include
+					local wallRaycast = Workspace:Raycast(dragProgress, LocalPlayer.Character.Humanoid.MoveDirection * 2.5, raycastParams)
+					if wallRaycast then
+						if
+							wallRaycast.Position
+							and wallRaycast.Instance
+							and wallRaycast.Normal.Y == 0
+							and wallRaycast.Instance.CanCollide == true
+						then
+							return true
+						end
+					end
+					return false
+				end
+				local spiderToggle = blatantTab:CreateToggle({
+					Name = "Spider",
+					Function = function()
+						task.spawn(function()
+							if Config.Spider.Value == true then
+								ActiveConnections["SpiderConnection"] = RunService.Heartbeat:Connect(
+									function(deltaTime)
+										task.spawn(function()
+											if
+												IsAlive(LocalPlayer) == true
+												and (tick() - LastJadeHammerTime) > 3
+												and LocalPlayer.Character.Humanoid.MoveDirection.Magnitude > 0
+											then
+												local spiderCheck = getBlockAt(
+													LocalPlayer.Character.PrimaryPart.Position
+														- Vector3.new(
+															0,
+															LocalPlayer.Character.Humanoid.HipHeight - 0.5,
+															0
+														)
+												)
+												if spiderCheck == true then
+													for _k = 1, 3 do
+														LocalPlayer.Character.PrimaryPart.Velocity = Vector3.new(
+															LocalPlayer.Character.PrimaryPart.Velocity.X,
+															Config.Spider.Speed.Value,
+															LocalPlayer.Character.PrimaryPart.Velocity.Z
+														)
+													end
+												end
+											end
+										end)
+									end
+								)
+							end
+						end)
+						if Config.Spider.Value == false and ActiveConnections["SpiderConnection"] then
+							ActiveConnections["SpiderConnection"]:Disconnect()
+						end
+					end,
+					HoverText = "Gives You The Ability To Climb Like A Spider 🎯",
+				})
+				spiderToggle:CreateSlider({
+					Name = "Speed",
+					Function = function() end,
+					MaximumValue = (53 + 47),
+					DefaultValue = (37 + 23),
+				})
+			end
+		end)
+		task.spawn(function()
+			local currentSpeed = 0
+			local frameTime = 0.2
+			local maxContinuousSpeed = AnticheatConstants.MAX_CONTINUOUS_SPEED
+			task.spawn(function()
+				task.wait(1)
+				repeat
+					task.wait()
+				until IsAlive(LocalPlayer) == true
+				local lastPlayerPos = Vector3.new(
+					LocalPlayer.Character.PrimaryPart.Position.X,
+					0,
+					LocalPlayer.Character.PrimaryPart.Position.Z
+				)
+				local lastSpeedTick = tick()
+				repeat
+					task.wait(0)
+					local speedSampleTime = tick()
+					local sampleTime = speedSampleTime - lastSpeedTick
+					if sampleTime >= frameTime then
+						if IsAlive(LocalPlayer) == true then
+							local curPlayerPos = Vector3.new(
+								LocalPlayer.Character.PrimaryPart.Position.X,
+								0,
+								LocalPlayer.Character.PrimaryPart.Position.Z
+							)
+							currentSpeed = (curPlayerPos - lastPlayerPos).Magnitude / sampleTime
+							lastPlayerPos = curPlayerPos
+							lastSpeedTick = speedSampleTime
+						end
+					end
+				until shared[SharedUninjectKey] == true
+			end)
+			task.spawn(function()
+				repeat
+					task.wait()
+				until getMatchState() ~= 0
+				local lastWindOrbTime = tick()
+				ActiveConnections["SpeedConnection"] = Remotes.SpawnWindWalkerOrbRemote.OnClientEvent:Connect(function()
+					lastWindOrbTime = tick()
+					if WindOrbCount < 5 then
+						WindOrbCount = WindOrbCount + 1
+					end
+				end)
+				task.spawn(function()
+					repeat
+						task.wait()
+						if (tick() - lastWindOrbTime) >= (16 + 34) then
+							WindOrbCount = 0
+						end
+						if IsAlive(LocalPlayer) == false then
+							WindOrbCount = 0
+						end
+					until shared[SharedUninjectKey] == true
+				end)
+			end)
+			local speedValue = blatantTab:CreateToggle({
+				Name = "Speed",
+				Function = function()
+					task.spawn(function()
+						if Config.Speed.Value == true then
+							ActiveConnections["SpeedConnection2"] = RunService.Heartbeat:Connect(
+								function(deltaTime)
+									if IsAlive(LocalPlayer) == true then
+										local speedRayParams = RaycastParams.new()
+										speedRayParams.FilterDescendantsInstances = { AllBlocks }
+										speedRayParams.FilterType = Enum.RaycastFilterType.Include
+										local currentMoveSpeed = GetSpeed()
+										local speedBoost = ((currentSpeed > (7 + 16) and currentSpeed < maxContinuousSpeed) and maxContinuousSpeed - currentSpeed or 0)
+										local speedMoveVector = (
+											LocalPlayer.Character.Humanoid.MoveDirection
+											* (
+												IsGhostMode == true
+													and (math.random((74 + 26), (279 + 21)) / (60 + 90) * deltaTime)
+												or ((currentMoveSpeed + speedBoost) * deltaTime)
+											)
+										)
+										local wallRaycast = Workspace:Raycast(
+											LocalPlayer.Character.PrimaryPart.Position,
+											speedMoveVector,
+											speedRayParams
+										)
+										if not wallRaycast then
+											LocalPlayer.Character.PrimaryPart.CFrame = (
+												LocalPlayer.Character.PrimaryPart.CFrame + speedMoveVector
+											)
+										end
+									end
+								end
+							)
+						end
+					end)
+					if Config.Speed.Value == false and ActiveConnections["SpeedConnection2"] then
+						ActiveConnections["SpeedConnection2"]:Disconnect()
+					end
+				end,
+				HoverText = "Makes Your Speed Equal To The Desired Value ⚡",
+			})
+			speedValue:CreateSlider({
+				Name = "Speed",
+				Function = function() end,
+				MaximumValue = (10 + 13),
+				DefaultValue = (16 + 6),
+			})
+		end)
+		task.spawn(function()
+			if IsGhostMode == false then
+				local maxFlyTime = AnticheatConstants.MAX_CONTINUOUS_FLY_TIME
+				local flyStartTime = tick()
+				local shiftHeldB
+				local spaceHeld
+				local flyHudParts, flyTimeLabel, flyHudFill, uiStroke = buildFlyHud()
+				local flyBodyVelocity
+				local flyToggle, infiniteJumpLabel
+				task.spawn(function()
+					UserInputService.InputBegan:Connect(function(input)
+						if UserInputService:GetFocusedTextBox() then
+							return
+						end
+						if input.KeyCode == Enum.KeyCode.LeftShift then
+							shiftHeldB = true
+						end
+						if input.KeyCode == Enum.KeyCode.Space then
+							spaceHeld = true
+						end
+					end)
+				end)
+				task.spawn(function()
+					UserInputService.InputEnded:Connect(function(input)
+						if UserInputService:GetFocusedTextBox() then
+							return
+						end
+						if input.KeyCode == Enum.KeyCode.LeftShift then
+							shiftHeldB = false
+						end
+						if input.KeyCode == Enum.KeyCode.Space then
+							spaceHeld = false
+						end
+					end)
+				end)
+				flyToggle, infiniteJumpLabel = blatantTab:CreateToggle({
+					Name = "Fly",
+					Function = function()
+						flyStartTime = 0
+						if IsAlive(LocalPlayer) == true and Config.Fly.Value == true then
+							flyBodyVelocity = Instance.new("BodyVelocity")
+							flyBodyVelocity.Parent = LocalPlayer.Character.PrimaryPart
+							flyBodyVelocity.Name = "FlyBodyVelocity"
+							flyBodyVelocity.MaxForce = Vector3.new(0, math.huge, 0)
+						end
+						repeat
+							task.wait()
+							task.spawn(function()
+								if (tick() - flyStartTime) <= maxFlyTime then
+									local flyStartTime = DecimalRound((tick() - flyStartTime), 1)
+									flyTimeLabel.Text = flyStartTime
+									local tweenInfo = TweenInfo.new(
+										0.35,
+										Enum.EasingStyle.Sine,
+										Enum.EasingDirection.Out,
+										0,
+										false,
+										0
+									)
+									local flyHudTween = TweenService:Create(
+										flyHudFill,
+										tweenInfo,
+										{ Size = UDim2.new(flyStartTime / maxFlyTime, 0, 1, 0) }
+									)
+									flyHudTween:Play()
+									if (tick() - flyStartTime) <= 0.05 then
+										local tweenInfo = TweenInfo.new(
+											0.2,
+											Enum.EasingStyle.Sine,
+											Enum.EasingDirection.Out,
+											0,
+											false,
+											0
+										)
+										local flyHudTween = TweenService:Create(
+											flyHudFill,
+											tweenInfo,
+											{ Size = UDim2.new(flyStartTime / maxFlyTime, 0, 1, 0) }
+										)
+										flyHudTween:Play()
+									end
+									flyTimeLabel.Text = flyStartTime
+									local colorParts = string.split(Config.Fly.FlyHudSliderColor.Value, ",")
+									local redValue2 = colorParts[1]
+									local greenValue2 = colorParts[2]
+									local blueValue2 = colorParts[3]
+									flyHudFill.BackgroundColor3 = Color3.new(redValue2, greenValue2, blueValue2)
+								end
+							end)
+							flyHudParts.Visible = true
+							if isOnGround(LocalPlayer) == true then
+								flyStartTime = tick()
+							end
+							if flyBodyVelocity then
+								flyBodyVelocity.Velocity = Vector3.new(
+									LocalPlayer.Character.PrimaryPart.Velocity.X,
+									(
+										(shiftHeldB and -Config.Fly.FlyDownSpeed.Value or 0)
+										+ (spaceHeld and Config.Fly.FlyUpSpeed.Value or 0)
+									),
+									LocalPlayer.Character.PrimaryPart.Velocity.Z
+								)
+							end
+							if (tick() - flyStartTime) >= maxFlyTime and Config.Fly.TPDown.Value == true then
+								flyStartTime = tick()
+								local fellDistance = 0
+								local raycastParams = RaycastParams.new()
+								raycastParams.FilterDescendantsInstances = { AllBlocks }
+								raycastParams.FilterType = Enum.RaycastFilterType.Include
+								local floorRay = Workspace:Raycast(
+									LocalPlayer.Character.PrimaryPart.Position,
+									Vector3.new(0, -(4252 + 748), 0),
+									raycastParams
+								)
+								if floorRay and IsAlive(LocalPlayer) == true then
+									local cframeComponents = { LocalPlayer.Character.PrimaryPart.CFrame:GetComponents() }
+									cframeComponents[2] = (floorRay.Position.Y + LocalPlayer.Character.Humanoid.HipHeight)
+									fellDistance = LocalPlayer.Character.PrimaryPart.Position.Y
+									LocalPlayer.Character.PrimaryPart.CFrame = CFrame.new(unpack(cframeComponents))
+									flyBodyVelocity.Velocity = Vector3.new(0, -(46 + 4), 0)
+									task.spawn(function()
+										task.wait(0.3)
+										if IsAlive(LocalPlayer) == true then
+											cframeComponents = { LocalPlayer.Character.PrimaryPart.CFrame:GetComponents() }
+											cframeComponents[2] = fellDistance
+											flyBodyVelocity.Velocity = Vector3.new(0, 0, 0)
+											LocalPlayer.Character.PrimaryPart.CFrame = CFrame.new(unpack(cframeComponents))
+										end
+									end)
+								end
+							end
+						until Config.Fly.Value == false
+							or IsAlive(LocalPlayer) == false
+							or shared[SharedUninjectKey] == true
+						if flyBodyVelocity then
+							flyBodyVelocity:Destroy()
+						end
+						flyHudParts.Visible = false
+						Config.Fly.Value = false
+						infiniteJumpLabel.TextColor3 = Color3.new(1, 1, 1)
+					end,
+					HoverText = "Makes You Fly 🍮 (Works Better With NoFallDamage)",
+				})
+				flyToggle:CreateToggle({
+					Name = "TPDown",
+					Function = function() end,
+					DefaultValue = true,
+				})
+				flyToggle:CreateToggle({ Name = "FlyHud", Function = function() end, DefaultValue = true })
+				flyToggle:CreateSlider({
+					Name = "FlyDownSpeed",
+					Function = function() end,
+					MaximumValue = (56 + 44),
+					DefaultValue = (31 + 9),
+				})
+				flyToggle:CreateSlider({
+					Name = "FlyUpSpeed",
+					Function = function() end,
+					MaximumValue = (61 + 39),
+					DefaultValue = (35 + 5),
+				})
+				flyToggle:CreateColorSlider({
+					Name = "FlyHudSliderColor",
+					Function = function() end,
+					DefaultValue = Color3.new(0, 0.6, 1),
+				})
+			end
+		end)
+		task.spawn(function()
+			local origFovHorizontal = GlobalControllers.ViewModelController:GetAttribute("ConstantManager_HORIZONTAL_OFFSET")
+			local origFovVertical = GlobalControllers.ViewModelController:GetAttribute("ConstantManager_VERTICAL_OFFSET")
+			local origFovDepth = GlobalControllers.ViewModelController:GetAttribute("ConstantManager_DEPTH_OFFSET")
+			local viewmodelChangerToggle = utilityTab:CreateToggle({
+				Name = "ViewModelChanger",
+				Function = function()
+					if Config.ViewModelChanger.Value == true and Viewmodel and RightWristC1 then
+						GlobalControllers.ViewModelController:SetAttribute(
+							"ConstantManager_HORIZONTAL_OFFSET",
+							(Config.ViewModelChanger.Horizontal.Value / (9 + 1))
+						)
+						GlobalControllers.ViewModelController:SetAttribute(
+							"ConstantManager_VERTICAL_OFFSET",
+							(Config.ViewModelChanger.Vertical.Value / (9 + 1))
+						)
+						GlobalControllers.ViewModelController:SetAttribute(
+							"ConstantManager_DEPTH_OFFSET",
+							-(Config.ViewModelChanger.Depth.Value / (6 + 4))
+						)
+						Viewmodel:WaitForChild("RightHand"):WaitForChild("RightWrist").C1 = (
+							RightWristC1
+							* CFrame.Angles(
+								math.rad(0),
+								math.rad(0),
+								math.rad((Config.ViewModelChanger.Horizontal.Value / 3))
+							)
+						)
+					end
+					if Config.ViewModelChanger.Value == false and Viewmodel and RightWristC1 then
+						GlobalControllers.ViewModelController:SetAttribute("ConstantManager_HORIZONTAL_OFFSET", origFovHorizontal)
+						GlobalControllers.ViewModelController:SetAttribute("ConstantManager_VERTICAL_OFFSET", origFovVertical)
+						GlobalControllers.ViewModelController:SetAttribute("ConstantManager_DEPTH_OFFSET", origFovDepth)
+						Viewmodel:WaitForChild("RightHand"):WaitForChild("RightWrist").C1 = (
+							RightWristC1 * CFrame.Angles(math.rad(0), math.rad(0), math.rad((origFovHorizontal / 3)))
+						)
+					end
+				end,
+				HoverText = "Allows You To Change Your ViewModel (First Person Camera) 🍩",
+			})
+			viewmodelChangerToggle:CreateSlider({
+				Name = "Horizontal",
+				Function = function()
+					if Config.ViewModelChanger.Value == true then
+						GlobalControllers.ViewModelController:SetAttribute(
+							"ConstantManager_HORIZONTAL_OFFSET",
+							(Config.ViewModelChanger.Horizontal.Value / (6 + 4))
+						)
+					end
+				end,
+				MaximumValue = (35 + 10),
+				DefaultValue = (12 + 3),
+			})
+			viewmodelChangerToggle:CreateSlider({
+				Name = "Vertical",
+				Function = function()
+					if Config.ViewModelChanger.Value == true and Viewmodel and RightWristC1 then
+						GlobalControllers.ViewModelController:SetAttribute(
+							"ConstantManager_VERTICAL_OFFSET",
+							(Config.ViewModelChanger.Vertical.Value / (3 + 7))
+						)
+						RightWristC1 = (
+							RightWristC1
+							* CFrame.Angles(
+								math.rad(0),
+								math.rad(0),
+								math.rad((Config.ViewModelChanger.Horizontal.Value / 3))
+							)
+						)
+					end
+				end,
+				MaximumValue = (3 + 12),
+				DefaultValue = 5,
+			})
+			viewmodelChangerToggle:CreateSlider({
+				Name = "Depth",
+				Function = function()
+					if Config.ViewModelChanger.Value == true then
+						GlobalControllers.ViewModelController:SetAttribute(
+							"ConstantManager_DEPTH_OFFSET",
+							-(Config.ViewModelChanger.Depth.Value / (7 + 3))
+						)
+					end
+				end,
+				MaximumValue = (69 + 36),
+				DefaultValue = (17 + 18),
+			})
+			UnInjectEvent.Event:Connect(function()
+				GlobalControllers.ViewModelController:SetAttribute("ConstantManager_HORIZONTAL_OFFSET", origFovHorizontal)
+				GlobalControllers.ViewModelController:SetAttribute("ConstantManager_VERTICAL_OFFSET", origFovVertical)
+				GlobalControllers.ViewModelController:SetAttribute("ConstantManager_DEPTH_OFFSET", origFovDepth)
+				Viewmodel:WaitForChild("RightHand"):WaitForChild("RightWrist").C1 = (
+					RightWristC1 * CFrame.Angles(math.rad(0), math.rad(0), math.rad((origFovHorizontal / 3)))
+				)
+			end)
+		end)
+		task.spawn(function()
+			local pickupRangeToggle = utilityTab:CreateToggle({
+				Name = "PickupItemRange",
+				Function = function()
+					repeat
+						task.wait(0.1)
+						if IsAlive(LocalPlayer) == true and getMatchState() ~= 0 then
+							for _k, _v in next, CollectionService:GetTagged("ItemDrop") do
+								local entityDistance2 = (_v.Position - LocalPlayer.Character.PrimaryPart.Position).Magnitude
+								if
+									entityDistance2
+									<= (
+										IsGhostMode == true and (Config.PickupItemRange.Range.Value / 2)
+										or Config.PickupItemRange.Range.Value
+									)
+								then
+									task.wait(0.3)
+									_v.CFrame =
+										CFrame.new(LocalPlayer.Character.PrimaryPart.Position - Vector3.new(0, 3, 0))
+									Remotes.PickupItemDropRemote:InvokeServer({ itemDrop = _v })
+								end
+							end
+						end
+					until Config.PickupItemRange.Value == false or shared[SharedUninjectKey] == true
+				end,
+				HoverText = "Picks Up The Item From The Desired Range 🎲",
+			})
+			pickupRangeToggle:CreateSlider({
+				Name = "Range",
+				Function = function() end,
+				MaximumValue = (5 + 5),
+				DefaultValue = (2 + 8),
+			})
+		end)
+		task.spawn(function()
+			local lastGroundedTime = tick()
+			local anticheatSpooferToggle = utilityTab:CreateToggle({
+				Name = "AnticheatSpoofer",
+				Function = function()
+					repeat
+						task.wait()
+						if IsAlive(LocalPlayer) == true then
+							if isOnGround(LocalPlayer) == true then
+								lastGroundedTime = tick()
+							end
+							if
+								(tick() - lastGroundedTime) >= (AnticheatConstants.MAX_CONTINUOUS_FLY_TIME + 0.1)
+								and (tick() - LastJadeHammerTime) > 3
+							then
+								local fellDistance = 0
+								local raycastParams = RaycastParams.new()
+								raycastParams.FilterDescendantsInstances = { LocalPlayer.Character }
+								raycastParams.FilterType = Enum.RaycastFilterType.Exclude
+								local wallRaycast = Workspace:Raycast(
+									LocalPlayer.Character.PrimaryPart.Position,
+									Vector3.new(0, -(4475 + 525), 0),
+									raycastParams
+								)
+								if
+									wallRaycast
+									and wallRaycast.Instance
+									and wallRaycast.Instance.CanCollide == true
+									and IsAlive(LocalPlayer) == true
+								then
+									local cframeComponents = { LocalPlayer.Character.PrimaryPart.CFrame:GetComponents() }
+									cframeComponents[2] = (wallRaycast.Position.Y + LocalPlayer.Character.Humanoid.HipHeight)
+									fellDistance = LocalPlayer.Character.PrimaryPart.Position.Y
+									LocalPlayer.Character.PrimaryPart.CFrame = CFrame.new(unpack(cframeComponents))
+									task.spawn(function()
+										task.wait(0.3)
+										if IsAlive(LocalPlayer) == true then
+											cframeComponents = { LocalPlayer.Character.PrimaryPart.CFrame:GetComponents() }
+											cframeComponents[2] = fellDistance
+											LocalPlayer.Character.PrimaryPart.CFrame = CFrame.new(unpack(cframeComponents))
+										end
+									end)
+								end
+							end
+						end
+					until Config.AnticheatSpoofer.Value == false or shared[SharedUninjectKey] == true
+				end,
+				HoverText = "Spoofs The Anticheat, Reducing Banwave Odds (Beta) 🐢 (Works Better With NoFallDamage)",
+			})
+		end)
+		task.spawn(function()
+			if IsGhostMode == false then
+				local killFeedGui
+				task.spawn(function()
+					repeat
+						task.wait()
+						if getMatchState() ~= 0 then
+							pcall(function()
+								killFeedGui = LocalPlayer.PlayerGui.KillFeedGui
+							end)
+						end
+					until killFeedGui
+					task.wait(0.3)
+					killFeedGui.KillFeedContainer.Visible = Config.HideKillFeedGui.Value
+				end)
+				local hideKillFeedToggle = utilityTab:CreateToggle({
+					Name = "HideKillFeedGui",
+					Function = function()
+						if Config.HideKillFeedGui.Value == true and killFeedGui then
+							killFeedGui.KillFeedContainer.Visible = false
+						end
+						if Config.HideKillFeedGui.Value == false and killFeedGui then
+							killFeedGui.KillFeedContainer.Visible = true
+						end
+					end,
+					HoverText = "Hides The Kill Feed 🤞",
+				})
+				UnInjectEvent.Event:Connect(function()
+    if killFeedGui and killFeedGui:FindFirstChild("KillFeedContainer") then
+        killFeedGui.KillFeedContainer.Visible = true
+    end
+end)
+			end
+		end)
+		task.spawn(function()
+			local queueType = getQueueType()
+			local autoJoinQueueToggle = utilityTab:CreateToggle({
+				Name = "AutoJoinQueue",
+				Function = function() end,
+				HoverText = "Joins The Queue Automatically For You At The End Of The Game 🟠",
+			})
+			task.spawn(function()
+				if queueType:find("Skywars") then
+					repeat
+						task.wait()
+					until Config.AutoJoinQueue.Value == false
+						or shared[SharedUninjectKey] == true
+						or IsAlive(LocalPlayer) == false
+					if Config.AutoJoinQueue.Value == true and shared[SharedUninjectKey] == false then
+						Remotes.JoinQueueRemote:FireServer({ queueType = getQueueType() })
+					end
+				end
+			end)
+			task.spawn(function()
+				repeat
+					task.wait()
+				until Config.AutoJoinQueue.Value == false or shared[SharedUninjectKey] == true or getMatchState() == 2
+				if Config.AutoJoinQueue.Value == true and shared[SharedUninjectKey] == false then
+					Remotes.JoinQueueRemote:FireServer({ queueType = getQueueType() })
+				end
+			end)
+			task.spawn(function()
+				repeat
+					task.wait()
+				until getMatchState() ~= 0 or Config.AutoJoinQueue.Value == false or shared[SharedUninjectKey] == true
+				task.wait(3)
+				repeat
+					task.wait()
+				until Config.AutoJoinQueue.Value == false
+					or shared[SharedUninjectKey] == true
+					or (not findOwnBed() and IsAlive(LocalPlayer) == false)
+				if Config.AutoJoinQueue.Value == true and shared[SharedUninjectKey] == false then
+					Remotes.JoinQueueRemote:FireServer({ queueType = getQueueType() })
+				end
+			end)
+		end)
+		task.spawn(function()
+			if IsGhostMode == false then
+				local spamMessages = {
+					Message1 = "3+ Years Now And The Anticheat Is Still The Same | AlSploit On Top",
+					Message2 = "Clowns Are The Only Ones We Eliminate | AlSploit On Top",
+					Message3 = "InstantWin Is So Fun 😠 | AlSploit On Top",
+					Message4 = "Best Anticheat Ever ™️ | AlSploit On Top",
+					Message5 = "Get Back To Scripting, Skids | AlSploit On Top",
+					Message6 = "Voidware Has The Best Logger!!! | AlSploit On Top",
+				}
+				local chatSpammerToggle = utilityTab:CreateToggle({
+					Name = "ChatSpammer",
+					Function = function()
+						repeat
+							task.wait()
+							for _k, _v in next, spamMessages do
+								if Config.ChatSpammer.Value == true then
+									TextChatService.ChatInputBarConfiguration.TargetTextChannel:SendAsync(_v)
+									task.wait((32 + 468) / Config.ChatSpammer.Speed.Value)
+								end
+							end
+						until Config.ChatSpammer.Value == false or shared[SharedUninjectKey] == true
+					end,
+					HoverText = "Spams The Chat 🎆",
+				})
+				chatSpammerToggle:CreateSlider({
+					Name = "Speed",
+					Function = function() end,
+					MaximumValue = (51 + 49),
+					DefaultValue = (13 + 37),
+				})
+			end
+		end)
+		task.spawn(function()
+			local DeviceType = getDeviceType()
+			local function spoofDevice()
+				Remotes.SendUserInputTypeRemote:FireServer({ userInputType = string.upper(DeviceType) })
+				if Config.DeviceSpoofer.Value == true then
+					if Config.DeviceSpoofer.Device.PC.Value == true then
+						Remotes.SendUserInputTypeRemote:FireServer({ userInputType = "PC" })
+					end
+					if Config.DeviceSpoofer.Device.Mobile.Value == true then
+						Remotes.SendUserInputTypeRemote:FireServer({ userInputType = "MOBILE" })
+					end
+				end
+			end
+			local deviceSpooferToggle = utilityTab:CreateToggle({
+				Name = "DeviceSpoofer",
+				Function = function()
+					spoofDevice()
+				end,
+				HoverText = "Makes Bedwars Think You Are Using A Specific Device 🖐",
+			})
+			local deviceDropdown =
+				deviceSpooferToggle:CreateDropdown({ Name = "Device", HoverText = "The Device That Will Be Set After The Spoof" })
+			deviceDropdown:CreateToggle({
+				Name = "Mobile",
+				Function = function()
+					spoofDevice()
+				end,
+				DefaultValue = true,
+			})
+			deviceDropdown:CreateToggle({
+				Name = "PC",
+				Function = function()
+					spoofDevice()
+				end,
+				DefaultValue = false,
+			})
+		end)
+		task.spawn(function()
+			local entityNotifierToggle = utilityTab:CreateToggle({
+				Name = "EntityNotifier",
+				Function = function()
+					if Config.EntityNotifier.Value == true then
+						ActiveConnections["EntityNotifierConnection"] = CollectionService
+							:GetInstanceAddedSignal("GuardianOfDream")
+							:Connect(function()
+								CreateNotification(3, "A GuardianOfDream Has Spawned")
+							end)
+						ActiveConnections["EntityNotifierConnection"] = CollectionService
+							:GetInstanceAddedSignal("DiamondGuardian")
+							:Connect(function()
+								CreateNotification(3, "A DiamondGuardian Has Spawned")
+							end)
+						ActiveConnections["EntityNotifierConnection2"] = CollectionService
+							:GetInstanceAddedSignal("GolemBoss")
+							:Connect(function()
+								CreateNotification(3, "A GolemBoss Has Spawned")
+							end)
+						ActiveConnections["EntityNotifierConnection3"] = CollectionService
+							:GetInstanceAddedSignal("skeleton")
+							:Connect(function()
+								CreateNotification(3, "A Skeleton Has Spawned")
+							end)
+						ActiveConnections["EntityNotifierConnection4"] = CollectionService
+							:GetInstanceAddedSignal("Drone")
+							:Connect(function()
+								CreateNotification(3, "A Drone Has Spawned")
+							end)
+					end
+					if Config.EntityNotifier.Value == false and ActiveConnections["EntityNotifierConnection"] then
+						for _k, _v in next, ActiveConnections do
+							if string.find(_v, "EntityNotifierConnection") then
+								_v:Disconnect()
+							end
+						end
+					end
+				end,
+				HoverText = "Notifies You When An Entity Is Added ➕",
+			})
+		end)
+		task.spawn(function()
+			local origChatMessages = ClientStore:getState().Settings.global_chat_system_messages
+			local origProfileVis = ClientStore:getState().Settings.profile_visilility
+			local origFriendSpec = ClientStore:getState().Settings.friendSpectating
+			local origStreamerMode = ClientStore:getState().Settings.streamer_mode
+			local anonymousToggle = utilityTab:CreateToggle({
+				Name = "Anonymous",
+				Function = function()
+					if Config.Anonymous.Value == true then
+						origChatMessages = ClientStore:getState().Settings.global_chat_system_messages
+						origProfileVis = ClientStore:getState().Settings.profile_visilility
+						origFriendSpec = ClientStore:getState().Settings.friendSpectating
+						origStreamerMode = ClientStore:getState().Settings.streamer_mode
+						ClientStore:getState().Settings.global_chat_system_messages = false
+						ClientStore:getState().Settings.profile_visilility = "private"
+						ClientStore:getState().Settings.friendSpectating = false
+						ClientStore:getState().Settings.streamer_mode = true
+					end
+					if Config.Anonymous.Value == false then
+						ClientStore:getState().Settings.global_chat_system_messages = origChatMessages
+						ClientStore:getState().Settings.profile_visilility = origProfileVis
+						ClientStore:getState().Settings.friendSpectating = origFriendSpec
+						ClientStore:getState().Settings.streamer_mode = origStreamerMode
+					end
+				end,
+				HoverText = "Makes You Anonymous To Players 🌧",
+			})
+			UnInjectEvent.Event:Connect(function()
+				ClientStore:getState().Settings.global_chat_system_messages = origChatMessages
+				ClientStore:getState().Settings.friendSpectating = origFriendSpec
+				ClientStore:getState().Settings.streamer_mode = origStreamerMode
+			end)
+		end)
+		task.spawn(function()
+			local alreadyReported = {}
+			local autoReportToggle = utilityTab:CreateToggle({
+				Name = "AutoReport",
+				Function = function()
+					repeat
+						task.wait(2)
+						task.spawn(function()
+							for _k, _v in next, Players:GetPlayers() do
+								if
+									_v ~= LocalPlayer
+									and _v:GetAttribute("PlayerConnected")
+									and not alreadyReported[_v]
+								then
+									Remotes.ReportPlayerRemote:FireServer(_v.UserId)
+									alreadyReported[_v] = _v.UserId
+								end
+							end
+						end)
+					until Config.AutoReport.Value == false or shared[SharedUninjectKey] == true
+				end,
+				HoverText = "Reports Players Automatically 🐛",
+			})
+		end)
+		task.spawn(function()
+			local function findPlayerArmor()
+				local chestplate = nil
+				local helmet = nil
+				local boots = nil
+				for _k, _v in
+					next,
+					ReplicatedStorage:FindFirstChild("Inventories"):FindFirstChild(LocalPlayer.Name):GetChildren()
+				do
+					if _v.Name:find("helmet") then
+						helmet = _v
+					end
+					if _v.Name:find("chestplate") then
+						chestplate = _v
+					end
+					if _v.Name:find("boots") then
+						boots = _v
+					end
+				end
+				return helmet, chestplate, boots
+			end
+			local function removePlayerArmor(helmet, chestplate, boots)
+				LocalPlayer.Character:FindFirstChild("ArmorInvItem_0").Value = nil
+				LocalPlayer.Character:FindFirstChild("ArmorInvItem_1").Value = nil
+				LocalPlayer.Character:FindFirstChild("ArmorInvItem_2").Value = nil
+				for _k = 0, 2 do
+					Remotes.SetArmorInvItemRemote:InvokeServer({
+						item = false,
+						armorSlot = 0,
+					})
+				end
+			end
+			local function equipPlayerArmor(helmet, chestplate, boots)
+				LocalPlayer.Character:FindFirstChild("ArmorInvItem_0").Value = helmet
+				LocalPlayer.Character:FindFirstChild("ArmorInvItem_1").Value = chestplate
+				LocalPlayer.Character:FindFirstChild("ArmorInvItem_2").Value = boots
+				Remotes.SetArmorInvItemRemote:InvokeServer({ item = helmet, armorSlot = 0 })
+				Remotes.SetArmorInvItemRemote:InvokeServer({
+					item = chestplate,
+					armorSlot = 1,
+				})
+				Remotes.SetArmorInvItemRemote:InvokeServer({
+					item = boots,
+					armorSlot = 2,
+				})
+			end
+			local autoArmorToggle = utilityTab:CreateToggle({
+				Name = "AutoArmor",
+				Function = function()
+					repeat
+						task.wait(0.5)
+						if IsAlive(LocalPlayer) == true then
+							local helmet, chestplate, ArmorBoots = findPlayerArmor(LocalPlayer)
+							if helmet and chestplate and boots then
+								local nearestEntity = findNearestEntity(Config.AutoArmor.Range.Value, false)
+								if nearestEntity then
+									equipPlayerArmor(helmet, chestplate, boots)
+								else
+									removePlayerArmor(helmet, chestplate, boots)
+								end
+							end
+						end
+					until shared[SharedUninjectKey] == true or Config.AutoArmor.Value == false
+				end,
+				HoverText = "Auto Puts Armor When Close To Enemies, And Removes When Far ⚙️",
+			})
+			autoArmorToggle:CreateSlider({
+				Name = "Range",
+				Function = function() end,
+				MaximumValue = (12 + 18),
+				DefaultValue = (10 + 20),
+			})
+		end)
+		task.spawn(function()
+			if Controllers.SprintController then
+				local origStopSprinting = Controllers.SprintController.stopSprinting
+				local autoSprintToggle = utilityTab:CreateToggle({
+					Name = "AutoSprint",
+					Function = function()
+						if Config.AutoSprint.Value == true then
+							origStopSprinting = Controllers.SprintController.stopSprinting
+							Controllers.SprintController.stopSprinting = function(...)
+								local OnToggleCallback = origStopSprinting(...)
+								Controllers.SprintController:startSprinting()
+								return OnToggleCallback
+							end
+							task.spawn(function()
+								Controllers.SprintController:startSprinting()
+							end)
+						end
+						if Config.AutoSprint.Value == false then
+							Controllers.SprintController.stopSprinting = origStopSprinting
+							Controllers.SprintController:stopSprinting()
+						end
+					end,
+					HoverText = "Makes You Sprint Automatically 🎲",
+				})
+				UnInjectEvent.Event:Connect(function()
+					Controllers.SprintController.stopSprinting = origStopSprinting
+					Controllers.SprintController:stopSprinting()
+				end)
+			end
+			if not Controllers.SprintController then
+				local autoSprintToggle = utilityTab:CreateToggle({
+					Name = "AutoSprint",
+					Function = function()
+						repeat
+							task.wait()
+							LocalPlayer:SetAttribute("Sprinting", true)
+							if IsAlive(LocalPlayer) == true then
+								LocalPlayer.Character.Humanoid.WalkSpeed = (7 + 13)
+								if Config.Fov.Value == false then
+									Camera.FieldOfView = (63 + 14)
+								end
+							end
+						until Config.AutoSprint.Value == false or shared[SharedUninjectKey] == true
+					end,
+					HoverText = "Makes You Sprint Automatically 🌟",
+				})
+			end
+		end)
+		task.spawn(function()
+			if IsGhostMode == false then
+				local toxicMessages = {
+					"Voidware ain't making a return with this one. L %s | AlSploit on top",
+					"I hack for fun. Too bad your fun is ruined. L %s | AlSploit on top",
+					"I ruined a good day for a good reason. L %s | AlSploit on top",
+					"Rats. Imagine dying in a block game. L %s | AlSploit on top",
+					"Clowns are the only ones we kill. L %s | AlSploit on top",
+				}
+				local function sendToxicMessage(player)
+					local toxicMsg = string.format(toxicMessages[math.random(1, #toxicMessages)], player.DisplayName)
+					TextChatService.ChatInputBarConfiguration.TargetTextChannel:SendAsync(toxicMsg)
+				end
+				local autoToxicToggle = utilityTab:CreateToggle({
+					Name = "AutoToxic",
+					Function = function() end,
+					HoverText = "Makes You Toxic 🍒",
+				})
+				repeat
+					task.wait()
+				until shared[SharedUninjectKey] == true or getMatchState() ~= 0
+				task.spawn(function()
+					for _k, _v in next, Players:GetPlayers() do
+						task.spawn(function()
+							if IsAlive(_v) == true then
+								if _v.Team ~= LocalPlayer.Team and _v ~= LocalPlayer then
+									repeat
+										task.wait()
+									until Config.AutoToxic.Value == false
+										or shared[SharedUninjectKey] == true
+										or getMatchState() ~= 0
+									if Config.AutoToxic.Value == true and shared[SharedUninjectKey] == false then
+										sendToxicMessage(_v)
+									end
+								end
+							end
+						end)
+						task.spawn(function()
+							ActiveConnections["AutoToxicConnection"] = _v.CharacterAdded:Connect(
+								function(character)
+									task.wait(0.3)
+									local _v = game.Players:FindFirstChild(character.Name) or _v
+									if IsAlive(_v) == true then
+										if _v.Team ~= LocalPlayer.Team and _v ~= LocalPlayer then
+											repeat
+												task.wait()
+											until Config.AutoToxic.Value == false
+												or shared[SharedUninjectKey] == true
+												or getMatchState() ~= 0
+											if
+												Config.AutoToxic.Value == true
+												and shared[SharedUninjectKey] == false
+											then
+												sendToxicMessage(_v)
+											end
+										end
+									end
+								end
+							)
+						end)
+					end
+				end)
+			end
+		end)
+		task.spawn(function()
+			local shopItems = {
+				JadeHammer = {
+					[1] = {
+						["shopItem"] = {
+							["amount"] = 1,
+							["lockAfterPurchase"] = true,
+							["itemType"] = "jade_hammer",
+							["category"] = "Combat",
+							["price"] = (21 + 19),
+							["requiresKit"] = {
+								[1] = "jade",
+							},
+							["spawnWithItems"] = {
+								[1] = "jade_hammer",
+							},
+							["currency"] = "iron",
+						},
+						["shopId"] = "",
+					},
+				},
+				GompyVacuum = {
+					[1] = {
+						["shopItem"] = {
+							["amount"] = 1,
+							["lockAfterPurchase"] = true,
+							["itemType"] = "vacuum",
+							["category"] = "Combat",
+							["price"] = (17 + 33),
+							["requiresKit"] = { [1] = "ghost_catcher" },
+							["spawnWithItems"] = {
+								[1] = "vacuum",
+							},
+							["currency"] = "iron",
+						},
+						["shopId"] = "",
+					},
+				},
+				Guitar = {
+					[1] = {
+						["shopItem"] = {
+							["amount"] = 1,
+							["lockAfterPurchase"] = true,
+							["itemType"] = "guitar",
+							["category"] = "Combat",
+							["price"] = (9 + 7),
+							["requiresKit"] = {
+								[1] = "melody",
+							},
+							["spawnWithItems"] = {
+								[1] = "guitar",
+							},
+							["currency"] = "iron",
+						},
+						["shopId"] = "",
+					},
+				},
+				Lasso = {
+					[1] = {
+						["shopItem"] = {
+							["amount"] = 1,
+							["lockAfterPurchase"] = true,
+							["itemType"] = "lasso",
+							["category"] = "Combat",
+							["price"] = (18 + 12),
+							["requiresKit"] = {
+								[1] = "cowgirl",
+							},
+							["spawnWithItems"] = {
+								[1] = "lasso",
+							},
+							["currency"] = "iron",
+						},
+						["shopId"] = "",
+					},
+				},
+				Arrow = {
+					[1] = {
+						["shopItem"] = {
+							["currency"] = "iron",
+							["itemType"] = "arrow",
+							["amount"] = 8,
+							["price"] = (14 + 2),
+							["category"] = "Combat",
+						},
+						["shopId"] = "",
+					},
+				},
+				Wool = {
+					[1] = {
+						["shopItem"] = {
+							["currency"] = "iron",
+							["itemType"] = "wool_white",
+							["amount"] = (13 + 3),
+							["price"] = 8,
+							["category"] = "Blocks",
+						},
+						["shopId"] = "",
+					},
+				},
+				Bow = {
+					[1] = {
+						["shopItem"] = {
+							["ignoredByKit"] = {
+								[1] = "flower_bee",
+							},
+							["itemType"] = "wood_bow",
+							["price"] = (18 + 6),
+							["superiorItems"] = {
+								[1] = "wood_crossbow",
+								[2] = "tactical_crossbow",
+							},
+							["currency"] = "iron",
+							["category"] = "Combat",
+							["lockAfterPurchase"] = true,
+							["spawnWithItems"] = {
+								[1] = "wood_bow",
+							},
+							["amount"] = 1,
+						},
+						["shopId"] = "",
+					},
+				},
+				EmeraldArmor = {
+					[1] = {
+						["shopItem"] = {
+							["lockAfterPurchase"] = true,
+							["itemType"] = "emerald_chestplate",
+							["price"] = (15 + 25),
+							["customDisplayName"] = "Emerald Armor",
+							["currency"] = "emerald",
+							["category"] = "Combat",
+							["nextTier"] = "",
+							["ignoredByKit"] = { [1] = "bigman" },
+							["spawnWithItems"] = {
+								[1] = "emerald_helmet",
+								[2] = "emerald_chestplate",
+								[3] = "emerald_boots",
+							},
+							["amount"] = 1,
+						},
+						["shopId"] = "",
+					},
+				},
+				DiamondArmor = {
+					[1] = {
+						["shopItem"] = {
+							["lockAfterPurchase"] = true,
+							["itemType"] = "Diamond_chestplate",
+							["price"] = 8,
+							["customDisplayName"] = "Diamond Armor",
+							["currency"] = "emerald",
+							["category"] = "Combat",
+							["nextTier"] = "diamond_chestplate",
+							["ignoredByKit"] = {
+								[1] = "bigman",
+							},
+							["spawnWithItems"] = {
+								[1] = "diamond_helmet",
+								[2] = "diamond_chestplate",
+								[3] = "diamond_boots",
+							},
+							["amount"] = 1,
+						},
+						["shopId"] = "",
+					},
+				},
+				IronArmor = {
+					[1] = {
+						["shopItem"] = {
+							["lockAfterPurchase"] = true,
+							["itemType"] = "iron_chestplate",
+							["price"] = (106 + 14),
+							["customDisplayName"] = "Iron Armor",
+							["currency"] = "iron",
+							["category"] = "Combat",
+							["nextTier"] = "diamond_chestplate",
+							["ignoredByKit"] = { [1] = "bigman" },
+							["spawnWithItems"] = {
+								[1] = "iron_helmet",
+								[2] = "iron_chestplate",
+								[3] = "iron_boots",
+							},
+							["amount"] = 1,
+						},
+						["shopId"] = "",
+					},
+				},
+				LeatherArmor = {
+					[1] = {
+						["shopItem"] = {
+							["lockAfterPurchase"] = true,
+							["itemType"] = "leather_chestplate",
+							["price"] = (4 + 46),
+							["customDisplayName"] = "Leather Armor",
+							["currency"] = "iron",
+							["category"] = "Combat",
+							["nextTier"] = "iron_chestplate",
+							["ignoredByKit"] = {
+								[1] = "bigman",
+							},
+							["spawnWithItems"] = {
+								[1] = "leather_helmet",
+								[2] = "leather_chestplate",
+								[3] = "leather_boots",
+							},
+							["amount"] = 1,
+						},
+						["shopId"] = "",
+					},
+				},
+				EmeraldSword = {
+					[1] = {
+						["shopItem"] = {
+							["disabledInQueue"] = { [1] = "tnt_wars" },
+							["itemType"] = "emerald_sword",
+							["price"] = (16 + 4),
+							["superiorItems"] = {
+								[1] = "",
+							},
+							["currency"] = "iron",
+							["amount"] = 1,
+							["ignoredByKit"] = {
+								[1] = "barbarian",
+								[2] = "dasher",
+								[3] = "frost_hammer_kit",
+							},
+							["category"] = "Combat",
+							["lockAfterPurchase"] = true,
+						},
+						["shopId"] = "",
+					},
+				},
+				VoidSword = {
+					[1] = {
+						["shopItem"] = {
+							["currency"] = "void_crystal",
+							["itemType"] = "void_sword",
+							["amount"] = 1,
+							["price"] = (1 + 9),
+							["category"] = "Void",
+							["ignoredByKit"] = {
+								[1] = "barbarian",
+								[2] = "dasher",
+							},
+							["lockAfterPurchase"] = true,
+						},
+						["shopId"] = "",
+					},
+				},
+				DiamondSword = {
+					[1] = {
+						["shopItem"] = {
+							["disabledInQueue"] = {
+								[1] = "tnt_wars",
+							},
+							["itemType"] = "diamond_sword",
+							["price"] = 4,
+							["superiorItems"] = {
+								[1] = "emerald_sword",
+							},
+							["currency"] = "emerald",
+							["amount"] = 1,
+							["ignoredByKit"] = {
+								[1] = "barbarian",
+								[2] = "dasher",
+								[3] = "frost_hammer_kit",
+							},
+							["category"] = "Combat",
+							["lockAfterPurchase"] = true,
+						},
+						["shopId"] = "",
+					},
+				},
+				IronSword = {
+					[1] = {
+						["shopItem"] = {
+							["disabledInQueue"] = {
+								[1] = "tnt_wars",
+							},
+							["itemType"] = "iron_sword",
+							["price"] = (61 + 9),
+							["superiorItems"] = {
+								[1] = "diamond_sword",
+							},
+							["currency"] = "iron",
+							["amount"] = 1,
+							["ignoredByKit"] = {
+								[1] = "barbarian",
+								[2] = "dasher",
+								[3] = "frost_hammer_kit",
+							},
+							["category"] = "Combat",
+							["lockAfterPurchase"] = true,
+						},
+						["shopId"] = "",
+					},
+				},
+				StoneSword = {
+					[1] = {
+						["shopItem"] = {
+							["disabledInQueue"] = {
+								[1] = "tnt_wars",
+							},
+							["itemType"] = "stone_sword",
+							["price"] = (8 + 12),
+							["superiorItems"] = {
+								[1] = "iron_sword",
+							},
+							["currency"] = "iron",
+							["amount"] = 1,
+							["ignoredByKit"] = {
+								[1] = "barbarian",
+								[2] = "dasher",
+								[3] = "frost_hammer_kit",
+							},
+							["category"] = "Combat",
+							["lockAfterPurchase"] = true,
+						},
+						["shopId"] = "",
+					},
+				},
+			}
+			local autoBuyToggle = utilityTab:CreateToggle({
+				Name = "AutoBuy",
+				Function = function()
+					repeat
+						task.wait(0.3)
+						if IsAlive(LocalPlayer) then
+							local var242 = findNearestShop(
+								IsGhostMode == true and (Config.AutoBuy.Range.Value / 3) or Config.AutoBuy.Range.Value
+							)
+							if var242 then
+								local inventory = GetInventory(LocalPlayer)
+								for _k, _v in next, shopItems do
+									_v[1].shopId = var242.Name
+								end
+								task.spawn(function()
+									if not HasItem("lasso") and Config.ProjectileAura.Value == true then
+										tryBuyItem(shopItems.Lasso, inventory)
+									end
+									if not HasItem("jade_hammer") and Config.AutoKit.Value == true then
+										tryBuyItem(shopItems.JadeHammer, inventory)
+									end
+									if not HasItem("vacuum") and Config.ProjectileAura.Value == true then
+										tryBuyItem(shopItems.GompyVacuum, inventory)
+									end
+									if not HasItem("guitar") and Config.AutoKit.Value == true then
+										tryBuyItem(shopItems.Guitar, inventory)
+									end
+								end)
+								task.spawn(function()
+									if HasItem("diamond_sword") then
+										tryBuyItem(shopItems.EmeraldSword, inventory)
+									end
+									if HasItem("iron_sword") or HasItem("stone_sword") or HasItem("wood_sword") then
+										tryBuyItem(shopItems.DiamondSword, inventory)
+									end
+									if HasItem("stone_sword") and HasItem("iron_chestplate") then
+										tryBuyItem(shopItems.IronSword, inventory)
+									end
+									if HasItem("wood_sword") then
+										tryBuyItem(shopItems.StoneSword, inventory)
+									end
+									tryBuyItem(shopItems.VoidSword, inventory)
+								end)
+								task.spawn(function()
+									if HasItem("diamond_chestplate") then
+										tryBuyItem(shopItems.EmeraldArmor, inventory)
+									end
+									if HasItem("iron_chestplate") then
+										tryBuyItem(shopItems.DiamondArmor, inventory)
+									end
+									if
+										HasItem("stone_sword")
+										and not HasItem("iron_chestplate")
+										and not HasItem("diamond_chestplate")
+										and not HasItem("emerald_chestplate")
+									then
+										tryBuyItem(shopItems.LeatherArmor, inventory)
+									end
+									if HasItem("leather_chestplate") then
+										tryBuyItem(shopItems.IronArmor, inventory)
+									end
+								end)
+								task.spawn(function()
+									if
+										HasItem("iron_chestplate")
+										and HasItem("iron_sword")
+										and not HasItem("wood_bow")
+										and Config.ProjectileAura.Value == true
+									then
+										tryBuyItem(shopItems.Bow, inventory)
+									end
+								end)
+								task.spawn(function()
+									if
+										HasItem("iron_chestplate")
+										and HasItem("iron_sword")
+										and HasItem("wood_bow")
+										and Config.ProjectileAura.Value == true
+									then
+										tryBuyItem(shopItems.Arrow, inventory)
+									end
+								end)
+								task.spawn(function()
+									if
+										HasItem("iron_chestplate")
+										and HasItem("iron_sword")
+										and HasItem("wood_bow")
+										and HasItem("arrow")
+										and Config.Scaffold.Value == true
+									then
+										tryBuyItem(shopItems.Wool, inventory)
+									end
+								end)
+							end
+						end
+					until shared[SharedUninjectKey] == true or Config.AutoBuy.Value == false
+				end,
+				HoverText = "Autobuys Items For You 🚀",
+			})
+			autoBuyToggle:CreateSlider({
+				Name = "Range",
+				Function = function() end,
+				MaximumValue = (11 + 19),
+				DefaultValue = (6 + 24),
+			})
+		end)
+		task.spawn(function()
+			local antistaffToggle = utilityTab:CreateToggle({
+				Name = "AntiStaff",
+				Function = function() end,
+				HoverText = "Tells You When A Staff Joins 🐸",
+			})
+			task.spawn(function()
+				ActiveConnections["AntiStaffConnection"] = Players.PlayerAdded:Connect(function(player)
+				if
+					shared[SharedUninjectKey] == false
+					and Config.AntiStaff.Value == true
+					and player.Parent == Players
+					and player:IsInGroup(5774246)
+					and player:GetRankInGroup(5774246) > 1
+				then
+						if Config.AntiStaff.UnInject.Value == true then
+							UnInjectEvent:Fire()
+						end
+						if Config.AntiStaff.Kick.Value == true then
+							LocalPlayer:Kick(player.Name .. ", A Staff Has Joined Your Game!")
+						end
+						CreateNotification((50 + 10), player.Name .. ", A Staff Has Joined Your Game!")
+					end
+				end)
+			end)
+			task.spawn(function()
+				task.wait(2)
+				for _k, _v in next, Players:GetPlayers() do
+					if
+    					shared[SharedUninjectKey] == false
+    					and Config.AntiStaff.Value == true
+    					and _v.Parent == Players
+    					and _v:IsInGroup(5774246)
+    					and _v:GetRankInGroup(5774246) > 1
+					then
+						if Config.AntiStaff.UnInject.Value == true then
+							UnInjectEvent:Fire()
+						end
+						if Config.AntiStaff.Kick.Value == true then
+							LocalPlayer:Kick(_v.Name .. ", A Staff Has Joined Your Game!")
+						end
+						CreateNotification((58 + 2), _v.Name .. ", A Staff Has Joined Your Game!")
+					end
+				end
+			end)
+			antistaffToggle:CreateToggle({
+				Name = "UnInject",
+				Function = function() end,
+				DefaultValue = true,
+			})
+			antistaffToggle:CreateToggle({
+				Name = "Kick",
+				Function = function() end,
+				DefaultValue = false,
+			})
+		end)
+		task.spawn(function()
+			local antiAfkToggle = utilityTab:CreateToggle({
+				Name = "AntiAfk",
+				Function = function()
+					repeat
+						Remotes.AfkInfoRemote:FireServer({ afk = false })
+						task.wait((47 + 13))
+					until shared[SharedUninjectKey] == true or Config.AntiAfk.Value == false
+				end,
+				HoverText = "Prevents From Making You Afk ⌛",
+			})
+		end)
+				task.spawn(function()
+			local autoKitToggle = utilityTab:CreateToggle({
+				Name = "AutoKit",
+				Function = function()
+					repeat
+						task.wait()
+						if IsAlive(LocalPlayer) and getMatchState() ~= 0 then
+							if Config.AutoKit.Kits and Config.AutoKit.Kits.MetalDetector and Config.AutoKit.Kits.MetalDetector.Value == true then
+								if CurrentKit == "metal_detector" then
+									for _k, _v in next, CollectionService:GetTagged("hidden-metal") do
+										if
+											not Camera:FindFirstChild("MetalLootEsp " .. _v:GetAttribute("Id"))
+											and shared[SharedUninjectKey] == false
+										then
+											local metalAdornment = Instance.new("BoxHandleAdornment")
+											metalAdornment.Parent = Camera
+											metalAdornment.Name = "MetalLootEsp " .. _v:GetAttribute("Id")
+											metalAdornment.Transparency = 0.5
+											metalAdornment.AlwaysOnTop = true
+											metalAdornment.Adornee = _v.PrimaryPart
+												or _v:FindFirstChildWhichIsA("BasePart", true)
+											metalAdornment.ZIndex = (88 + 12)
+											metalAdornment.Color3 = Color3.new(0.545098, 0.0901961, 1)
+											metalAdornment.Size = Vector3.new(2, 2, 2)
+											local var128 = Instance.new("BillboardGui")
+											var128.Parent = Camera
+											var128.Name = "BillboardGui " .. _v:GetAttribute("Id")
+											var128.StudsOffsetWorldSpace =
+												Vector3.new(0, (_v:GetExtentsSize().Y / 2) + 1, 0)
+											var128.MaxDistance = math.huge
+											var128.AlwaysOnTop = true
+											var128.Adornee = _v.PrimaryPart
+												or _v:FindFirstChildWhichIsA("BasePart", true)
+											var128.Size = UDim2.new(5, 0, 1, 0)
+											local textLabel = Instance.new("TextLabel")
+											textLabel.Parent = var128
+											textLabel.Name = "Metal Loot"
+											textLabel.TextStrokeTransparency = 1
+											textLabel.BackgroundTransparency = 1
+											textLabel.TextColor3 = Color3.new(0.545098, 0.0901961, 1)
+											textLabel.TextScaled = true
+											textLabel.Size = UDim2.new(1, 0, 1, 0)
+											textLabel.Text = "Metal Loot"
+											textLabel.Font = Enum.Font.GothamBold
+										end
+									end
+									local nearestMetal = findNearestHiddenMetal((8 + 7))
+									print(nearestMetal)
+									if nearestMetal then
+										Remotes.CollectCollectableEntityRemote:FireServer({
+											id = nearestMetal:GetAttribute("Id"),
+										})
+										task.wait(0.5)
+									end
+								end
+							else
+								for _k, _v in next, Camera:GetDescendants() do
+									if _v.Name:find("Esp") then
+										_v:Destroy()
+									end
+									if _v.Name:find("Billboard") then
+										_v:Destroy()
+									end
+								end
+							end
+							if Config.AutoKit.Kits and Config.AutoKit.Kits.Fortuna and Config.AutoKit.Kits.Fortuna.Value == true then
+								if CurrentKit == "card" then
+									local nearestEntity = findNearestEntity((26 + 4))
+									if nearestEntity then
+										Remotes.UseAbilityRemote:FireServer(
+											"CARD_THROW",
+											{ targetEntityInstance = nearestEntity }
+										)
+										task.wait(0.5)
+									end
+								end
+							end
+							if Config.AutoKit.Kits and Config.AutoKit.Kits.Warden and Config.AutoKit.Kits.Warden.Value == true then
+								if CurrentKit == "jailor" then
+									for _k, _v in
+										next,
+										CollectionService:GetTagged("jailor_soul_ProximityPrompt")
+									do
+										Remotes.CollectCollectableEntityRemote:FireServer({
+											id = _v:GetAttribute("Id"),
+											collectableName = "JailorSoul",
+										})
+										task.wait(0.5)
+									end
+								end
+							end
+							if Config.AutoKit.Kits and Config.AutoKit.Kits.Hannah and Config.AutoKit.Kits.Hannah.Value == true then
+								if CurrentKit == "hannah" then
+									for _k, _v in
+										next,
+										(CollectionService:GetTagged("HannahExecuteInteraction"))
+									do
+										Remotes.HannahPromptTriggerRemote:CallServer({
+											user = LocalPlayer,
+											victimEntity = _v,
+										})
+										task.wait(0.1)
+									end
+								end
+							end
+							if Config.AutoKit.Kits and Config.AutoKit.Kits.Gompy and Config.AutoKit.Kits.Gompy.Value == true then
+								if CurrentKit == "ghost_catcher" then
+									local ghostId = findNearestGhostId((3 + 27))
+									if ghostId then
+										Remotes.CollectCollectableEntityRemote:FireServer({ id = ghostId })
+										task.wait(0.25)
+									end
+								end
+							end
+							if Config.AutoKit.Kits and Config.AutoKit.Kits.Trinity and Config.AutoKit.Kits.Trinity.Value == true then
+								if
+									CurrentKit == "angel"
+									and ClientStore:getState().Kit.angelProgress >= 1
+									and LocalPlayer.Character:GetAttribute("AngelType") == nil
+								then
+									Remotes.TrinitySetAngelTypeRemote:FireServer({ angel = "Void" })
+									task.wait(0.5)
+								end
+							end
+							if Config.AutoKit.Kits and Config.AutoKit.Kits.Miner and Config.AutoKit.Kits.Miner.Value == true then
+								if CurrentKit == "miner" then
+									for _k, _v in next, CollectionService:GetTagged("petrified-player") do
+										Remotes.DestroyPetrifiedPlayerRemote:FireServer({
+											petrifyId = _v:GetAttribute("PetrifyId"),
+										})
+										task.wait(0.25)
+									end
+								end
+							end
+						end
+					until shared[SharedUninjectKey] == true or Config.AutoKit.Value == false
+				end,
+					HoverText = "Automatically Uses The Ability Of Kits ➜",
+			})
+			local kitsDropdown = autoKitToggle:CreateDropdown({
+				Name = "Kits",
+				HoverText = "Pick The Kits That Will Be Used Automatically",
+			})
+			kitsDropdown:CreateToggle({
+				Name = "MetalDetector",
+				Function = function() end,
+				DefaultValue = true,
+			})
+			kitsDropdown:CreateToggle({
+				Name = "Fortuna",
+				Function = function() end,
+				DefaultValue = true,
+			})
+			kitsDropdown:CreateToggle({ Name = "Warden", Function = function() end, DefaultValue = true })
+			kitsDropdown:CreateToggle({
+				Name = "Hannah",
+				Function = function() end,
+				DefaultValue = true,
+			})
+			kitsDropdown:CreateToggle({
+				Name = "Gompy",
+				Function = function() end,
+				DefaultValue = true,
+			})
+			kitsDropdown:CreateToggle({
+				Name = "Trinity",
+				Function = function() end,
+				DefaultValue = true,
+			})
+			kitsDropdown:CreateToggle({
+				Name = "Miner",
+				Function = function() end,
+				DefaultValue = true,
+			})
+			UnInjectEvent.Event:Connect(function()
+				if CurrentKit == "metal_detector" then
+					for _k, _v in next, Camera:GetDescendants() do
+						if _v.Name:find("Esp") then
+							_v:Destroy()
+						end
+						if _v.Name:find("Billboard") then
+							_v:Destroy()
+						end
+					end
+				end
+			end)
+		end)
+		task.spawn(function()
+			if Controllers.FovController then
+				local origFov = Controllers.FovController.fov
+				local origSetFov, origGetFov = Controllers.FovController.setFOV, Controllers.FovController.getFOV
+				local fovToggle = utilityTab:CreateToggle({
+					Name = "Fov",
+					Function = function()
+						if Config.Fov.Value == true then
+							Controllers.FovController:setFOV(Config.Fov.Fov.Value)
+							Controllers.FovController.setFOV = function(self)
+								return origSetFov(self, Config.Fov.Fov.Value)
+							end
+							Controllers.FovController.getFOV = function(self)
+								return origGetFov(self, Config.Fov.Fov.Value)
+							end
+						end
+						if Config.Fov.Value == false then
+							Controllers.FovController.setFOV = origSetFov
+							Controllers.FovController.getFOV = origGetFov
+							Controllers.FovController:setFOV(origFov)
+						end
+					end,
+					HoverText = "Changes Your Fov 🐡",
+				})
+				fovToggle:CreateSlider({
+					Name = "Fov",
+					Function = function() end,
+					MaximumValue = (58 + 62),
+					DefaultValue = (36 + 84),
+				})
+				UnInjectEvent.Event:Connect(function()
+					Controllers.FovController.setFOV = origSetFov
+					Controllers.FovController.getFOV = origGetFov
+				end)
+			end
+			if not Controllers.FovController then
+				local origFov = Camera.FieldOfView
+				local fovToggle = utilityTab:CreateToggle({
+					Name = "Fov",
+					Function = function()
+						repeat
+							task.wait()
+							Camera.FieldOfView = Config.Fov.Fov.Value
+						until shared[SharedUninjectKey] == true or Config.Fov.Value == false
+						Camera.FieldOfView = origFov
+					end,
+					HoverText = "Changes Your Fov 🌊",
+				})
+				fovToggle:CreateSlider({
+					Name = "Fov",
+					Function = function() end,
+					MaximumValue = (59 + 61),
+					DefaultValue = (34 + 66),
+				})
+			end
+		end)
+		task.spawn(function()
+			if IsGhostMode == false then
+				repeat
+					task.wait()
+				until IsAlive(LocalPlayer) == true and LocalPlayer:FindFirstChild("PlayerGui")
+-- Wait until we're actually in a match before touching the hotbar
+repeat
+    task.wait(0.5)
+until LocalPlayer.PlayerGui:FindFirstChild("hotbar")
+    and LocalPlayer.PlayerGui.hotbar:FindFirstChild("1")
+    and LocalPlayer.PlayerGui.hotbar["1"]:FindFirstChild("HotbarHealthbarContainer")
+    or shared[SharedUninjectKey] == true
+
+if shared[SharedUninjectKey] == true then return end
+
+local healthbarClone = LocalPlayer.PlayerGui.hotbar["1"].HotbarHealthbarContainer
+    :FindFirstChild("HealthbarProgressWrapper")
+if healthbarClone then healthbarClone = healthbarClone:Clone() end
+
+local healthbarContainer = LocalPlayer.PlayerGui.hotbar["1"].HotbarHealthbarContainer
+				healthbarClone.Parent = ReplicatedStorage
+				local function applyCustomHealthbar()
+					for _k, _v in
+						next,
+						LocalPlayer.PlayerGui
+							:WaitForChild("hotbar")
+							:FindFirstChild("1")
+							:FindFirstChild("HotbarHealthbarContainer")
+							:FindFirstChild("HealthbarProgressWrapper")
+							:GetDescendants()
+					do
+						if _v:IsA("Frame") then
+							_v.BackgroundColor3 = Color3.new(1, 1, 1)
+							local corner = Instance.new("UICorner")
+							corner.Parent = _v
+							corner.Name = "UICorner"
+							corner.CornerRadius = UDim.new(0, (Config.CustomHealthbar.CornerRadius.Value / 5))
+							local uiGradient = Instance.new("UIGradient")
+							uiGradient.Parent = _v
+							uiGradient.Name = "UIGradient"
+							uiGradient.Rotation = Config.CustomHealthbar.Rotation.Value
+							local colorParts = string.split(Config.CustomHealthbar.Color1.Value, ",")
+							local redValue = colorParts[1]
+							local greenValue = colorParts[2]
+							local blueValue = colorParts[3]
+							local color2Parts = string.split(Config.CustomHealthbar.Color2.Value, ",")
+							local redValue2 = color2Parts[1]
+							local greenValue2 = color2Parts[2]
+							local blueValue2 = color2Parts[3]
+							uiGradient.Color = ColorSequence.new({
+								ColorSequenceKeypoint.new(0, Color3.new(redValue, greenValue, blueValue)),
+								ColorSequenceKeypoint.new(1, Color3.new(redValue2, greenValue2, blueValue2)),
+							})
+						end
+					end
+					local corner = Instance.new("UICorner")
+					corner.Parent = healthbarContainer
+					corner.Name = "UICorner"
+					corner.CornerRadius = UDim.new(0, (Config.CustomHealthbar.CornerRadius.Value / 5))
+					local uiStroke = Instance.new("UIStroke")
+					uiStroke.Parent = healthbarContainer
+					uiStroke.Name = "UIStroke"
+					uiStroke.Thickness = 1.6
+					local colorParts = string.split(Config.CustomHealthbar.UIStrokeColor.Value, ",")
+					local redValue = colorParts[1]
+					local greenValue = colorParts[2]
+					local blueValue = colorParts[3]
+					uiStroke.Color = Color3.new(redValue, greenValue, blueValue)
+				end
+				local customHealthbarToggle = worldTab:CreateToggle({
+					Name = "CustomHealthbar",
+					Function = function()
+						if Config.CustomHealthbar.Value == true then
+							applyCustomHealthbar()
+						end
+						if Config.CustomHealthbar.Value == false then
+							local hotbarContainer = LocalPlayer.PlayerGui
+								:WaitForChild("hotbar")
+								:FindFirstChild("1")
+								:FindFirstChild("HotbarHealthbarContainer")
+								:FindFirstChild("HealthbarProgressWrapper")
+							local healthbarClone2 = healthbarClone:Clone()
+							healthbarClone2.Parent = LocalPlayer.PlayerGui
+								:WaitForChild("hotbar")
+								:FindFirstChild("1")
+								:FindFirstChild("HotbarHealthbarContainer")
+							if hotbarContainer.Parent:FindFirstChildWhichIsA("UIStroke") then
+								hotbarContainer.Parent:FindFirstChildWhichIsA("UIStroke"):Destroy()
+							end
+							hotbarContainer:Destroy()
+						end
+					end,
+					HoverText = "Gives You A Cool Custom Healthtbar ✊",
+				})
+				customHealthbarToggle:CreateSlider({
+					Name = "UIStrokeThickness",
+					Function = function()
+						if Config.CustomHealthbar.Value == true then
+							local uiStroke = LocalPlayer.PlayerGui
+								:WaitForChild("hotbar")
+								:FindFirstChild("1")
+								:FindFirstChild("HotbarHealthbarContainer")
+								:FindFirstChildWhichIsA("UIStroke")
+							if uiStroke then
+								uiStroke.Thickness = Config.CustomHealthbar.UIStrokeThickness.Value
+							end
+						end
+					end,
+					DefaultValue = 1.6,
+					MaximumValue = 5,
+				})
+				customHealthbarToggle:CreateColorSlider({
+					Name = "UIStrokeColor",
+					Function = function()
+						if Config.CustomHealthbar.Value == true then
+							local uiStroke = LocalPlayer.PlayerGui
+								:WaitForChild("hotbar")
+								:FindFirstChild("1")
+								:FindFirstChild("HotbarHealthbarContainer")
+								:FindFirstChildWhichIsA("UIStroke")
+							if uiStroke then
+								local colorParts = string.split(Config.CustomHealthbar.UIStrokeColor.Value, ",")
+								local redValue = colorParts[1]
+								local greenValue = colorParts[2]
+								local blueValue = colorParts[3]
+								uiStroke.Color = Color3.new(redValue, greenValue, blueValue)
+							end
+						end
+					end,
+					DefaultValue = Color3.new(0.203922, 0, 0.92549),
+				})
+				customHealthbarToggle:CreateSlider({
+					Name = "CornerRadius",
+					Function = function()
+						if Config.CustomHealthbar.Value == true then
+							local corner = LocalPlayer.PlayerGui
+								:WaitForChild("hotbar")
+								:FindFirstChild("1")
+								:FindFirstChild("HotbarHealthbarContainer")
+								:FindFirstChildWhichIsA("UICorner")
+							if corner then
+								corner.CornerRadius = UDim.new(0, (Config.CustomHealthbar.CornerRadius.Value / 5))
+							end
+							if Config.CustomHealthbar.Value == true then
+								for _k, _v in
+									next,
+									LocalPlayer.PlayerGui
+										:WaitForChild("hotbar")
+										:FindFirstChild("1")
+										:FindFirstChild("HotbarHealthbarContainer")
+										:GetDescendants()
+								do
+									if _v:IsA("UICorner") then
+										_v.CornerRadius =
+											UDim.new(0, (Config.CustomHealthbar.CornerRadius.Value / 5))
+									end
+								end
+							end
+						end
+					end,
+					DefaultValue = (39 + 1),
+					MaximumValue = (79 + 21),
+				})
+				customHealthbarToggle:CreateSlider({
+					Name = "Rotation",
+					Function = function()
+						if Config.CustomHealthbar.Value == true then
+							for _k, _v in
+								next,
+								LocalPlayer.PlayerGui
+									:WaitForChild("hotbar")
+									:FindFirstChild("1")
+									:FindFirstChild("HotbarHealthbarContainer")
+									:GetDescendants()
+							do
+								if _v:IsA("UIGradient") then
+									_v.Rotation = Config.CustomHealthbar.Rotation.Value
+								end
+							end
+						end
+					end,
+					DefaultValue = 0,
+					MaximumValue = (297 + 63),
+				})
+				customHealthbarToggle:CreateColorSlider({
+					Name = "Color1",
+					Function = function()
+						if Config.CustomHealthbar.Value == true then
+							for _k, _v in
+								next,
+								LocalPlayer.PlayerGui
+									:WaitForChild("hotbar")
+									:FindFirstChild("1")
+									:FindFirstChild("HotbarHealthbarContainer")
+									:GetDescendants()
+							do
+								if _v:IsA("UIGradient") then
+									local colorParts = string.split(Config.CustomHealthbar.Color1.Value, ",")
+									local redValue = colorParts[1]
+									local greenValue = colorParts[2]
+									local blueValue = colorParts[3]
+									local color2Parts = string.split(Config.CustomHealthbar.Color2.Value, ",")
+									local redValue2 = color2Parts[1]
+									local greenValue2 = color2Parts[2]
+									local blueValue2 = color2Parts[3]
+									_v.Color = ColorSequence.new({
+										ColorSequenceKeypoint.new(0, Color3.new(redValue, greenValue, blueValue)),
+										ColorSequenceKeypoint.new(1, Color3.new(redValue2, greenValue2, blueValue2)),
+									})
+								end
+							end
+						end
+					end,
+					DefaultValue = Color3.new(0.321569, 0, 0.92549),
+				})
+				customHealthbarToggle:CreateColorSlider({
+					Name = "Color2",
+					Function = function()
+						if Config.CustomHealthbar.Value == true then
+							for _k, _v in
+								next,
+								LocalPlayer.PlayerGui
+									:WaitForChild("hotbar")
+									:FindFirstChild("1")
+									:FindFirstChild("HotbarHealthbarContainer")
+									:GetDescendants()
+							do
+								if _v:IsA("UIGradient") then
+									local colorParts = string.split(Config.CustomHealthbar.Color1.Value, ",")
+									local redValue = colorParts[1]
+									local greenValue = colorParts[2]
+									local blueValue = colorParts[3]
+									local color2Parts = string.split(Config.CustomHealthbar.Color2.Value, ",")
+									local redValue2 = color2Parts[1]
+									local greenValue2 = color2Parts[2]
+									local blueValue2 = color2Parts[3]
+									_v.Color = ColorSequence.new({
+										ColorSequenceKeypoint.new(0, Color3.new(redValue, greenValue, blueValue)),
+										ColorSequenceKeypoint.new(1, Color3.new(redValue2, greenValue2, blueValue2)),
+									})
+								end
+							end
+						end
+					end,
+					DefaultValue = Color3.new(0, 0.0666667, 0.92549),
+				})
+				ActiveConnections["CustomHealthbarConnection"] = LocalPlayer.CharacterAdded:Connect(function()
+					if Config.CustomHealthbar.Value == true then
+						task.wait(1)
+						applyCustomHealthbar()
+					end
+				end)
+				UnInjectEvent.Event:Connect(function()
+					local hotbarContainer = LocalPlayer.PlayerGui
+						:WaitForChild("hotbar")
+						:FindFirstChild("1")
+						:FindFirstChild("HotbarHealthbarContainer")
+						:FindFirstChild("HealthbarProgressWrapper")
+					local healthbarClone2 = healthbarClone:Clone()
+					healthbarClone2.Parent = LocalPlayer.PlayerGui
+						:WaitForChild("hotbar")
+						:FindFirstChild("1")
+						:FindFirstChild("HotbarHealthbarContainer")
+					if hotbarContainer.Parent:FindFirstChildWhichIsA("UIStroke") then
+						hotbarContainer.Parent:FindFirstChildWhichIsA("UIStroke"):Destroy()
+					end
+					hotbarContainer:Destroy()
+				end)
+			end
+		end)
+		task.spawn(function()
+			if IsGhostMode == false then
+				local hotbarModified = false
+				local hotbarClone = LocalPlayer.PlayerGui:WaitForChild("hotbar"):FindFirstChild("1"):Clone()
+				if hotbarClone:FindFirstChild("2") then
+					hotbarClone:FindFirstChild("2"):Destroy()
+				end
+				hotbarClone.Parent = ReplicatedStorage
+				local function applyCustomHotbar()
+					task.spawn(function()
+						if
+							LocalPlayer.PlayerGui
+								:WaitForChild("hotbar")
+								:WaitForChild("1")
+								:WaitForChild("HotbarResourceDisplay")
+						then
+							LocalPlayer.PlayerGui
+								:WaitForChild("hotbar")
+								:WaitForChild("1")
+								:WaitForChild("HotbarResourceDisplay").Position =
+								UDim2.new(
+									1,
+									(
+										(8 + 37)
+										+ (
+											Config.CustomHotbar.UIStrokeThickness.Value
+											+ (Config.CustomHotbar.Spacing.Value * 4.5)
+										)
+									),
+									0,
+									0
+								)
+						end
+						if LocalPlayer.PlayerGui:WaitForChild("hotbar"):WaitForChild("1"):WaitForChild("3") then
+							LocalPlayer.PlayerGui:WaitForChild("hotbar"):WaitForChild("1"):WaitForChild("3").Position =
+								UDim2.new(
+									0,
+									-(
+											(38 + 7)
+											+ (
+												Config.CustomHotbar.UIStrokeThickness.Value
+												+ (Config.CustomHotbar.Spacing.Value * 4.5)
+											)
+										),
+									1,
+									0
+								)
+						end
+					end)
+					for _k, _v in
+						next,
+						LocalPlayer.PlayerGui
+							:WaitForChild("hotbar")
+							:FindFirstChild("1")
+							:FindFirstChild("ItemsHotbar")
+							:GetDescendants()
+					do
+						task.spawn(function()
+							if _v:IsA("ImageButton") then
+								_v.BackgroundTransparency = (
+									Config.CustomHotbar.BackgroundTransparency.Value / (51 + 49)
+								)
+								_v.BackgroundColor3 = Color3.new(1, 1, 1)
+								_v.BorderSizePixel = 0
+								local uiGradient = Instance.new("UIGradient")
+								uiGradient.Parent = _v
+								uiGradient.Name = "UIGradient"
+								uiGradient.Rotation = Config.CustomHotbar.Rotation.Value
+								local colorParts = string.split(Config.CustomHotbar.Color1.Value, ",")
+								local redValue = colorParts[1]
+								local greenValue = colorParts[2]
+								local blueValue = colorParts[3]
+								local color2Parts = string.split(Config.CustomHotbar.Color2.Value, ",")
+								local redValue2 = color2Parts[1]
+								local greenValue2 = color2Parts[2]
+								local blueValue2 = color2Parts[3]
+								uiGradient.Color = ColorSequence.new({
+									ColorSequenceKeypoint.new(0, Color3.new(redValue, greenValue, blueValue)),
+									ColorSequenceKeypoint.new(1, Color3.new(redValue2, greenValue2, blueValue2)),
+								})
+								local corner = Instance.new("UICorner")
+								corner.Parent = _v
+								corner.Name = "UICorner"
+								corner.CornerRadius = UDim.new(0, (Config.CustomHotbar.CornerRadius.Value / 5))
+								local uiStroke = Instance.new("UIStroke")
+								uiStroke.Parent = _v
+								uiStroke.Name = "UIStroke"
+								uiStroke.Transparency = 0.7
+								uiStroke.Thickness = Config.CustomHotbar.UIStrokeThickness.Value
+								uiStroke.Color =
+									Color3.new(((redValue + redValue2) / 2), ((greenValue + greenValue2) / 2), ((blueValue + blueValue2) / 2))
+							end
+						end)
+						task.spawn(function()
+							if _v:IsA("UIListLayout") then
+								LocalPlayer.PlayerGui
+									:WaitForChild("hotbar")
+									:FindFirstChild("1")
+									:FindFirstChild("ItemsHotbar")
+									:FindFirstChild("ItemsHotbarListLayout").Padding =
+									UDim.new(0, Config.CustomHotbar.Spacing.Value)
+							end
+						end)
+						task.spawn(function()
+							if _v:IsA("TextLabel") then
+								_v.BackgroundTransparency = 1
+								_v.TextTransparency = (Config.CustomHotbar.TextTransparency.Value / (59 + 41))
+								_v.TextColor3 = Color3.new(1, 1, 1)
+								_v.Position = _v.Position + UDim2.new(0, 2, 0, 2)
+								_v.Font = Enum.Font.GothamBold
+							end
+						end)
+						task.spawn(function()
+							if _v:IsA("ImageButton") then
+								ActiveConnections["CustomHotbarConnection2"] = _v.Changed:Connect(function()
+									if Config.CustomHotbar.Value == true then
+										_v.BackgroundTransparency = (
+											Config.CustomHotbar.BackgroundTransparency.Value / (92 + 8)
+										)
+										_v.BackgroundColor3 = Color3.new(1, 1, 1)
+										_v.BorderSizePixel = 0
+										local uiGradient = Instance.new("UIGradient")
+										uiGradient.Parent = _v
+										uiGradient.Name = "UIGradient"
+										uiGradient.Rotation = Config.CustomHotbar.Rotation.Value
+										local colorParts = string.split(Config.CustomHotbar.Color1.Value, ",")
+										local redValue = colorParts[1]
+										local greenValue = colorParts[2]
+										local blueValue = colorParts[3]
+										local color2Parts = string.split(Config.CustomHotbar.Color2.Value, ",")
+										local redValue2 = color2Parts[1]
+										local greenValue2 = color2Parts[2]
+										local blueValue2 = color2Parts[3]
+										uiGradient.Color = ColorSequence.new({
+											ColorSequenceKeypoint.new(0, Color3.new(redValue, greenValue, blueValue)),
+											ColorSequenceKeypoint.new(1, Color3.new(redValue2, greenValue2, blueValue2)),
+										})
+										local corner = Instance.new("UICorner")
+										corner.Parent = _v
+										corner.Name = "UICorner"
+										corner.CornerRadius = UDim.new(0, (Config.CustomHotbar.CornerRadius.Value / 5))
+									end
+								end)
+							end
+						end)
+					end
+				end
+				local var224 = worldTab:CreateToggle({
+					Name = "CustomHotbar",
+					Function = function()
+						if Config.CustomHotbar.Value == true then
+							hotbarModified = true
+							applyCustomHotbar()
+						end
+						if Config.CustomHotbar.Value == false and hotbarModified == true then
+							local hotbar1 = LocalPlayer.PlayerGui:WaitForChild("hotbar"):FindFirstChild("1")
+							local hotbarClone2 = hotbarClone:Clone()
+							hotbarClone2.Parent = LocalPlayer.PlayerGui:WaitForChild("hotbar")
+							hotbar1:Destroy()
+						end
+					end,
+					HoverText = "Gives You A Cool Custom Hotbar 🗿",
+				})
+				var224:CreateSlider({
+					Name = "BackgroundTransparency",
+					Function = function()
+						if Config.CustomHotbar.Value == true then
+							for _k, _v in
+								next,
+								LocalPlayer.PlayerGui
+									:WaitForChild("hotbar")
+									:FindFirstChild("1")
+									:FindFirstChild("ItemsHotbar")
+									:GetDescendants()
+							do
+								if _v:IsA("ImageButton") then
+									_v.BackgroundTransparency = (
+										Config.CustomHotbar.BackgroundTransparency.Value / (91 + 9)
+									)
+								end
+							end
+						end
+					end,
+					DefaultValue = (4 + 6),
+					MaximumValue = (25 + 75),
+				})
+				var224:CreateSlider({
+					Name = "UIStrokeThickness",
+					Function = function()
+						if Config.CustomHotbar.Value == true then
+							if
+								LocalPlayer.PlayerGui
+									:WaitForChild("hotbar")
+									:WaitForChild("1")
+									:WaitForChild("HotbarResourceDisplay")
+							then
+								LocalPlayer.PlayerGui
+									:WaitForChild("hotbar")
+									:WaitForChild("1")
+									:WaitForChild("HotbarResourceDisplay").Position =
+									UDim2.new(
+										1,
+										(
+											(5 + 40)
+											+ (
+												Config.CustomHotbar.UIStrokeThickness.Value
+												+ (Config.CustomHotbar.Spacing.Value * 4.5)
+											)
+										),
+										0,
+										0
+									)
+							end
+							if LocalPlayer.PlayerGui:WaitForChild("hotbar"):WaitForChild("1"):WaitForChild("3") then
+								LocalPlayer.PlayerGui
+									:WaitForChild("hotbar")
+									:WaitForChild("1")
+									:WaitForChild("3").Position =
+									UDim2.new(
+										0,
+										-(
+												(21 + 24)
+												+ (
+													Config.CustomHotbar.UIStrokeThickness.Value
+													+ (Config.CustomHotbar.Spacing.Value * 4.5)
+												)
+											),
+										1,
+										0
+									)
+							end
+							for _k, _v in
+								next,
+								LocalPlayer.PlayerGui
+									:WaitForChild("hotbar")
+									:FindFirstChild("1")
+									:FindFirstChild("ItemsHotbar")
+									:GetDescendants()
+							do
+								if _v:IsA("UIStroke") then
+									_v.Thickness = Config.CustomHotbar.UIStrokeThickness.Value
+								end
+							end
+						end
+					end,
+					DefaultValue = 1.3,
+					MaximumValue = 5,
+				})
+				var224:CreateSlider({
+					Name = "TextTransparency",
+					Function = function()
+						if Config.CustomHotbar.Value == true then
+							for _k, _v in
+								next,
+								LocalPlayer.PlayerGui
+									:WaitForChild("hotbar")
+									:FindFirstChild("1")
+									:FindFirstChild("ItemsHotbar")
+									:GetDescendants()
+							do
+								if _v:IsA("TextLabel") then
+									_v.TextTransparency = (Config.CustomHotbar.TextTransparency.Value / (22 + 78))
+								end
+							end
+						end
+					end,
+					DefaultValue = (75 + 25),
+					MaximumValue = (86 + 14),
+				})
+				var224:CreateSlider({
+					Name = "CornerRadius",
+					Function = function()
+						if Config.CustomHotbar.Value == true then
+							for _k, _v in
+								next,
+								LocalPlayer.PlayerGui
+									:WaitForChild("hotbar")
+									:FindFirstChild("1")
+									:FindFirstChild("ItemsHotbar")
+									:GetDescendants()
+							do
+								if _v:IsA("UICorner") then
+									_v.CornerRadius = UDim.new(0, (Config.CustomHotbar.CornerRadius.Value / 5))
+								end
+							end
+						end
+					end,
+					DefaultValue = (25 + 5),
+					MaximumValue = (47 + 53),
+				})
+				var224:CreateSlider({
+					Name = "Rotation",
+					Function = function()
+						if Config.CustomHotbar.Value == true then
+							for _k, _v in
+								next,
+								LocalPlayer.PlayerGui
+									:WaitForChild("hotbar")
+									:FindFirstChild("1")
+									:FindFirstChild("ItemsHotbar")
+									:GetDescendants()
+							do
+								if _v:IsA("UIGradient") then
+									_v.Rotation = Config.CustomHotbar.Rotation.Value
+								end
+							end
+						end
+					end,
+					DefaultValue = (40 + 5),
+					MaximumValue = (7 + 353),
+				})
+				var224:CreateSlider({
+					Name = "Spacing",
+					Function = function()
+						if Config.CustomHotbar.Value == true then
+							if
+								LocalPlayer.PlayerGui
+									:WaitForChild("hotbar")
+									:WaitForChild("1")
+									:WaitForChild("HotbarResourceDisplay")
+							then
+								LocalPlayer.PlayerGui
+									:WaitForChild("hotbar")
+									:WaitForChild("1")
+									:WaitForChild("HotbarResourceDisplay").Position =
+									UDim2.new(
+										1,
+										(
+											(4 + 41)
+											+ (
+												Config.CustomHotbar.UIStrokeThickness.Value
+												+ (Config.CustomHotbar.Spacing.Value * 4.5)
+											)
+										),
+										0,
+										0
+									)
+							end
+							if LocalPlayer.PlayerGui:WaitForChild("hotbar"):WaitForChild("1"):WaitForChild("3") then
+								LocalPlayer.PlayerGui
+									:WaitForChild("hotbar")
+									:WaitForChild("1")
+									:WaitForChild("3").Position =
+									UDim2.new(
+										0,
+										-(
+												(36 + 9)
+												+ (
+													Config.CustomHotbar.UIStrokeThickness.Value
+													+ (Config.CustomHotbar.Spacing.Value * 4.5)
+												)
+											),
+										1,
+										0
+									)
+							end
+							LocalPlayer.PlayerGui
+								:WaitForChild("hotbar")
+								:FindFirstChild("1")
+								:FindFirstChild("ItemsHotbar")
+								:FindFirstChild("ItemsHotbarListLayout").Padding =
+								UDim.new(0, Config.CustomHotbar.Spacing.Value)
+						end
+					end,
+					DefaultValue = 8,
+					MaximumValue = (14 + 6),
+				})
+				var224:CreateColorSlider({
+					Name = "Color1",
+					Function = function()
+						if Config.CustomHotbar.Value == true then
+							for _k, _v in
+								next,
+								LocalPlayer.PlayerGui
+									:WaitForChild("hotbar")
+									:FindFirstChild("1")
+									:FindFirstChild("ItemsHotbar")
+									:GetDescendants()
+							do
+								if _v:IsA("UIGradient") then
+									local colorParts = string.split(Config.CustomHotbar.Color1.Value, ",")
+									local redValue = colorParts[1]
+									local greenValue = colorParts[2]
+									local blueValue = colorParts[3]
+									local color2Parts = string.split(Config.CustomHotbar.Color2.Value, ",")
+									local redValue2 = color2Parts[1]
+									local greenValue2 = color2Parts[2]
+									local blueValue2 = color2Parts[3]
+									_v.Color = ColorSequence.new({
+										ColorSequenceKeypoint.new(0, Color3.new(redValue, greenValue, blueValue)),
+										ColorSequenceKeypoint.new(1, Color3.new(redValue2, greenValue2, blueValue2)),
+									})
+								end
+								if _v:IsA("UIStroke") then
+									local colorParts = string.split(Config.CustomHotbar.Color1.Value, ",")
+									local redValue = colorParts[1]
+									local greenValue = colorParts[2]
+									local blueValue = colorParts[3]
+									local color2Parts = string.split(Config.CustomHotbar.Color2.Value, ",")
+									local redValue2 = color2Parts[1]
+									local greenValue2 = color2Parts[2]
+									local blueValue2 = color2Parts[3]
+									_v.Color = Color3.new(
+										((redValue + redValue2) / 2),
+										((greenValue + greenValue2) / 2),
+										((blueValue + blueValue2) / 2)
+									)
+								end
+							end
+						end
+					end,
+					DefaultValue = Color3.new(0.25098, 0, 1),
+				})
+				var224:CreateColorSlider({
+					Name = "Color2",
+					Function = function()
+						if Config.CustomHotbar.Value == true then
+							for _k, _v in
+								next,
+								LocalPlayer.PlayerGui
+									:WaitForChild("hotbar")
+									:FindFirstChild("1")
+									:FindFirstChild("ItemsHotbar")
+									:GetDescendants()
+							do
+								if _v:IsA("UIGradient") then
+									local colorParts = string.split(Config.CustomHotbar.Color1.Value, ",")
+									local redValue = colorParts[1]
+									local greenValue = colorParts[2]
+									local blueValue = colorParts[3]
+									local color2Parts = string.split(Config.CustomHotbar.Color2.Value, ",")
+									local redValue2 = color2Parts[1]
+									local greenValue2 = color2Parts[2]
+									local blueValue2 = color2Parts[3]
+									_v.Rotation = Config.CustomHotbar.Rotation.Value
+									_v.Color = ColorSequence.new({
+										ColorSequenceKeypoint.new(0, Color3.new(redValue, greenValue, blueValue)),
+										ColorSequenceKeypoint.new(1, Color3.new(redValue2, greenValue2, blueValue2)),
+									})
+								end
+								if _v:IsA("UIStroke") then
+									local colorParts = string.split(Config.CustomHotbar.Color1.Value, ",")
+									local redValue = colorParts[1]
+									local greenValue = colorParts[2]
+									local blueValue = colorParts[3]
+									local color2Parts = string.split(Config.CustomHotbar.Color2.Value, ",")
+									local redValue2 = color2Parts[1]
+									local greenValue2 = color2Parts[2]
+									local blueValue2 = color2Parts[3]
+									_v.Color = Color3.new(
+										((redValue + redValue2) / 2),
+										((greenValue + greenValue2) / 2),
+										((blueValue + blueValue2) / 2)
+									)
+								end
+							end
+						end
+					end,
+					DefaultValue = Color3.new(0.0705882, 0, 1),
+				})
+				ActiveConnections["CustomHotbarConnection"] = LocalPlayer.CharacterAdded:Connect(function()
+					if Config.CustomHotbar.Value == true then
+						task.wait(1)
+						applyCustomHotbar()
+					end
+				end)
+				UnInjectEvent.Event:Connect(function()
+					local hotbar1 = LocalPlayer.PlayerGui:WaitForChild("hotbar"):FindFirstChild("1")
+					local hotbarClone2 = hotbarClone:Clone()
+					hotbarClone2.Parent = LocalPlayer.PlayerGui:WaitForChild("hotbar")
+					hotbar1:Destroy()
+				end)
+			end
+		end)
+		task.spawn(function()
+			local customHealthbarToggle2 = worldTab:CreateToggle({
+				Name = "NoNameTags",
+				Function = function()
+					if Config.NoNameTags.Value == true then
+						if IsAlive(LocalPlayer) == true then
+							LocalPlayer.Character:SetAttribute("NoNametag", true)
+						end
+						if Config.NoNameTags.Entities.Value == true then
+							for _k, _v in Players:GetPlayers() do
+								if IsAlive(_v) == true and _v ~= LocalPlayer then
+									_v.Character:SetAttribute("NoNametag", true)
+								end
+							end
+						end
+					end
+					if Config.NoNameTags.Value == false then
+						if IsAlive(LocalPlayer) == true then
+							LocalPlayer.Character:SetAttribute("NoNametag", false)
+						end
+						if Config.NoNameTags.Entities.Value == true then
+							for _k, _v in Players:GetPlayers() do
+								if IsAlive(_v) == true and _v ~= LocalPlayer then
+									_v.Character:SetAttribute("NoNametag", false)
+								end
+							end
+						end
+					end
+				end,
+				HoverText = "Hides The Nametag Of The Selected Entities 🔴",
+			})
+			task.spawn(function()
+				repeat
+					task.wait()
+				until getMatchState() ~= 0
+				task.spawn(function()
+					task.wait(1)
+					if Config.NoNameTags.Value == true then
+						if IsAlive(LocalPlayer) == true then
+							LocalPlayer.Character:SetAttribute("NoNametag", true)
+						end
+						if Config.NoNameTags.Entities.Value == true then
+							for _k, _v in Players:GetPlayers() do
+								if IsAlive(_v) == true and _v ~= LocalPlayer then
+									_v.Character:SetAttribute("NoNametag", true)
+								end
+							end
+						end
+					end
+					if Config.NoNameTags.Value == false then
+						if IsAlive(LocalPlayer) == true then
+							LocalPlayer.Character:SetAttribute("NoNametag", false)
+						end
+						if Config.NoNameTags.Entities.Value == true then
+							for _k, _v in Players:GetPlayers() do
+								if IsAlive(_v) == true and _v ~= LocalPlayer then
+									_v.Character:SetAttribute("NoNametag", false)
+								end
+							end
+						end
+					end
+				end)
+				if shared[SharedUninjectKey] == false then
+					for _k, _v in next, Players:GetPlayers() do
+						ActiveConnections["NoNameTagsConnection"] = _v.CharacterAdded:Connect(function(character)
+							repeat
+								task.wait()
+							until IsAlive(_v) == true
+							task.wait(0.3)
+							if Config.NoNameTags.Value == true then
+								if IsAlive(LocalPlayer) == true and _v == LocalPlayer then
+									character:SetAttribute("NoNametag", true)
+								end
+								if Config.NoNameTags.Entities.Value == true and IsAlive(_v) == true then
+									character:SetAttribute("NoNametag", true)
+								end
+							end
+							if Config.NoNameTags.Value == false then
+								if IsAlive(LocalPlayer) == true and _v == LocalPlayer then
+									character:SetAttribute("NoNametag", false)
+								end
+								if IsAlive(_v) == true then
+									character:SetAttribute("NoNametag", false)
+								end
+							end
+						end)
+					end
+				end
+			end)
+			customHealthbarToggle2:CreateToggle({
+				Name = "Entities",
+				Function = function() end,
+				DefaultValue = true,
+			})
+		end)
+		task.spawn(function()
+			local colorCorrection = Instance.new("ColorCorrectionEffect")
+			colorCorrection.Parent = Lighting
+			colorCorrection.Name = "ColorCorrectionEffect"
+			colorCorrection.Brightness = 0.1
+			colorCorrection.Saturation = 0.5
+			colorCorrection.Enabled = false
+			local atmosphereToggle = worldTab:CreateToggle({
+				Name = "Atmosphere",
+				Function = function()
+					if Config.Atmosphere.Value == true then
+						local colorParts = string.split(Config.Atmosphere.Color.Value, ",")
+						local redValue = colorParts[1]
+						local greenValue = colorParts[2]
+						local blueValue = colorParts[3]
+						colorCorrection.Saturation = (Config.Atmosphere.Saturation.Value / (46 + 54))
+						colorCorrection.TintColor = Color3.new(redValue, greenValue, blueValue)
+						colorCorrection.Contrast = (Config.Atmosphere.Contrast.Value / (36 + 64))
+						colorCorrection.Enabled = true
+					end
+					if Config.Atmosphere.Value == false then
+						colorCorrection.Enabled = false
+					end
+				end,
+				HoverText = "Gives You A Cool Atmosphere ⚖",
+			})
+			atmosphereToggle:CreateSlider({
+				Name = "Saturation",
+				Function = function()
+					colorCorrection.Saturation = (Config.Atmosphere.Saturation.Value / (58 + 42))
+				end,
+				MaximumValue = (20 + 80),
+				DefaultValue = 0,
+			})
+			atmosphereToggle:CreateSlider({
+				Name = "Contrast",
+				Function = function()
+					colorCorrection.Contrast = (Config.Atmosphere.Contrast.Value / (97 + 3))
+				end,
+				MaximumValue = (6 + 94),
+				DefaultValue = 0,
+			})
+			atmosphereToggle:CreateColorSlider({
+				Name = "Color",
+				Function = function()
+					local colorParts = string.split(Config.Atmosphere.Color.Value, ",")
+					local redValue = colorParts[1]
+					local greenValue = colorParts[2]
+					local blueValue = colorParts[3]
+					colorCorrection.TintColor = Color3.new(redValue, greenValue, blueValue)
+				end,
+				DefaultValue = Color3.new(0, 0.133333, 1),
+			})
+			UnInjectEvent.Event:Connect(function()
+				colorCorrection:Destroy()
+			end)
+		end)
+		task.spawn(function()
+			local texturePackToggle = worldTab:CreateToggle({
+				Name = "TexturePack",
+				Function = function() end,
+				HoverText = "Makes Your ViewModel Look Cool 🌈",
+			})
+			texturePackToggle:CreateToggle({
+				Name = "TexturePackForResources",
+				Function = function() end,
+				DefaultValue = true,
+			})
+			texturePackToggle:CreateToggle({
+				Name = "TexturePackForPickaxes",
+				Function = function() end,
+				DefaultValue = true,
+			})
+			texturePackToggle:CreateToggle({
+				Name = "TexturePackForScythes",
+				Function = function() end,
+				DefaultValue = true,
+			})
+			texturePackToggle:CreateToggle({
+				Name = "TexturePackForSwords",
+				Function = function() end,
+				DefaultValue = true,
+			})
+			ActiveConnections["TexturePackConnection"] = Viewmodel.ChildAdded:Connect(function(accessory)
+				if
+					Config.TexturePack.Value == true
+					and shared[SharedUninjectKey] == false
+					and IsAlive(LocalPlayer) == true
+					and accessory:IsA("Accessory")
+				then
+					local texturePackToggle = game:GetObjects("rbxassetid://14654171957")
+					local texturePackModel = texturePackToggle[1]
+					texturePackModel.Parent = ReplicatedStorage
+					local texturePackModels = {
+						{
+							Name = "wood_sword",
+							Offset = CFrame.Angles(math.rad(0), math.rad(-(17 + 72)), math.rad(-(23 + 67))),
+							Model = texturePackModel:WaitForChild("Wood_Sword"),
+						},
+						{
+							Name = "stone_sword",
+							Offset = CFrame.Angles(math.rad(0), math.rad(-(20 + 69)), math.rad(-(79 + 11))),
+							Model = texturePackModel:WaitForChild("Stone_Sword"),
+						},
+						{
+							Name = "iron_sword",
+							Offset = CFrame.Angles(math.rad(0), math.rad(-(54 + 35)), math.rad(-(75 + 15))),
+							Model = texturePackModel:WaitForChild("Iron_Sword"),
+						},
+						{
+							Name = "diamond_sword",
+							Offset = CFrame.Angles(math.rad(0), math.rad(-(63 + 26)), math.rad(-(77 + 13))),
+							Model = texturePackModel:WaitForChild("Diamond_Sword"),
+						},
+						{
+							Name = "emerald_sword",
+							Offset = CFrame.Angles(math.rad(0), math.rad(-(10 + 79)), math.rad(-(78 + 12))),
+							Model = texturePackModel:WaitForChild("Emerald_Sword"),
+						},
+						{
+							Name = "rageblade",
+							Offset = CFrame.Angles(math.rad(0), math.rad(-(11 + 78)), math.rad(-(34 + 56))),
+							Model = texturePackModel:WaitForChild("Rageblade"),
+						},
+						{
+							Name = "wood_scythe",
+							Offset = CFrame.Angles(math.rad(0), math.rad((14 + 75)), math.rad(-(9 + 81))),
+							Model = texturePackModel:WaitForChild("Wood_Scythe"),
+						},
+						{
+							Name = "stone_scythe",
+							Offset = CFrame.Angles(math.rad(0), math.rad((47 + 42)), math.rad(-(19 + 71))),
+							Model = texturePackModel:WaitForChild("Stone_Scythe"),
+						},
+						{
+							Name = "iron_scythe",
+							Offset = CFrame.Angles(math.rad(0), math.rad((7 + 82)), math.rad(-(82 + 8))),
+							Model = texturePackModel:WaitForChild("Iron_Scythe"),
+						},
+						{
+							Name = "diamond_scythe",
+							Offset = CFrame.Angles(math.rad(0), math.rad((14 + 75)), math.rad(-(28 + 62))),
+							Model = texturePackModel:WaitForChild("Diamond_Scythe"),
+						},
+						{
+							Name = "wood_pickaxe",
+							Offset = CFrame.Angles(math.rad(0), math.rad(-(8 + 2)), math.rad(-(40 + 55))),
+							Model = texturePackModel:WaitForChild("Wood_Pickaxe"),
+						},
+						{
+							Name = "stone_pickaxe",
+							Offset = CFrame.Angles(math.rad(0), math.rad(-(1 + 9)), math.rad(-(78 + 17))),
+							Model = texturePackModel:WaitForChild("Stone_Pickaxe"),
+						},
+						{
+							Name = "iron_pickaxe",
+							Offset = CFrame.Angles(math.rad(0), math.rad(-(6 + 4)), math.rad(-(1 + 94))),
+							Model = texturePackModel:WaitForChild("Iron_Pickaxe"),
+						},
+						{
+							Name = "diamond_pickaxe",
+							Offset = CFrame.Angles(math.rad(0), math.rad(-(52 + 37)), math.rad(-(32 + 63))),
+							Model = texturePackModel:WaitForChild("Diamond_Pickaxe"),
+						},
+						{
+							Name = "diamond",
+							Offset = CFrame.Angles(math.rad(0), math.rad(-(10 + 80)), math.rad((57 + 33))),
+							Model = texturePackModel:WaitForChild("Diamond"),
+						},
+						{
+							Name = "iron",
+							Offset = CFrame.Angles(math.rad(0), math.rad(-(77 + 13)), math.rad((71 + 19))),
+							Model = texturePackModel:WaitForChild("Iron"),
+						},
+						{
+							Name = "emerald",
+							Offset = CFrame.Angles(math.rad(0), math.rad(-(29 + 61)), math.rad((22 + 68))),
+							Model = texturePackModel:WaitForChild("Emerald"),
+						},
+					}
+					for _k, _v in next, texturePackModels do
+						if _v.Name == accessory.Name then
+							local heldModel
+							local heldModelClone
+							local characterInstance
+							local function applyTexture()
+								for index, item in next, accessory:GetDescendants() do
+									if
+										item:IsA("BasePart")
+										or item:IsA("MeshPart")
+										or item:IsA("UnionOperation")
+									then
+										item.Transparency = 1
+									end
+								end
+								heldModelClone = _v.Model:Clone()
+								heldModelClone.Parent = accessory
+								heldModelClone.Name = _v.Name
+								heldModelClone.CFrame = (
+									(accessory:WaitForChild("Handle").CFrame * _v.Offset)
+									* CFrame.Angles(math.rad(0), math.rad(-(6 + 44)), math.rad(0))
+								)
+								local heldModelWeld = Instance.new("WeldConstraint")
+								heldModelWeld.Parent = heldModelClone
+								heldModelWeld.Name = "WeldConstraint"
+								heldModelWeld.Part0 = heldModelClone
+								heldModelWeld.Part1 = accessory:WaitForChild("Handle")
+								characterInstance = LocalPlayer.Character:WaitForChild(_v.Name)
+								for index, item in next, characterInstance:GetDescendants() do
+									if
+										item:IsA("BasePart")
+										or item:IsA("MeshPart")
+										or item:IsA("UnionOperation")
+									then
+										item.Transparency = 1
+									end
+								end
+								heldModel = _v.Model:Clone()
+								heldModel.Parent = characterInstance
+								heldModel.Name = _v.Name
+								heldModel.Anchored = false
+								heldModel.CFrame = (characterInstance:WaitForChild("Handle").CFrame * _v.Offset)
+									* CFrame.Angles(math.rad(0), math.rad(-(6 + 44)), math.rad(0))
+							end
+							if _v.Name == "iron" and Config.TexturePack.TexturePackForResources.Value == true then
+								applyTexture()
+								heldModel.CFrame = (heldModel.CFrame * CFrame.new(0, -0.24, 0))
+							end
+							if
+								_v.Name == "diamond"
+								and Config.TexturePack.TexturePackForResources.Value == true
+							then
+								applyTexture()
+								heldModel.CFrame = (heldModel.CFrame * CFrame.new(0, 0.027, 0))
+							end
+							if
+								_v.Name == "emerald"
+								and Config.TexturePack.TexturePackForResources.Value == true
+							then
+								applyTexture()
+								heldModel.CFrame = (heldModel.CFrame * CFrame.new(0, 0.001, 0))
+							end
+							if
+								_v.Name:find("pickaxe")
+								and Config.TexturePack.TexturePackForPickaxes.Value == true
+							then
+								applyTexture()
+								heldModel.CFrame = ((heldModel.CFrame * CFrame.new(-0.2, 0, -2.4)) + Vector3.new(0, 0, 2.12))
+							end
+							if
+								_v.Name:find("scythe")
+								and Config.TexturePack.TexturePackForScythes.Value == true
+							then
+								applyTexture()
+								heldModel.CFrame = (heldModel.CFrame * CFrame.new(-1.15, 0.2, -2.1))
+							end
+							if _v.Name == "rageblade" and Config.TexturePack.TexturePackForSwords.Value == true then
+								applyTexture()
+								heldModel.CFrame = (heldModel.CFrame * CFrame.new(0.7, 0, -1))
+							end
+							if _v.Name:find("sword") and Config.TexturePack.TexturePackForSwords.Value == true then
+								applyTexture()
+								heldModel.CFrame = ((heldModel.CFrame * CFrame.new(0.6, 0, -1.1)) + Vector3.new(0, 0, 0.3))
+							end
+							local heldModelWeld2 = Instance.new("WeldConstraint")
+							heldModelWeld2.Parent = heldModelClone
+							heldModelWeld2.Name = "WeldConstraint"
+							heldModelWeld2.Part0 = heldModel
+							heldModelWeld2.Part1 = characterInstance:WaitForChild("Handle")
+						end
+					end
+				end
+			end)
+		end)
+		task.spawn(function()
+			local function resetSky()
+				if ReplicatedStorage:FindFirstChild("Sky") and Lighting:FindFirstChild("WinterSky") then
+					ReplicatedStorage:FindFirstChild("Sky").Parent = Lighting
+					Lighting.WinterSky:Destroy()
+				else
+					if Lighting:FindFirstChild("WinterSky") then
+						Lighting.WinterSky:Destroy()
+					end
+				end
+				if ReplicatedStorage:FindFirstChild("Sky") and Lighting:FindFirstChild("GalaxySky") then
+					ReplicatedStorage.Sky.Parent = Lighting
+					Lighting.GalaxySky:Destroy()
+				else
+					if Lighting:FindFirstChild("GalaxySky") then
+						Lighting.GalaxySky:Destroy()
+					end
+				end
+			end
+			local function applyCustomSky()
+				if Config.CustomSky.Sky.WinterSky.Value == true then
+					task.spawn(function()
+						local snowPart = Instance.new("Part")
+						snowPart.Parent = Workspace
+						snowPart.Name = "SnowPart"
+						snowPart.Transparency = 1
+						snowPart.CanCollide = false
+						snowPart.Anchored = true
+						snowPart.Size = Vector3.new((11 + 229), 0.5, (210 + 30))
+						local snowEmitter = Instance.new("ParticleEmitter")
+						snowEmitter.Parent = snowPart
+						snowEmitter.Name = "Snow"
+						snowEmitter.EmissionDirection = Enum.NormalId.Bottom
+						snowEmitter.Transparency = NumberSequence.new({
+							NumberSequenceKeypoint.new(0, 0.16939899325371, 0),
+							NumberSequenceKeypoint.new(0.23365999758244, 0.62841498851776, 0.37158501148224),
+							NumberSequenceKeypoint.new(0.56209099292755, 0.38797798752785, 0.2771390080452),
+							NumberSequenceKeypoint.new(0.90577298402786, 0.51912599802017, 0),
+							NumberSequenceKeypoint.new(1, 1, 0),
+						})
+						snowEmitter.SpreadAngle = Vector2.new((29 + 6), (1 + 34))
+						snowEmitter.Lifetime = NumberRange.new(8, (5 + 9))
+						snowEmitter.Rotation = NumberRange.new((23 + 87))
+						snowEmitter.RotSpeed = NumberRange.new((196 + 104))
+						snowEmitter.Texture = "rbxassetid://8158344433"
+						snowEmitter.Speed = NumberRange.new(8, (5 + 13))
+						snowEmitter.Rate = (1 + 27)
+						snowEmitter.Size = NumberSequence.new({
+							NumberSequenceKeypoint.new(0, 0, 0),
+							NumberSequenceKeypoint.new(0.039760299026966, 1.3114800453186, 0.32786899805069),
+							NumberSequenceKeypoint.new(0.7554469704628, 0.98360699415207, 0.44038599729538),
+							NumberSequenceKeypoint.new(1, 0, 0),
+						})
+						local windSnow = Instance.new("ParticleEmitter")
+						windSnow.Parent = snowPart
+						windSnow.Name = "WindSnow"
+						windSnow.EmissionDirection = Enum.NormalId.Bottom
+						windSnow.Transparency = NumberSequence.new({
+							NumberSequenceKeypoint.new(0, 0.16939899325371, 0),
+							NumberSequenceKeypoint.new(0.23365999758244, 0.62841498851776, 0.37158501148224),
+							NumberSequenceKeypoint.new(0.56209099292755, 0.38797798752785, 0.2771390080452),
+							NumberSequenceKeypoint.new(0.90577298402786, 0.51912599802017, 0),
+							NumberSequenceKeypoint.new(1, 1, 0),
+						})
+						windSnow.Acceleration = Vector3.new(0, 0, 1)
+						windSnow.SpreadAngle = Vector2.new((13 + 22), (19 + 16))
+						windSnow.Lifetime = NumberRange.new(8, (4 + 10))
+						windSnow.Rotation = NumberRange.new((56 + 54))
+						windSnow.RotSpeed = NumberRange.new((66 + 34))
+						windSnow.Texture = "rbxassetid://8158344433"
+						windSnow.Speed = NumberRange.new(8, (10 + 8))
+						windSnow.Rate = (14 + 14)
+						windSnow.Size = NumberSequence.new({
+							NumberSequenceKeypoint.new(0, 0, 0),
+							NumberSequenceKeypoint.new(0.039760299026966, 1.3114800453186, 0.32786899805069),
+							NumberSequenceKeypoint.new(0.7554469704628, 0.98360699415207, 0.44038599729538),
+							NumberSequenceKeypoint.new(1, 0, 0),
+						})
+						repeat
+							task.wait()
+							if IsAlive(LocalPlayer) == true then
+								snowPart.CFrame = (
+									LocalPlayer.Character.PrimaryPart.CFrame + Vector3.new(0, (33 + 67), 0)
+								)
+							end
+						until shared[SharedUninjectKey] == true
+							or Config.CustomSky.Sky.WinterSky.Value == false
+							or Config.CustomSky.Value == false
+						snowPart:Destroy()
+						windSnow:Destroy()
+						snowEmitter:Destroy()
+					end)
+					task.spawn(function()
+						if Lighting:FindFirstChild("Sky") then
+							Lighting.Sky.Parent = ReplicatedStorage
+						end
+					end)
+					task.spawn(function()
+						local sky = Instance.new("Sky")
+						sky.Parent = Lighting
+						sky.Name = "WinterSky"
+						sky.MoonAngularSize = (12 + 18)
+						sky.SunAngularSize = (8 + 3)
+						sky.MoonTextureId = "rbxassetid://8139665943"
+						sky.SunTextureId = "rbxassetid://6196665106"
+						sky.StarCount = (734 + 4266)
+						sky.SkyboxUp = "rbxassetid://8139676647"
+						sky.SkyboxLf = "rbxassetid://8139676988"
+						sky.SkyboxFt = "rbxassetid://8139677111"
+						sky.SkyboxBk = "rbxassetid://8139677359"
+						sky.SkyboxDn = "rbxassetid://8139677253"
+						sky.SkyboxRt = "rbxassetid://8139676842"
+					end)
+					task.spawn(function()
+						if Lighting:FindFirstChildOfClass("SunRaysEffect") then
+							Lighting:FindFirstChildOfClass("SunRaysEffect"):Destroy()
+							local sunRaysEffect = Instance.new("SunRaysEffect")
+							sunRaysEffect.Parent = Lighting
+							sunRaysEffect.Name = "SunRaysEffect"
+							sunRaysEffect.Intensity = 0.03
+						end
+					end)
+					task.spawn(function()
+						if not Lighting:FindFirstChildOfClass("SunRaysEffect") then
+							local sunRayEffect2 = Instance.new("SunRaysEffect")
+							sunRayEffect2.Parent = Lighting
+							sunRayEffect2.Name = "SunRay"
+							sunRayEffect2.Intensity = 0.03
+						end
+					end)
+					task.spawn(function()
+						if Lighting:FindFirstChildOfClass("BloomEffect") then
+							Lighting:FindFirstChildOfClass("BloomEffect"):Destroy()
+							local bloomEffect = Instance.new("BloomEffect")
+							bloomEffect.Parent = Lighting
+							bloomEffect.Name = "BloomEffect"
+							bloomEffect.Threshold = 2
+							bloomEffect.Intensity = 1
+							bloomEffect.Size = 2
+						end
+					end)
+					task.spawn(function()
+						if not Lighting:FindFirstChildOfClass("BloomEffect") then
+							local bloomEffect = Instance.new("BloomEffect")
+							bloomEffect.Parent = Lighting
+							bloomEffect.Name = "BloomEffect"
+							bloomEffect.Threshold = 2
+							bloomEffect.Intensity = 1
+							bloomEffect.Size = 2
+						end
+					end)
+					task.spawn(function()
+						if Lighting:FindFirstChildOfClass("Atmosphere") then
+							Lighting:FindFirstChildOfClass("Atmosphere"):Destroy()
+							local atmosphereToggle = Instance.new("Atmosphere")
+							atmosphereToggle.Parent = Lighting
+							atmosphereToggle.Name = "Atmosphere"
+							atmosphereToggle.Density = 0.3
+							atmosphereToggle.Offset = 0.25
+							atmosphereToggle.Color = Color3.new(0.776471, 0.776471, 0.776471)
+							atmosphereToggle.Decay = Color3.new(0.407843, 0.439216, 0.486275)
+							atmosphereToggle.Glare = 0
+							atmosphereToggle.Haze = 0
+						end
+					end)
+					task.spawn(function()
+						if not Lighting:FindFirstChildOfClass("Atmosphere") and Config.Atmosphere.Value == false then
+							local atmosphereToggle = Instance.new("Atmosphere")
+							atmosphereToggle.Parent = Lighting
+							atmosphereToggle.Name = "Atmosphere"
+							atmosphereToggle.Density = 0.3
+							atmosphereToggle.Offset = 0.25
+							atmosphereToggle.Color = Color3.new(0.776471, 0.776471, 0.776471)
+							atmosphereToggle.Decay = Color3.new(0.407843, 0.439216, 0.486275)
+							atmosphereToggle.Glare = 0
+							atmosphereToggle.Haze = 0
+						end
+					end)
+					task.spawn(function()
+						if Lighting:FindFirstChild("GalaxySky") then
+							Lighting.GalaxySky:Destroy()
+						end
+					end)
+				end
+				if Config.CustomSky.Sky.WinterSky.Value == false then
+					if ReplicatedStorage:FindFirstChild("Sky") and Lighting:FindFirstChild("WinterSky") then
+						ReplicatedStorage:FindFirstChild("Sky").Parent = Lighting
+						Lighting.WinterSky:Destroy()
+					end
+				end
+				if Config.CustomSky.Sky.GalaxySky.Value == true then
+					if Lighting:FindFirstChild("Sky") then
+						Lighting.Sky.Parent = ReplicatedStorage
+						local sky = Instance.new("Sky")
+						local skyAssetId = 8281961896
+						sky.SkyboxBk = "http://www.roblox.com/asset/?id=" .. skyAssetId
+						sky.SkyboxDn = "http://www.roblox.com/asset/?id=" .. skyAssetId
+						sky.SkyboxFt = "http://www.roblox.com/asset/?id=" .. skyAssetId
+						sky.SkyboxLf = "http://www.roblox.com/asset/?id=" .. skyAssetId
+						sky.SkyboxRt = "http://www.roblox.com/asset/?id=" .. skyAssetId
+						sky.SkyboxUp = "http://www.roblox.com/asset/?id=" .. skyAssetId
+						sky.Parent = Lighting
+						sky.Name = "GalaxySky"
+					end
+					if Lighting:FindFirstChild("WinterSky") then
+						Lighting.WinterSky:Destroy()
+						local sky = Instance.new("Sky")
+						local skyAssetId = 8281961896
+						sky.SkyboxBk = "http://www.roblox.com/asset/?id=" .. skyAssetId
+						sky.SkyboxDn = "http://www.roblox.com/asset/?id=" .. skyAssetId
+						sky.SkyboxFt = "http://www.roblox.com/asset/?id=" .. skyAssetId
+						sky.SkyboxLf = "http://www.roblox.com/asset/?id=" .. skyAssetId
+						sky.SkyboxRt = "http://www.roblox.com/asset/?id=" .. skyAssetId
+						sky.SkyboxUp = "http://www.roblox.com/asset/?id=" .. skyAssetId
+						sky.Parent = Lighting
+						sky.Name = "GalaxySky"
+						if Workspace:FindFirstChild("SnowPart") then
+							Workspace.SnowPart:Destroy()
+						end
+						if Workspace:FindFirstChild("Snow") then
+							Workspace.Snow:Destroy()
+						end
+						if Workspace:FindFirstChild("WindSnow") then
+							Workspace.WindSnow:Destroy()
+						end
+					end
+				end
+			end
+			local customSkyToggle = worldTab:CreateToggle({
+				Name = "CustomSky",
+				Function = function()
+					if Config.CustomSky.Value == true then
+						resetSky()
+						applyCustomSky()
+					else
+						resetSky()
+					end
+				end,
+				HoverText = "Makes Your Sky Look Refreshing And Unique ❓",
+			})
+			local sky = customSkyToggle:CreateDropdown({ Name = "Sky", HoverText = "Decide Which Sky Will Be Added" })
+			sky:CreateToggle({
+				Name = "WinterSky",
+				Function = function()
+					resetSky()
+					applyCustomSky()
+				end,
+				DefaultValue = true,
+			})
+			sky:CreateToggle({
+				Name = "GalaxySky",
+				Function = function()
+					resetSky()
+					applyCustomSky()
+				end,
+				DefaultValue = false,
+			})
+			UnInjectEvent.Event:Connect(function()
+				resetSky()
+			end)
+		end)
+		task.spawn(function()
+			local blurEffect = Instance.new("BlurEffect")
+			blurEffect.Parent = Lighting
+			blurEffect.Name = "BlurEffect"
+			blurEffect.Enabled = true
+			blurEffect.Size = 0
+			local motionBlurToggle = worldTab:CreateToggle({
+				Name = "MotionBlur",
+				Function = function()
+					blurEffect.Enabled = true
+					repeat
+						task.wait()
+						if Config.MotionBlur.Value == true and IsAlive(LocalPlayer) == true then
+							local motionStartPos = Vector3.new(Camera.CFrame.Position.X, 0, Camera.CFrame.Position.Z)
+							task.wait(0.2)
+							local motionEndPos = Vector3.new(Camera.CFrame.Position.X, 0, Camera.CFrame.Position.Z)
+							local entityDistance2 = (motionStartPos - motionEndPos).Magnitude
+							local tweenInfo =
+								TweenInfo.new(0.5, Enum.EasingStyle.Linear, Enum.EasingDirection.Out, 0, false, 0)
+							local fadeTween = TweenService:Create(blurEffect, tweenInfo, { Size = entityDistance2 })
+							fadeTween:Play()
+							fadeTween.Completed:Connect(function()
+								local tweenInfo =
+									TweenInfo.new(1, Enum.EasingStyle.Linear, Enum.EasingDirection.Out, 0, false, 0)
+								local fadeTween = TweenService:Create(blurEffect, tweenInfo, { Size = 0 })
+								fadeTween:Play()
+								task.wait(1)
+							end)
+						end
+					until Config.MotionBlur.Value == false or shared[SharedUninjectKey] == true
+					blurEffect.Enabled = false
+				end,
+				HoverText = "Blurs Your Screen When Based On The Camera Motion 👏",
+			})
+			UnInjectEvent.Event:Connect(function()
+				blurEffect:Destroy()
+			end)
+		end)
+		task.spawn(function()
+			local origSpecularScale = Lighting.EnvironmentSpecularScale
+			local origDiffuseScale = Lighting.EnvironmentDiffuseScale
+			local origGeoLatitude = Lighting.GeographicLatitude
+			local origOutdoorAmbient = Lighting.OutdoorAmbient
+			local origGlobalShadows = Lighting.GlobalShadows
+			local origBrightness = Lighting.Brightness
+			local origTimeOfDay = Lighting.TimeOfDay
+			local origClockTime = Lighting.ClockTime
+			local origAmbient = Lighting.Ambient
+			local origAtmosDensity = Lighting.Atmosphere.Density
+			local origAtmosOffset = Lighting.Atmosphere.Offset
+			local origAtmosColor = Lighting.Atmosphere.Color
+			local origAtmosDecay = Lighting.Atmosphere.Decay
+			local origAtmosGlare = Lighting.Atmosphere.Glare
+			local origAtmosHaze = Lighting.Atmosphere.Haze
+			local oldThemeToggle = worldTab:CreateToggle({
+				Name = "OldTheme",
+				Function = function()
+					if Config.OldTheme.Value == true then
+						Lighting.EnvironmentSpecularScale = 1
+						Lighting.EnvironmentDiffuseScale = 1
+						Lighting.GeographicLatitude = 0
+						Lighting.OutdoorAmbient = Color3.new(0.270588, 0.270588, 0.270588)
+						Lighting.GlobalShadows = false
+						Lighting.Brightness = 3
+						Lighting.TimeOfDay = "13:00:00"
+						Lighting.ClockTime = (1 + 12)
+						Lighting.Ambient = Color3.new(0.270588, 0.270588, 0.270588)
+						if Config.Atmosphere.Value == false then
+							Lighting.Atmosphere.Density = 0.1
+							Lighting.Atmosphere.Offset = 0.25
+							Lighting.Atmosphere.Color = Color3.new(0.776471, 0.776471, 0.776471)
+							Lighting.Atmosphere.Decay = Color3.new(0.407843, 0.439216, 0.486275)
+							Lighting.Atmosphere.Glare = 0
+							Lighting.Atmosphere.Haze = 0
+						end
+					end
+					if Config.OldTheme.Value == false then
+						Lighting.EnvironmentSpecularScale = origSpecularScale
+						Lighting.EnvironmentDiffuseScale = origDiffuseScale
+						Lighting.GeographicLatitude = origGeoLatitude
+						Lighting.OutdoorAmbient = origOutdoorAmbient
+						Lighting.GlobalShadows = origGlobalShadows
+						Lighting.Brightness = origBrightness
+						Lighting.TimeOfDay = origTimeOfDay
+						Lighting.ClockTime = origClockTime
+						Lighting.Ambient = origAmbient
+						if Config.Atmosphere.Value == false then
+							Lighting.Atmosphere.Density = origAtmosDensity
+							Lighting.Atmosphere.Offset = origAtmosOffset
+							Lighting.Atmosphere.Color = origAtmosColor
+							Lighting.Atmosphere.Decay = origAtmosDecay
+							Lighting.Atmosphere.Glare = origAtmosGlare
+							Lighting.Atmosphere.Haze = origAtmosHaze
+						end
+					end
+				end,
+				HoverText = "Makes The Game Look Old 🔨",
+			})
+			UnInjectEvent.Event:Connect(function()
+				Lighting.EnvironmentSpecularScale = origSpecularScale
+				Lighting.EnvironmentDiffuseScale = origDiffuseScale
+				Lighting.GeographicLatitude = origGeoLatitude
+				Lighting.OutdoorAmbient = origOutdoorAmbient
+				Lighting.GlobalShadows = origGlobalShadows
+				Lighting.Brightness = origBrightness
+				Lighting.TimeOfDay = origTimeOfDay
+				Lighting.ClockTime = origClockTime
+				Lighting.Ambient = origAmbient
+				Lighting.Atmosphere.Density = origAtmosDensity
+				Lighting.Atmosphere.Offset = origAtmosOffset
+				Lighting.Atmosphere.Color = origAtmosColor
+				Lighting.Atmosphere.Decay = origAtmosDecay
+				Lighting.Atmosphere.Glare = origAtmosGlare
+				Lighting.Atmosphere.Haze = origAtmosHaze
+			end)
+		end)
+		task.spawn(function()
+			local particle1
+			local particle2
+			local trailAttachment
+			local particle3
+			local bottomAttachment
+			local topAttachment
+			local beam
+			local pointLight
+			local auraEffectToggle = worldTab:CreateToggle({
+				Name = "AuraEffect",
+				Function = function()
+					if Config.AuraEffect.Value == true and IsAlive(LocalPlayer) == true then
+						local colorParts = string.split(Config.AuraEffect.Color.Value, ",")
+						local redValue = colorParts[1]
+						local greenValue = colorParts[2]
+						local blueValue = colorParts[3]
+						particle1 = Instance.new("ParticleEmitter")
+						particle1.Parent = LocalPlayer.Character.PrimaryPart
+						particle1.Name = "AuraVisual1"
+						particle1.FlipbookFramerate = NumberRange.new((18 + 7), (6 + 19))
+						particle1.FlipbookLayout = Enum.ParticleFlipbookLayout.Grid4x4
+						particle1.LightEmission = 1
+						particle1.Acceleration = Vector3.new(0, 1, 0)
+						particle1.LockedToPart = true
+						particle1.Transparency = NumberSequence.new({
+							NumberSequenceKeypoint.new(0, 1),
+							NumberSequenceKeypoint.new(0.28, 0.58),
+							NumberSequenceKeypoint.new(0.5, 0),
+							NumberSequenceKeypoint.new(0.7, 0.72),
+							NumberSequenceKeypoint.new(1, 1, 0),
+						})
+						particle1.SpreadAngle = Vector2.new((109 + 251), (91 + 269))
+						particle1.Lifetime = NumberRange.new(0.5, 0.75)
+						particle1.RotSpeed = NumberRange.new(-(140 + 220), (136 + 224))
+						particle1.Rotation = NumberRange.new(-(41 + 9), (24 + 26))
+						particle1.Texture = "rbxassetid://12026515010"
+						particle1.ZOffset = 0.15
+						particle1.Speed = NumberRange.new(1.25)
+						particle1.Color = ColorSequence.new({
+							ColorSequenceKeypoint.new(0, Color3.new(redValue, greenValue, blueValue)),
+							ColorSequenceKeypoint.new(1, Color3.new(redValue, greenValue, blueValue)),
+						})
+						particle1.Drag = 1
+						particle1.Size = NumberSequence.new({
+							NumberSequenceKeypoint.new(0, 0),
+							NumberSequenceKeypoint.new(0.32, 0.94),
+							NumberSequenceKeypoint.new(0.85, 1.75),
+							NumberSequenceKeypoint.new(1, 1.67),
+						})
+						particle1.Rate = (9 + 1)
+						particle2 = Instance.new("ParticleEmitter")
+						particle2.Parent = LocalPlayer.Character.PrimaryPart
+						particle2.Name = "AuraVisual1"
+						particle2.FlipbookFramerate = NumberRange.new((18 + 7), (3 + 22))
+						particle2.FlipbookLayout = Enum.ParticleFlipbookLayout.Grid4x4
+						particle2.LightEmission = 1
+						particle2.LockedToPart = true
+						particle2.Transparency = NumberSequence.new({
+							NumberSequenceKeypoint.new(0, 1),
+							NumberSequenceKeypoint.new(0.3, 0.85),
+							NumberSequenceKeypoint.new(0.50, 0.76),
+							NumberSequenceKeypoint.new(0.67, 0.85, 0),
+							NumberSequenceKeypoint.new(1, 1),
+						})
+						particle2.SpreadAngle = Vector2.new((33 + 327), (191 + 169))
+						particle2.Lifetime = NumberRange.new(0.36, 0.5)
+						particle2.RotSpeed = NumberRange.new(-(88 + 272), (106 + 254))
+						particle2.Rotation = NumberRange.new(-(22 + 28), (38 + 12))
+						particle2.Texture = "rbxassetid://11381560992"
+						particle2.ZOffset = 0.15
+						particle2.Speed = NumberRange.new(1)
+						particle2.Color = ColorSequence.new({
+							ColorSequenceKeypoint.new(0, Color3.new(redValue, greenValue, blueValue)),
+							ColorSequenceKeypoint.new(1, Color3.new(redValue, greenValue, blueValue)),
+						})
+						particle2.Drag = 1
+						particle2.Size = NumberSequence.new({
+							NumberSequenceKeypoint.new(0, 0),
+							NumberSequenceKeypoint.new(0.32, 1.5),
+							NumberSequenceKeypoint.new(0.85, 2),
+							NumberSequenceKeypoint.new(1, 2),
+						})
+						particle2.Rate = (7 + 8)
+						trailAttachment = Instance.new("Attachment")
+						trailAttachment.Parent = LocalPlayer.Character.PrimaryPart
+						trailAttachment.Name = "Attachment1"
+						particle3 = Instance.new("ParticleEmitter")
+						particle3.Parent = trailAttachment
+						particle3.Name = "AuraVisual3"
+						particle3.FlipbookLayout = Enum.ParticleFlipbookLayout.None
+						particle3.LightEmission = 1
+						particle3.LockedToPart = true
+						particle3.Transparency = NumberSequence.new({
+							NumberSequenceKeypoint.new(0, 1),
+							NumberSequenceKeypoint.new(0.5, 0.85),
+							NumberSequenceKeypoint.new(1, 1),
+						})
+						particle3.Lifetime = NumberRange.new(0.75, 0.75)
+						particle3.Texture = "rbxassetid://11381560992"
+						particle3.Speed = NumberRange.new(0, 0)
+						particle3.Color = ColorSequence.new({
+							ColorSequenceKeypoint.new(0, Color3.new(redValue, greenValue, blueValue)),
+							ColorSequenceKeypoint.new(1, Color3.new(redValue, greenValue, blueValue)),
+						})
+						particle3.Size = NumberSequence.new({
+							NumberSequenceKeypoint.new(0, 0, 0),
+							NumberSequenceKeypoint.new(0.5, 4),
+							NumberSequenceKeypoint.new(1, 0),
+						})
+						particle3.Rate = (9 + 1)
+						particle3.Enabled = false
+						bottomAttachment = Instance.new("Attachment")
+						bottomAttachment.Parent = LocalPlayer.Character.PrimaryPart
+						bottomAttachment.Name = "BottomAttachment"
+						bottomAttachment.Position = Vector3.new(0, -3, 0)
+						topAttachment = Instance.new("Attachment")
+						topAttachment.Parent = LocalPlayer.Character.PrimaryPart
+						topAttachment.Name = "TopAttachment"
+						topAttachment.Position = Vector3.new(0, 3, 0)
+						beam = Instance.new("Beam")
+						beam.Parent = bottomAttachment
+						beam.Name = "AuraVisual4"
+						beam.LightInfluence = 1
+						beam.TextureLength = 0.1
+						beam.LightEmission = 1
+						beam.Transparency = NumberSequence.new({
+							NumberSequenceKeypoint.new(0, 1),
+							NumberSequenceKeypoint.new(0.5, 0.9),
+							NumberSequenceKeypoint.new(1, 1),
+						})
+						beam.TextureSpeed = 0.5
+						beam.Attachment0 = bottomAttachment
+						beam.Attachment1 = topAttachment
+						beam.FaceCamera = true
+						beam.Segments = (9 + 1)
+						beam.Texture = "http://www.roblox.com/asset/?id=6045867277"
+						beam.ZOffset = 1
+						beam.Width0 = 6
+						beam.Width1 = 6
+						beam.Color = ColorSequence.new({
+							ColorSequenceKeypoint.new(0, Color3.new(redValue, greenValue, blueValue)),
+							ColorSequenceKeypoint.new(1, Color3.new(redValue, greenValue, blueValue)),
+						})
+						pointLight = Instance.new("PointLight")
+						pointLight.Parent = LocalPlayer.Character.PrimaryPart
+						pointLight.Name = "AuraVisual5"
+						pointLight.Brightness = 1
+						pointLight.Range = 8
+						pointLight.Color = Color3.new(1, 1, 0.482353)
+					end
+					if Config.AuraEffect.Value == false then
+						if particle1 then
+							particle1:Destroy()
+						end
+						if particle2 then
+							particle2:Destroy()
+						end
+						if particle3 then
+							particle3:Destroy()
+						end
+						if beam then
+							beam:Destroy()
+						end
+						if pointLight then
+							pointLight:Destroy()
+						end
+					end
+				end,
+				HoverText = "Gives You A Cool Aura 💥",
+			})
+			auraEffectToggle:CreateColorSlider({
+				Name = "Color",
+				Function = function()
+					if Config.AuraEffect.Value == true then
+						local colorParts = string.split(Config.AuraEffect.Color.Value, ",")
+						local redValue = colorParts[1]
+						local greenValue = colorParts[2]
+						local blueValue = colorParts[3]
+						if IsAlive(LocalPlayer) == true then
+							if particle1 then
+								particle1.Color = ColorSequence.new({
+									ColorSequenceKeypoint.new(0, Color3.new(redValue, greenValue, blueValue)),
+									ColorSequenceKeypoint.new(1, Color3.new(redValue, greenValue, blueValue)),
+								})
+							end
+							if particle2 then
+								particle2.Color = ColorSequence.new({
+									ColorSequenceKeypoint.new(0, Color3.new(redValue, greenValue, blueValue)),
+									ColorSequenceKeypoint.new(1, Color3.new(redValue, greenValue, blueValue)),
+								})
+							end
+							if particle3 then
+								particle3.Color = ColorSequence.new({
+									ColorSequenceKeypoint.new(0, Color3.new(redValue, greenValue, blueValue)),
+									ColorSequenceKeypoint.new(1, Color3.new(redValue, greenValue, blueValue)),
+								})
+							end
+							if beam then
+								beam.Color = ColorSequence.new({
+									ColorSequenceKeypoint.new(0, Color3.new(redValue, greenValue, blueValue)),
+									ColorSequenceKeypoint.new(1, Color3.new(redValue, greenValue, blueValue)),
+								})
+							end
+						end
+					end
+				end,
+				DefaultValue = Color3.new(1, 0.933333, 0.188235),
+			})
+			task.spawn(function()
+				ActiveConnections["AuraEffect"] = LocalPlayer.CharacterAdded:Connect(function()
+					task.wait(2)
+					if Config.AuraEffect.Value == true then
+						local colorParts = string.split(Config.AuraEffect.Color.Value, ",")
+						local redValue = colorParts[1]
+						local greenValue = colorParts[2]
+						local blueValue = colorParts[3]
+						particle1 = Instance.new("ParticleEmitter")
+						particle1.Parent = LocalPlayer.Character.PrimaryPart
+						particle1.Name = "AuraVisual1"
+						particle1.FlipbookFramerate = NumberRange.new((5 + 20), (1 + 24))
+						particle1.FlipbookLayout = Enum.ParticleFlipbookLayout.Grid4x4
+						particle1.LightEmission = 1
+						particle1.Acceleration = Vector3.new(0, 1, 0)
+						particle1.LockedToPart = true
+						particle1.Transparency = NumberSequence.new({
+							NumberSequenceKeypoint.new(0, 1),
+							NumberSequenceKeypoint.new(0.28, 0.58),
+							NumberSequenceKeypoint.new(0.5, 0),
+							NumberSequenceKeypoint.new(0.7, 0.72),
+							NumberSequenceKeypoint.new(1, 1, 0),
+						})
+						particle1.SpreadAngle = Vector2.new((301 + 59), (340 + 20))
+						particle1.Lifetime = NumberRange.new(0.5, 0.75)
+						particle1.RotSpeed = NumberRange.new(-(349 + 11), (301 + 59))
+						particle1.Rotation = NumberRange.new(-(7 + 43), (25 + 25))
+						particle1.Texture = "rbxassetid://12026515010"
+						particle1.ZOffset = 0.15
+						particle1.Speed = NumberRange.new(1.25)
+						particle1.Color = ColorSequence.new({
+							ColorSequenceKeypoint.new(0, Color3.new(redValue, greenValue, blueValue)),
+							ColorSequenceKeypoint.new(1, Color3.new(redValue, greenValue, blueValue)),
+						})
+						particle1.Drag = 1
+						particle1.Size = NumberSequence.new({
+							NumberSequenceKeypoint.new(0, 0),
+							NumberSequenceKeypoint.new(0.32, 0.94),
+							NumberSequenceKeypoint.new(0.85, 1.75),
+							NumberSequenceKeypoint.new(1, 1.67),
+						})
+						particle1.Rate = (4 + 6)
+						particle2 = Instance.new("ParticleEmitter")
+						particle2.Parent = LocalPlayer.Character.PrimaryPart
+						particle2.Name = "AuraVisual1"
+						particle2.FlipbookFramerate = NumberRange.new((20 + 5), (23 + 2))
+						particle2.FlipbookLayout = Enum.ParticleFlipbookLayout.Grid4x4
+						particle2.LightEmission = 1
+						particle2.LockedToPart = true
+						particle2.Transparency = NumberSequence.new({
+							NumberSequenceKeypoint.new(0, 1),
+							NumberSequenceKeypoint.new(0.3, 0.85),
+							NumberSequenceKeypoint.new(0.50, 0.76),
+							NumberSequenceKeypoint.new(0.67, 0.85, 0),
+							NumberSequenceKeypoint.new(1, 1),
+						})
+						particle2.SpreadAngle = Vector2.new((198 + 162), (118 + 242))
+						particle2.Lifetime = NumberRange.new(0.36, 0.5)
+						particle2.RotSpeed = NumberRange.new(-(61 + 299), (52 + 308))
+						particle2.Rotation = NumberRange.new(-(23 + 27), (17 + 33))
+						particle2.Texture = "rbxassetid://11381560992"
+						particle2.ZOffset = 0.15
+						particle2.Speed = NumberRange.new(1)
+						particle2.Color = ColorSequence.new({
+							ColorSequenceKeypoint.new(0, Color3.new(redValue, greenValue, blueValue)),
+							ColorSequenceKeypoint.new(1, Color3.new(redValue, greenValue, blueValue)),
+						})
+						particle2.Drag = 1
+						particle2.Size = NumberSequence.new({
+							NumberSequenceKeypoint.new(0, 0),
+							NumberSequenceKeypoint.new(0.32, 1.5),
+							NumberSequenceKeypoint.new(0.85, 2),
+							NumberSequenceKeypoint.new(1, 2),
+						})
+						particle2.Rate = (14 + 1)
+						trailAttachment = Instance.new("Attachment")
+						trailAttachment.Parent = LocalPlayer.Character.PrimaryPart
+						trailAttachment.Name = "Attachment1"
+						particle3 = Instance.new("ParticleEmitter")
+						particle3.Parent = trailAttachment
+						particle3.Name = "AuraVisual3"
+						particle3.FlipbookLayout = Enum.ParticleFlipbookLayout.None
+						particle3.LightEmission = 1
+						particle3.LockedToPart = true
+						particle3.Transparency = NumberSequence.new({
+							NumberSequenceKeypoint.new(0, 1),
+							NumberSequenceKeypoint.new(0.5, 0.85),
+							NumberSequenceKeypoint.new(1, 1),
+						})
+						particle3.Lifetime = NumberRange.new(0.75, 0.75)
+						particle3.Texture = "rbxassetid://11381560992"
+						particle3.Speed = NumberRange.new(0, 0)
+						particle3.Color = ColorSequence.new({
+							ColorSequenceKeypoint.new(0, Color3.new(redValue, greenValue, blueValue)),
+							ColorSequenceKeypoint.new(1, Color3.new(redValue, greenValue, blueValue)),
+						})
+						particle3.Size = NumberSequence.new({
+							NumberSequenceKeypoint.new(0, 0, 0),
+							NumberSequenceKeypoint.new(0.5, 4),
+							NumberSequenceKeypoint.new(1, 0),
+						})
+						particle3.Rate = (8 + 2)
+						particle3.Enabled = false
+						bottomAttachment = Instance.new("Attachment")
+						bottomAttachment.Parent = LocalPlayer.Character.PrimaryPart
+						bottomAttachment.Name = "BottomAttachment"
+						bottomAttachment.Position = Vector3.new(0, -3, 0)
+						topAttachment = Instance.new("Attachment")
+						topAttachment.Parent = LocalPlayer.Character.PrimaryPart
+						topAttachment.Name = "TopAttachment"
+						topAttachment.Position = Vector3.new(0, 3, 0)
+						beam = Instance.new("Beam")
+						beam.Parent = bottomAttachment
+						beam.Name = "AuraVisual4"
+						beam.LightInfluence = 1
+						beam.TextureLength = 0.1
+						beam.LightEmission = 1
+						beam.Transparency = NumberSequence.new({
+							NumberSequenceKeypoint.new(0, 1),
+							NumberSequenceKeypoint.new(0.5, 0.9),
+							NumberSequenceKeypoint.new(1, 1),
+						})
+						beam.TextureSpeed = 0.5
+						beam.Attachment0 = bottomAttachment
+						beam.Attachment1 = topAttachment
+						beam.FaceCamera = true
+						beam.Segments = (1 + 9)
+						beam.Texture = "http://www.roblox.com/asset/?id=6045867277"
+						beam.ZOffset = 1
+						beam.Width0 = 6
+						beam.Width1 = 6
+						beam.Color = ColorSequence.new({
+							ColorSequenceKeypoint.new(0, Color3.new(redValue, greenValue, blueValue)),
+							ColorSequenceKeypoint.new(1, Color3.new(redValue, greenValue, blueValue)),
+						})
+						pointLight = Instance.new("PointLight")
+						pointLight.Parent = LocalPlayer.Character.PrimaryPart
+						pointLight.Name = "AuraVisual5"
+						pointLight.Brightness = 1
+						pointLight.Range = 8
+						pointLight.Color = Color3.new(1, 1, 0.482353)
+					end
+				end)
+			end)
+			UnInjectEvent.Event:Connect(function()
+				if particle1 then
+					particle1:Destroy()
+				end
+				if particle2 then
+					particle2:Destroy()
+				end
+				if particle3 then
+					particle3:Destroy()
+				end
+				if beam then
+					beam:Destroy()
+				end
+				if pointLight then
+					pointLight:Destroy()
+				end
+			end)
+		end)
+		task.spawn(function()
+			if IsGhostMode == false then
+				local indicatorWords = {
+					AlSploit = {
+						"AlSploit On Top",
+						"Catvape Is Bunz",
+						"#1 Script 😈",
+						"Skidware Crumbles To Alsploit",
+						"Best Script",
+					},
+					Emoji = { "😺", "😺", "🙏", "✈️", "🔵" },
+					Toxic = { "Ez", "Bop", "Bam", "Your Pvp Is Sloppy", "L" },
+				}
+				local indicatorsToggle = worldTab:CreateToggle({
+					Name = "Indicators",
+					Function = function()
+						if Config.Indicators.Value == true then
+							ActiveConnections["IndicatorsConnection"] = Workspace.DescendantAdded:Connect(
+								function(descendant)
+									if
+										descendant.Name == "DamageIndicatorPart"
+										and descendant
+											:FindFirstChild("BillboardGui")
+											:FindFirstChild("Frame")
+											:FindFirstChildWhichIsA("TextLabel")
+									then
+										local damageText = descendant
+											:FindFirstChild("BillboardGui")
+											:FindFirstChild("Frame")
+											:FindFirstChildWhichIsA("TextLabel").Text
+										local colorParts = string.split(Config.Indicators.Color.Value, ",")
+										local redValue = colorParts[1]
+										local greenValue = colorParts[2]
+										local blueValue = colorParts[3]
+										descendant
+											:FindFirstChild("BillboardGui")
+											:FindFirstChild("Frame")
+											:FindFirstChildWhichIsA("TextLabel").TextColor3 =
+											Color3.new(redValue, greenValue, blueValue)
+										if Config.Indicators.IndicatorWords.AlSploit.Value == true then
+											descendant
+												:FindFirstChild("BillboardGui")
+												:FindFirstChild("Frame")
+												:FindFirstChildWhichIsA("TextLabel").Text = indicatorWords["AlSploit"][math.random(
+												1,
+												#indicatorWords["AlSploit"]
+											)] .. (Config.Indicators.KeepDamageValues.Value == true and " " .. "(" .. damageText .. ")" or "")
+										end
+										if Config.Indicators.IndicatorWords.Emoji.Value == true then
+											descendant
+												:FindFirstChild("BillboardGui")
+												:FindFirstChild("Frame")
+												:FindFirstChildWhichIsA("TextLabel").Text = indicatorWords["Emoji"][math.random(
+												1,
+												#indicatorWords["AlSploit"]
+											)] .. (Config.Indicators.KeepDamageValues.Value == true and " " .. "(" .. damageText .. ")" or "")
+										end
+										if Config.Indicators.IndicatorWords.Toxic.Value == true then
+											descendant
+												:FindFirstChild("BillboardGui")
+												:FindFirstChild("Frame")
+												:FindFirstChildWhichIsA("TextLabel").Text = indicatorWords["Toxic"][math.random(
+												1,
+												#indicatorWords["AlSploit"]
+											)] .. (Config.Indicators.KeepDamageValues.Value == true and " " .. "(" .. damageText .. ")" or "")
+										end
+									end
+								end
+							)
+						end
+						if Config.Indicators.Value == false then
+							if ActiveConnections["IndicatorsConnection"] then
+								ActiveConnections["IndicatorsConnection"]:Disconnect()
+							end
+						end
+					end,
+					HoverText = "Makes The Damage Indicator Cooler 🌪",
+				})
+				indicatorsToggle:CreateColorSlider({
+					Name = "Color",
+					Function = function() end,
+					DefaultValue = Color3.new(0.25098, 0, 1),
+				})
+				local indicatorWordsDropdown = indicatorsToggle:CreateDropdown({
+					Name = "IndicatorWords",
+					HoverText = "The Selected Word Categorr That Will Replace The Normal Indicator Word",
+				})
+				local indicatorAlSploitToggle = indicatorWordsDropdown:CreateToggle({
+					Name = "AlSploit",
+					Function = function() end,
+					DefaultValue = true,
+				})
+				local indicatorEmojiToggle = indicatorWordsDropdown:CreateToggle({
+					Name = "Emoji",
+					Function = function() end,
+					DefaultValue = false,
+				})
+				local indicatorToxicToggle = indicatorWordsDropdown:CreateToggle({
+					Name = "Toxic",
+					Function = function() end,
+					DefaultValue = false,
+				})
+				local indicatorsKeepDamage = indicatorsToggle:CreateToggle({
+					Name = "KeepDamageValues",
+					Function = function() end,
+					DefaultValue = false,
+				})
+			end
+		end)
+		task.spawn(function()
+			if IsGhostMode == false then
+				local antivoidPart
+				local antivoidToggle = worldTab:CreateToggle({
+					Name = "AntiVoid",
+					Function = function()
+						if Config.AntiVoid.Value == true then
+							repeat
+								task.wait()
+							until getMatchState() ~= 0
+								or shared[SharedUninjectKey] == true
+								or Config.AntiVoid.Value == false
+							if Config.AntiVoid.Value == true and shared[SharedUninjectKey] == false then
+								local lowestFoundY = math.huge
+								local lowestBlockY = (946035 + 53964)
+								local blockRayParams = RaycastParams.new()
+								blockRayParams.FilterDescendantsInstances = { AllBlocks }
+								blockRayParams.FilterType = Enum.RaycastFilterType.Include
+								antivoidPart = Instance.new("Part")
+								antivoidPart.Parent = Workspace
+								antivoidPart.Name = "AntiVoidPart"
+								antivoidPart.Transparency = (Config.AntiVoid.Transparency.Value / (54 + 46))
+								antivoidPart.CanCollide = false
+								antivoidPart.Anchored = true
+								antivoidPart.Material = Enum.Material.Neon
+								antivoidPart.Position = Vector3.new(0, (96623 + 3376), 0)
+								local colorParts = string.split(Config.AntiVoid.Color.Value, ",")
+								local redValue = colorParts[1]
+								local greenValue = colorParts[2]
+								local blueValue = colorParts[3]
+								antivoidPart.Color = Color3.new(redValue, greenValue, blueValue)
+								antivoidPart.Size = Vector3.new((73645 + 26354), 1, (20324 + 79675))
+								task.spawn(function()
+									for _k, _v in next, AllBlocks do
+										local nukerBlockRay = Workspace:Raycast(
+											(_v.Position + Vector3.new(0, (961 + 39), 0)),
+											Vector3.new(0, -(45 + 955), 0),
+											blockRayParams
+										)
+										if nukerBlockRay and nukerBlockRay.Position then
+											lowestBlockY = nukerBlockRay.Position.Y
+											if lowestBlockY <= lowestFoundY then
+												lowestFoundY = lowestBlockY
+												antivoidPart.Position = Vector3.new(0, (lowestBlockY - 4), 0)
+											end
+										end
+									end
+								end)
+								task.spawn(function()
+									ActiveConnections["AntiVoidConnection"] = antivoidPart.Touched:Connect(function()
+										if
+											IsAlive(LocalPlayer)
+											and antivoidPart
+											and LocalPlayer.Character.PrimaryPart.Position.Y
+												<= Workspace.AntiVoidPart.Position.Y
+										then
+											for _k = 1, 3 do
+												if IsAlive(LocalPlayer) then
+													LocalPlayer.Character.PrimaryPart.Velocity = Vector3.new(
+														LocalPlayer.Character.PrimaryPart.Velocity.X,
+														(64 + 36),
+														LocalPlayer.Character.PrimaryPart.Velocity.Z
+													)
+												end
+											end
+										end
+									end)
+								end)
+							end
+						end
+						if Config.AntiVoid.Value == false and antivoidPart then
+							antivoidPart:Destroy()
+						end
+					end,
+					HoverText = "Makes The Damage Indicator Cool 🐙",
+				})
+				antivoidToggle:CreateSlider({
+					Name = "Transparency",
+					Function = function()
+						if Config.AntiVoid.Value == true and antivoidPart then
+							antivoidPart.Transparency = (Config.AntiVoid.Transparency.Value / (33 + 67))
+						end
+					end,
+					MaximumValue = (9 + 91),
+					DefaultValue = (11 + 39),
+				})
+				antivoidToggle:CreateColorSlider({
+					Name = "Color",
+					Function = function()
+						if Config.AntiVoid.Value == true and antivoidPart then
+							local colorParts = string.split(Config.AntiVoid.Color.Value, ",")
+							local redValue = colorParts[1]
+							local greenValue = colorParts[2]
+							local blueValue = colorParts[3]
+							antivoidPart.Color = Color3.new(redValue, greenValue, blueValue)
+						end
+					end,
+					DefaultValue = Color3.new(0.282353, 0, 1),
+				})
+				UnInjectEvent.Event:Connect(function()
+					if antivoidPart then
+						antivoidPart:Destroy()
+					end
+				end)
+			end
+		end)
+		task.spawn(function()
+			local function drawTracer(player)
+				if IsAlive(player) == true and Drawing then
+					local cameraRef = Workspace.CurrentCamera
+					local worldToViewportFn = cameraRef.WorldToViewportPoint
+					local tracerLine = Drawing.new("Line")
+					tracerLine.Transparency = 1
+					tracerLine.Thickness = 1.5
+					tracerLine.Visible = false
+					task.spawn(function()
+						repeat
+							task.wait()
+							if IsAlive(player) and Config.Tracers.Value == true then
+								local viewportPos, onScreen =
+									Camera:WorldToViewportPoint(player.Character.PrimaryPart.Position)
+								tracerLine.From = Vector2.new(Camera.ViewportSize.X / 2, Camera.ViewportSize.Y)
+								tracerLine.To = Vector2.new(viewportPos.X, viewportPos.Y)
+								if onScreen == true then
+									tracerLine.Visible = true
+								end
+								if onScreen == false then
+									tracerLine.Visible = false
+								end
+								task.spawn(function()
+									if Config.Tracers.ShowTeamates.Value == true and onScreen == true then
+										if player.Team == LocalPlayer.Team then
+											tracerLine.Visible = true
+										end
+									end
+									if Config.Tracers.ShowTeamates.Value == false or onScreen == false then
+										if player.Team == LocalPlayer.Team then
+											tracerLine.Visible = false
+										end
+									end
+								end)
+								task.spawn(function()
+									if Config.Tracers.ShowEnemies.Value == true and onScreen == true then
+										if player.Team ~= LocalPlayer.Team then
+											tracerLine.Visible = true
+										end
+									end
+									if Config.Tracers.ShowEnemies.Value == false and onScreen == false then
+										if player.Team ~= LocalPlayer.Team then
+											tracerLine.Visible = false
+										end
+									end
+								end)
+								task.spawn(function()
+									if
+										Config.Tracers.UseTeamatesTeamColor.Value == true
+										or Config.Tracers.UseEnemiesTeamColor.Value == true
+									then
+										if
+											Config.Tracers.UseTeamatesTeamColor.Value == true
+											and player.Team == LocalPlayer.Team
+										then
+											tracerLine.Color = player.TeamColor.Color
+										end
+										if
+											Config.Tracers.UseEnemiesTeamColor.Value == true
+											and player.Team ~= LocalPlayer.Team
+										then
+											tracerLine.Color = player.TeamColor.Color
+										end
+									end
+									if
+										Config.Tracers.UseTeamatesTeamColor.Value == false
+										or Config.Tracers.UseEnemiesTeamColor.Value == false
+									then
+										if player.Team == LocalPlayer.Team then
+											local colorParts = string.split(Config.Tracers.TeamatesColor.Value, ",")
+											local redValue = colorParts[1]
+											local greenValue = colorParts[2]
+											local blueValue = colorParts[3]
+											tracerLine.Color = Color3.new(redValue, greenValue, blueValue)
+										end
+										if player.Team ~= LocalPlayer.Team then
+											local colorParts = string.split(Config.Tracers.EnemiesColor.Value, ",")
+											local redValue = colorParts[1]
+											local greenValue = colorParts[2]
+											local blueValue = colorParts[3]
+											tracerLine.Color = Color3.new(redValue, greenValue, blueValue)
+										end
+									end
+								end)
+							end
+						until shared.AlSploitUnInjected == true
+							or Config.Tracers.Value == false
+							or not player
+							or IsAlive(player) == false
+						tracerLine:Remove()
+					end)
+				end
+				if not Drawing then
+					CreateNotification(3, "Tracers Not Supported")
+				end
+			end
+			local tracersToggle = worldTab:CreateToggle({
+				Name = "Tracers",
+				Function = function()
+					task.spawn(function()
+						repeat
+							task.wait()
+						until getMatchState() ~= 0
+							or Config.Tracers.Value == false
+							or shared.AlSploitUnInjected == true
+						if Config.Tracers.Value == true and shared.AlSploitUnInjected == false then
+							for _k, _v in next, Players:GetPlayers()() do
+								if IsAlive(_v) == true and _v ~= LocalPlayer then
+									drawTracer(_v)
+								end
+								ActiveConnections["TracersConnection"] = _v.CharacterAdded:Connect(
+									function(character)
+										repeat
+											task.wait()
+										until Config.Tracers.Value == false
+											or shared.AlSploitUnInjected == true
+											or IsAlive(Players:FindFirstChild(character.Name)) == true
+										if
+											Config.Tracers.Value == true
+											and shared.AlSploitUnInjected == false
+											and IsAlive(Players:FindFirstChild(character.Name)) == true
+											and _v ~= LocalPlayer
+										then
+											drawTracer(_v)
+										end
+									end
+								)
+							end
+						end
+					end)
+				end,
+				HoverText = "Esp But With Tracers 🤔",
+			})
+			tracersToggle:CreateToggle({
+				Name = "UseTeamatesTeamColor",
+				Function = function() end,
+				DefaultValue = false,
+			})
+			tracersToggle:CreateToggle({ Name = "UseEnemiesTeamColor", Function = function() end, DefaultValue = false })
+			tracersToggle:CreateToggle({
+				Name = "ShowTeamates",
+				Function = function() end,
+				DefaultValue = true,
+			})
+			tracersToggle:CreateToggle({
+				Name = "ShowEnemies",
+				Function = function() end,
+				DefaultValue = true,
+			})
+			tracersToggle:CreateColorSlider({
+				Name = "TeamatesColor",
+				Function = function() end,
+				DefaultValue = Color3.new(0.27451, 0.054902, 1),
+			})
+			tracersToggle:CreateColorSlider({
+				Name = "EnemiesColor",
+				Function = function() end,
+				DefaultValue = Color3.new(1, 0, 0),
+			})
+		end)
+		task.spawn(function()
+			if IsGhostMode == false then
+				local currentNukerTarget = false
+				local function nukeStep()
+					task.spawn(function()
+						if getMatchState() ~= 0 and IsAlive(LocalPlayer) == true then
+							local nearestBed = FindNearestBed(true, Config.Nuker.Range.Value)
+							local var429
+							local nearestOre
+							if Config.Nuker.MineLuckyBlocks.Value == true then
+								var429 = findNearestLuckyBlock(Config.Nuker.Range.Value)
+							end
+							if Config.Nuker.MineOres.Value == true then
+								nearestOre = findNearestOre(Config.Nuker.Range.Value)
+							end
+							if nearestBed or var429 or nearestOre then
+								currentNukerTarget = (nearestBed or var429 or nearestOre)
+							end
+							if nearestBed then
+								local bedFullySurrounded = isFullySurrounded(nearestBed.Position)
+								local bedCenterBlock, bedBlockPart = findWeakestBlock(nearestBed.Position)
+								local blockBeyondPart, bedBlockBehind = findWeakestBlock(nearestBed.Position + Vector3.new(0, 0, 3))
+								local bedBlockPart = (bedCenterBlock < blockBeyondPart and bedBlockPart or bedBlockBehind)
+								if bedFullySurrounded == false then
+									bedBlockPart = nearestBed
+								end
+								damageBlock(bedBlockPart.Position, true)
+							end
+							if not nearestBed then
+								currentNukerTarget = nil
+								if var429 then
+									damageBlock(var429.Position)
+								end
+								if nearestOre then
+									damageBlock(nearestOre.Position)
+								end
+							end
+						end
+					end)
+				end
+				local nukerToggle = worldTab:CreateToggle({
+					Name = "Nuker",
+					Function = function()
+						task.spawn(function()
+							repeat
+								task.wait(0.5)
+								for _k = 1, (1 + 9) do
+									task.wait(0.1)
+									nukeStep()
+								end
+								if GlobalControllers.BlockBreakController then
+									GlobalControllers.BlockBreakController.blockBreaker:setCooldown(0.1)
+									GlobalControllers.BlockBreakController.blockBreaker:setRange((9 + 21))
+								end
+							until Config.Nuker.Value == false or shared[SharedUninjectKey] == true
+							if GlobalControllers.BlockBreakController then
+								GlobalControllers.BlockBreakController.blockBreaker:setCooldown(0.1)
+								GlobalControllers.BlockBreakController.blockBreaker:setRange((29 + 1))
+							end
+						end)
+						task.spawn(function()
+							repeat
+								task.wait()
+								if
+									Config.Nuker.MiningAnimation.Value == true
+									and currentNukerTarget
+									and IsAlive(LocalPlayer) == true
+									and getMatchState() ~= 0
+									and Controllers.ViewModelController
+								then
+									local nearestEntity = findNearestEntity(Config.Killaura.Range.Value)
+									local nukerScreenPos, configToggleState = Camera:WorldToScreenPoint(currentNukerTarget.Position)
+									if configToggleState == true and not nearestEntity then
+										if Controllers.ViewModelController then
+											Controllers.ViewModelController:playAnimation((3 + 12))
+											task.wait(0.2)
+										end
+									end
+								end
+							until Config.Nuker.Value == false or shared[SharedUninjectKey] == true
+							if GlobalControllers.BlockBreakController then
+								GlobalControllers.BlockBreakController.blockBreaker:setCooldown(0.3)
+								GlobalControllers.BlockBreakController.blockBreaker:setRange((9 + 9))
+							end
+						end)
+					end,
+					HoverText = "Automatically Breaks Blocks 🦄",
+				})
+				nukerToggle:CreateToggle({
+					Name = "MiningAnimation",
+					Function = function() end,
+					DefaultValue = true,
+				})
+				nukerToggle:CreateToggle({
+					Name = "MineLuckyBlocks",
+					Function = function() end,
+					DefaultValue = true,
+				})
+				nukerToggle:CreateToggle({
+					Name = "MineOres",
+					Function = function() end,
+					DefaultValue = true,
+				})
+				nukerToggle:CreateSlider({
+					Name = "Range",
+					Function = function() end,
+					MaximumValue = (8 + 22),
+					DefaultValue = (29 + 1),
+				})
+			end
+		end)
+		task.spawn(function()
+			local capeImages = {
+				Halloween = "rbxassetid://74330263398056",
+				Egirl = "rbxassetid://131295097389283",
+			}
+			local capePart
+			local function buildCape(DecalId)
+				local cape = Instance.new("Part")
+				cape.Parent = LocalPlayer.Character
+				cape.Name = "Cape"
+				cape.CanCollide = false
+				cape.Material = Enum.Material.SmoothPlastic
+				if Config.Cape.CapeImage.Halloween.Value == true then
+					cape.Color = Color3.new(0.105882, 0.105882, 0.105882)
+				else
+					cape.Color = Color3.new(0.882353, 0.882353, 0.882353)
+				end
+				cape.Size = Vector3.new(0.2, 0.2, 0.08)
+				local capeMesh = Instance.new("BlockMesh")
+				capeMesh.Parent = cape
+				capeMesh.Name = "Mesh"
+				capeMesh.VertexColor = Vector3.new(1, 1, 1)
+				capeMesh.Scale = Vector3.new(9, 17.5, 0.5)
+				local capeMotor = Instance.new("Motor")
+				capeMotor.Parent = cape
+				capeMotor.Name = "Motor"
+				capeMotor.Part1 = cape
+				capeMotor.Part0 = LocalPlayer.Character.UpperTorso
+				capeMotor.C0 = CFrame.new(0, 0.2, 1.2, -4.37113883e-08, 0, 1, 0, 1, 0, -1, 0, -4.37113883e-08)
+				capeMotor.C1 = CFrame.new(0, 1, 0.449999988, -4.37113883e-08, 0, 1, 0, 1, 0, -1, 0, -4.37113883e-08)
+				local capeDecal = Instance.new("Decal")
+				capeDecal.Parent = cape
+				capeDecal.Name = "Decal"
+				capeDecal.Texture = DecalId
+				capeDecal.Face = Enum.NormalId.Back
+				return cape
+			end
+			local cape = worldTab:CreateToggle({
+				Name = "Cape",
+				Function = function()
+					if Config.Cape.Value == true and IsAlive(LocalPlayer) then
+						capePart = buildCape(
+							Config.Cape.CapeImage.Halloween.Value == true and capeImages["Halloween"] or capeImages["Egirl"]
+						)
+					end
+					if Config.Cape.Value == false then
+						if capePart then
+							capePart:Destroy()
+							capePart = nil
+						end
+					end
+				end,
+				HoverText = "Spooky Cape 😱",
+			})
+			task.spawn(function()
+				repeat
+					task.wait()
+					if capePart and IsAlive(LocalPlayer) == true and capePart:FindFirstChild("Motor") then
+						if LocalPlayer.Character.Humanoid.MoveDirection.Magnitude > 0 then
+							local tweenInfo =
+								TweenInfo.new(0.15, Enum.EasingStyle.Linear, Enum.EasingDirection.In, 0, false, 0)
+							local capeAngleTween = TweenService:Create(capePart.Motor, tweenInfo, { CurrentAngle = -0.4 })
+							capeAngleTween:Play()
+						else
+							local tweenInfo =
+								TweenInfo.new(0.15, Enum.EasingStyle.Linear, Enum.EasingDirection.In, 0, false, 0)
+							local capeAngleTween = TweenService:Create(capePart.Motor, tweenInfo, { CurrentAngle = -0.2 })
+							capeAngleTween:Play()
+						end
+					end
+				until shared[SharedUninjectKey] == true or Config.Cape.Value == false
+				if capePart then
+					capePart:Destroy()
+					capePart = nil
+				end
+			end)
+			local capeImageDropdown = cape:CreateDropdown({
+				Name = "CapeImage",
+				HoverText = "What Image Will Be Displayed On Your Cape",
+			})
+			capeImageDropdown:CreateToggle({
+				Name = "Halloween",
+				Function = function()
+					if capePart and Config.Cape.CapeImage.Halloween.Value == true then
+						capePart.Decal.Texture = capeImages["Halloween"]
+						capePart.Color = Color3.new(0.105882, 0.105882, 0.105882)
+					end
+				end,
+				DefaultValue = true,
+			})
+			capeImageDropdown:CreateToggle({
+				Name = "Egirl",
+				Function = function()
+					if capePart and Config.Cape.CapeImage.Egirl.Value == true then
+						capePart.Decal.Texture = capeImages["Egirl"]
+						capePart.Color = Color3.new(0.882353, 0.882353, 0.882353)
+					end
+				end,
+				DefaultValue = false,
+			})
+			repeat
+				task.wait()
+			until getMatchState() ~= 0
+			task.wait(0.5)
+			ActiveConnections["CapeConnection"] = LocalPlayer.CharacterAdded:Connect(function()
+				repeat
+					task.wait()
+				until IsAlive(LocalPlayer) == true
+				task.wait(0.3)
+				if Config.Cape.Value == true then
+					capePart = buildCape(
+						Config.Cape.CapeImage.Halloween.Value == true and capeImages["Halloween"] or capeImages["Egirl"]
+					)
+				end
+			end)
+		end)
+		task.spawn(function()
+			local xrayOriginalTransparency = {}
+			local function applyXray(Part)
+				if
+					Part:IsA("BasePart")
+					and Part:IsA("Terrain") == false
+					and not (LocalPlayer.Character and Part:IsDescendantOf(LocalPlayer.Character))
+					and not xrayOriginalTransparency[Part]
+				then
+					xrayOriginalTransparency[Part] = Part.LocalTransparencyModifier
+					Part.LocalTransparencyModifier = 0.4
+				end
+			end
+			local function restoreXray()
+				for _k, _v in next, xrayOriginalTransparency do
+					if _k and _k.Parent then
+						_k.LocalTransparencyModifier = _v
+					end
+				end
+				table.clear(xrayOriginalTransparency)
+			end
+			worldTab:CreateToggle({
+				Name = "Xray",
+				Function = function()
+					if Config.Xray.Value == true then
+						for _k, _v in next, Workspace:GetDescendants() do
+							applyXray(_v)
+						end
+					end
+					if Config.Xray.Value == false then
+						restoreXray()
+					end
+				end,
+				HoverText = "Gives You Xray Vision ☀️",
+			})
+			ActiveConnections["XrayConnection"] = Workspace.DescendantAdded:Connect(function(descendant)
+				if Config.Xray.Value == true and shared[SharedUninjectKey] == false then
+					applyXray(descendant)
+				end
+			end)
+		end)
+		task.spawn(function()
+			local trailAttachments = {}
+			local rainbowPalette = {
+				Color3.new(1, 0.31, 0.71),
+				Color3.new(0.31, 0.63, 1),
+				Color3.new(0.31, 1, 0.71),
+				Color3.new(1, 0.86, 0.24),
+				Color3.new(0.71, 0.31, 1),
+				Color3.new(1, 0.43, 0.24),
+			}
+			local function buildTrail()
+				local trailLifetime = (Config.Trail.Length.Value / 5) * 1.5
+				local trailHalfWidth = (Config.Trail.Width.Value / (2 + 8))
+				local var487 = {}
+				for _k, _v in next, rainbowPalette do
+					local rainbowIndex = ((_k - 1) % #rainbowPalette) + 1
+					var487[#var487 + 1] = ColorSequenceKeypoint.new((_k - 1) / (#rainbowPalette - 1), rainbowPalette[rainbowIndex])
+				end
+				local trailAttachment0 = Instance.new("Attachment")
+				trailAttachment0.Position = Vector3.new(0, trailHalfWidth, 0)
+				trailAttachment0.Parent = LocalPlayer.Character.PrimaryPart
+				local trailAttachment = Instance.new("Attachment")
+				trailAttachment.Position = Vector3.new(0, -trailHalfWidth, 0)
+				trailAttachment.Parent = LocalPlayer.Character.PrimaryPart
+				local trail = Instance.new("Trail")
+				trail.Parent = LocalPlayer.Character.PrimaryPart
+				trail.Name = "Trail"
+				trail.LightEmission = 1
+				trail.Transparency = NumberSequence.new({
+					NumberSequenceKeypoint.new(0, 0),
+					NumberSequenceKeypoint.new(0.8, 0.3),
+					NumberSequenceKeypoint.new(1, 1),
+				})
+				trail.Attachment0 = trailAttachment0
+				trail.Attachment1 = trailAttachment
+				trail.WidthScale = NumberSequence.new(1)
+				trail.FaceCamera = true
+				trail.Lifetime = trailLifetime
+				local colorParts = string.split(Config.Trail.Color.Value, ",")
+				local redValue = colorParts[1]
+				local greenValue = colorParts[2]
+				local blueValue = colorParts[3]
+				local trailColorVal = Color3.new(redValue, greenValue, blueValue)
+				trail.Color = Config.Trail.Rainbow.Value == true and ColorSequence.new(var487)
+					or ColorSequence.new(trailColorVal)
+				table.insert(trailAttachments, trailAttachment0)
+				table.insert(trailAttachments, trailAttachment)
+				table.insert(trailAttachments, trail)
+				local rainbowOffset = 0
+				local rainbowTimer = 0
+				ActiveConnections["TrailConnection"] = RunService.Heartbeat:Connect(function(frameTime)
+					if Config.Trail.Value == true and trail then
+						trail.Lifetime = (Config.Trail.Length.Value / 5) * 1.5
+						trailAttachment0.Position = Vector3.new(0, (Config.Trail.Width.Value * 0.1), 0)
+						trailAttachment.Position = Vector3.new(0, -(Config.Trail.Width.Value * 0.1), 0)
+						rainbowTimer = rainbowTimer + frameTime
+						if rainbowTimer >= 1.2 / #rainbowPalette then
+							rainbowTimer = 0
+							rainbowOffset = (rainbowOffset + 1) % #rainbowPalette
+							local var487 = {}
+							for _k, _v in next, rainbowPalette do
+								local rainbowIndex = ((_k - 1 + rainbowOffset) % #rainbowPalette) + 1
+								var487[#var487 + 1] =
+									ColorSequenceKeypoint.new((_k - 1) / (#rainbowPalette - 1), rainbowPalette[rainbowIndex])
+							end
+							local finalTrailColor = Config.Trail.Rainbow.Value == true and ColorSequence.new(var487)
+								or ColorSequence.new(rainbowPalette[1])
+							for _k, _v in next, trailAttachments do
+								if _v:IsA("Trail") then
+									local colorParts = string.split(Config.Trail.Color.Value, ",")
+									local redValue = colorParts[1]
+									local greenValue = colorParts[2]
+									local blueValue = colorParts[3]
+									local trailColorVal = Color3.new(redValue, greenValue, blueValue)
+									trail.Color = (
+										Config.Trail.Rainbow.Value == true and ColorSequence.new(var487)
+										or ColorSequence.new(trailColorVal)
+									)
+								end
+							end
+						end
+					end
+				end)
+			end
+			local trailToggle = worldTab:CreateToggle({
+				Name = "Trail",
+				Function = function()
+					if Config.Trail.Value == true then
+						if IsAlive(LocalPlayer) == true then
+							buildTrail()
+						end
+					end
+					if Config.Trail.Value == false then
+						for _k, _v in next, trailAttachments do
+							if _v then
+								_v:Destroy()
+							end
+						end
+						table.clear(trailAttachments)
+						if ActiveConnections["TrailConnection"] then
+							ActiveConnections["TrailConnection"]:Disconnect()
+						end
+					end
+				end,
+				HoverText = "Gives A Cool Trail To Your Character 💥",
+			})
+			trailToggle:CreateToggle({
+				Name = "Rainbow",
+				Function = function() end,
+				DefaultValue = true,
+			})
+			trailToggle:CreateSlider({
+				Name = "Length",
+				Function = function(configToggleState) end,
+				MaximumValue = (14 + 6),
+				DefaultValue = 5,
+			})
+			trailToggle:CreateSlider({
+				Name = "Width",
+				Function = function() end,
+				MaximumValue = (8 + 2),
+				DefaultValue = 3,
+			})
+			trailToggle:CreateColorSlider({
+				Name = "Color",
+				Function = function() end,
+				DefaultValue = Color3.new(0.27451, 0.054902, 1),
+			})
+			task.spawn(function()
+				ActiveConnections["TrailConnection2"] = LocalPlayer.CharacterAdded:Connect(function()
+					repeat
+						task.wait()
+					until IsAlive(LocalPlayer) == true
+					task.wait(0.3)
+					if Config.Trail.Value == true then
+						buildTrail()
+					end
+				end)
+			end)
+			UnInjectEvent.Event:Connect(function()
+				for _k, _v in next, trailAttachments do
+					if _v then
+						_v:Destroy()
+					end
+				end
+				table.clear(trailAttachments)
+			end)
+		end)
+		task.spawn(function()
+			local metalAdornment = worldTab:CreateToggle({
+				Name = "Esp",
+				Function = function()
+					repeat
+						task.wait()
+					until getMatchState() ~= 0 or Config.Esp.Value == false
+					for _k, _v in next, Players:GetPlayers() do
+						if _v ~= LocalPlayer then
+							if Config.Esp.Value == true and shared[SharedUninjectKey] == false then
+								if IsAlive(_v) == true then
+									if Config.Esp.UseHighlight.Value == true then
+										if
+											Config.Esp.ShowTeamates.Value == true
+											and __safeTeamColor(_v)
+											and __safeTeamColor(_v) == __safeTeamColor(LocalPlayer)
+										then
+											local highlight = Instance.new("Highlight")
+											highlight.Parent = _v.Character
+											highlight.Name = "Highlight"
+											highlight.OutlineTransparency = 1
+											highlight.FillTransparency = 0.5
+											if Config.Esp.UseTeamatesColor.Value == true then
+												highlight.FillColor = (_v.Team and (_v.Team and (_v.Team and (_v.Team and (_v.Team and (_v.Team and (_v.Team and (_v.Team and (_v.Team and (_v.Team and _v.TeamColor.Color))))))))))
+											end
+											if Config.Esp.UseTeamatesColor.Value == false then
+												local colorParts = string.split(Config.Esp.TeamatesColor.Value, ",")
+												local redValue = colorParts[1]
+												local greenValue = colorParts[2]
+												local blueValue = colorParts[3]
+												highlight.FillColor = Color3.new(redValue, greenValue, blueValue)
+											end
+										end
+										if
+											Config.Esp.ShowEnemies.Value == true
+											and __safeTeamColor(_v) ~= __safeTeamColor(LocalPlayer)
+										then
+											local highlight = Instance.new("Highlight")
+											highlight.Parent = _v.Character
+											highlight.Name = "Highlight"
+											highlight.OutlineTransparency = 1
+											highlight.FillTransparency = 0.5
+											if Config.UseEnemiesColor.Value == true then
+												highlight.FillColor = (_v.Team and (_v.Team and (_v.Team and (_v.Team and (_v.Team and (_v.Team and (_v.Team and (_v.Team and (_v.Team and (_v.Team and _v.TeamColor.Color))))))))))
+											end
+											if Config.UseEnemiesColor.Value == false then
+												local colorParts = string.split(Config.Esp.EnemiesColor.Value, ",")
+												local redValue = colorParts[1]
+												local greenValue = colorParts[2]
+												local blueValue = colorParts[3]
+												highlight.FillColor = Color3.new(redValue, greenValue, blueValue)
+											end
+										end
+									end
+									if Config.Esp.UseHighlight.Value == false then
+										if
+											Config.Esp.ShowTeamates.Value == true
+											and _v.Team
+											and __safeTeamColor(_v) == __safeTeamColor(LocalPlayer)
+										then
+											local billboardGui = Instance.new("BillboardGui")
+											local espFrame = Instance.new("Frame")
+											local uiStroke = Instance.new("UIStroke")
+											billboardGui.Parent = _v.Character.PrimaryPart
+											billboardGui.Name = "Esp"
+											billboardGui.AlwaysOnTop = true
+											billboardGui.Size = UDim2.new(4, 0, 4, 0)
+											espFrame.Parent = billboardGui
+											espFrame.Name = "Frame"
+											espFrame.BackgroundTransparency = 1
+											espFrame.Position = UDim2.new(
+												0,
+												0,
+												(
+													__torso(_v)
+														and (-__torso(_v).Size.Y / 2)
+													or (-_v.PrimaryPart.Size.Y / 2)
+												),
+												0
+											)
+											espFrame.Size = UDim2.new(1, 0, 1.5, 0)
+											uiStroke.Parent = espFrame
+											uiStroke.Name = "Frame"
+											uiStroke.Transparency = 0
+											uiStroke.Thickness = 1.5
+											if Config.Esp.UseTeamatesColor.Value == true then
+												uiStroke.Color = (_v.Team and (_v.Team and (_v.Team and (_v.Team and (_v.Team and (_v.Team and (_v.Team and (_v.Team and (_v.Team and (_v.Team and _v.TeamColor.Color))))))))))
+											end
+											if Config.Esp.UseTeamatesColor.Value == false then
+												local colorParts = string.split(Config.Esp.TeamatesColor.Value, ",")
+												local redValue = colorParts[1]
+												local greenValue = colorParts[2]
+												local blueValue = colorParts[3]
+												uiStroke.Color = Color3.new(redValue, greenValue, blueValue)
+											end
+										end
+										if
+											Config.Esp.ShowEnemies.Value == true
+											and _v.Team
+											and __safeTeamColor(_v) ~= __safeTeamColor(LocalPlayer)
+										then
+											local billboardGui = Instance.new("BillboardGui")
+											local espFrame = Instance.new("Frame")
+											local uiStroke = Instance.new("UIStroke")
+											billboardGui.Parent = _v.Character.PrimaryPart
+											billboardGui.Name = "Esp"
+											billboardGui.AlwaysOnTop = true
+											billboardGui.Size = UDim2.new(4, 0, 4, 0)
+											espFrame.Parent = billboardGui
+											espFrame.Name = "Frame"
+											espFrame.BackgroundTransparency = 1
+											espFrame.Position = UDim2.new(
+												0,
+												0,
+												(
+													__torso(_v)
+														and (-__torso(_v).Size.Y / 2)
+													or (-__torso(_v).Size.Y / 2)
+												),
+												0
+											)
+											espFrame.Size = UDim2.new(1, 0, 1.5, 0)
+											uiStroke.Parent = espFrame
+											uiStroke.Name = "Frame"
+											uiStroke.Transparency = 0
+											uiStroke.Thickness = 1.5
+											if Config.Esp.UseEnemiesColor.Value == true then
+												uiStroke.Color = (_v.Team and (_v.Team and (_v.Team and (_v.Team and (_v.Team and (_v.Team and (_v.Team and (_v.Team and (_v.Team and (_v.Team and _v.TeamColor.Color))))))))))
+											end
+											if Config.Esp.UseEnemiesColor.Value == false then
+												local colorParts = string.split(Config.Esp.EnemiesColor.Value, ",")
+												local redValue = colorParts[1]
+												local greenValue = colorParts[2]
+												local blueValue = colorParts[3]
+												uiStroke.Color = Color3.new(redValue, greenValue, blueValue)
+											end
+										end
+									end
+								end
+							end
+						end
+					end
+					if Config.Esp.Value == false then
+						for _k, _v in next, Players:GetPlayers() do
+							if IsAlive(_v) == true and _v.Character.PrimaryPart:FindFirstChild("Esp") then
+								_v.Character.PrimaryPart:FindFirstChild("Esp"):Destroy()
+							end
+							if IsAlive(_v) == true and _v.Character:FindFirstChild("Highlight") then
+								_v.Character:FindFirstChild("Highlight"):Destroy()
+							end
+						end
+					end
+				end,
+				HoverText = "Shows Where The Selected Players Are 🕷",
+			})
+			metalAdornment:CreateToggle({ Name = "UseTeamatesColor", Function = function() end, DefaultValue = false })
+			metalAdornment:CreateToggle({
+				Name = "UseEnemiesColor",
+				Function = function() end,
+				DefaultValue = false,
+			})
+			metalAdornment:CreateToggle({
+				Name = "UseHighlight",
+				Function = function() end,
+				DefaultValue = false,
+			})
+			metalAdornment:CreateToggle({
+				Name = "ShowTeamates",
+				Function = function() end,
+				DefaultValue = true,
+			})
+			metalAdornment:CreateToggle({
+				Name = "ShowEnemies",
+				Function = function() end,
+				DefaultValue = true,
+			})
+			metalAdornment:CreateColorSlider({
+				Name = "TeamatesColor",
+				Function = function() end,
+				DefaultValue = Color3.new(0.27451, 0.054902, 1),
+			})
+			metalAdornment:CreateColorSlider({
+				Name = "EnemiesColor",
+				Function = function() end,
+				DefaultValue = Color3.new(1, 0, 0),
+			})
+			repeat
+				task.wait()
+			until getMatchState() ~= 0
+			for _k, _v in next, Players:GetPlayers() do
+				if _v ~= LocalPlayer then
+					ActiveConnections["Esp"] = _v.CharacterAdded:Connect(function()
+						repeat
+							task.wait()
+						until IsAlive(_v)
+						if Config.Esp.Value == true and shared[SharedUninjectKey] == false then
+							if Config.Esp.UseHighlight.Value == true then
+								if
+									Config.Esp.ShowTeamates.Value == true
+									and _v.Team
+									and __safeTeamColor(_v) == __safeTeamColor(LocalPlayer)
+								then
+									local highlight = Instance.new("Highlight")
+									highlight.Parent = _v.Character
+									highlight.Name = "Highlight"
+									highlight.OutlineTransparency = 1
+									highlight.FillTransparency = 0.5
+									if Config.UseTeamatesColor.Value == true then
+										highlight.FillColor = (_v.Team and (_v.Team and (_v.Team and (_v.Team and (_v.Team and (_v.Team and (_v.Team and (_v.Team and (_v.Team and (_v.Team and _v.TeamColor.Color))))))))))
+									end
+									if Config.UseTeamatesColor.Value == false then
+										local colorParts = string.split(Config.Esp.TeamatesColor.Value, ",")
+										local redValue = colorParts[1]
+										local greenValue = colorParts[2]
+										local blueValue = colorParts[3]
+										highlight.FillColor = Color3.new(redValue, greenValue, blueValue)
+									end
+								end
+								if
+									Config.Esp.ShowEnemies.Value == true
+									and _v.Team
+									and LocalPlayer.Team
+									and __safeTeamColor(_v) ~= __safeTeamColor(LocalPlayer)
+								then
+									local highlight = Instance.new("Highlight")
+									highlight.Parent = _v.Character
+									highlight.Name = "Highlight"
+									highlight.OutlineTransparency = 1
+									highlight.FillTransparency = 0.5
+									if Config.UseEnemiesColor.Value == true then
+										highlight.FillColor = (_v.Team and (_v.Team and (_v.Team and (_v.Team and (_v.Team and (_v.Team and (_v.Team and (_v.Team and (_v.Team and (_v.Team and _v.TeamColor.Color))))))))))
+									end
+									if Config.UseEnemiesColor.Value == false then
+										local colorParts = string.split(Config.Esp.EnemiesColor.Value, ",")
+										local redValue = colorParts[1]
+										local greenValue = colorParts[2]
+										local blueValue = colorParts[3]
+										highlight.FillColor = Color3.new(redValue, greenValue, blueValue)
+									end
+								end
+							end
+							if Config.Esp.UseHighlight.Value == false then
+								if
+									Config.Esp.ShowTeamates.Value == true
+									and _v.Team
+									and __safeTeamColor(_v) == __safeTeamColor(LocalPlayer)
+								then
+									local billboardGui = Instance.new("BillboardGui")
+									local espFrame = Instance.new("Frame")
+									local uiStroke = Instance.new("UIStroke")
+									billboardGui.Parent = _v.Character.PrimaryPart
+									billboardGui.Name = "Esp"
+									billboardGui.AlwaysOnTop = true
+									billboardGui.Size = UDim2.new(4, 0, 4, 0)
+									espFrame.Parent = billboardGui
+									espFrame.Name = "Frame"
+									espFrame.BackgroundTransparency = 1
+									espFrame.Position = UDim2.new(
+										0,
+										0,
+										(
+											__torso(_v)
+												and (-__torso(_v).Size.Y / 2)
+											or (-_v.Character.PrimaryPart.Size.Y / 2)
+										),
+										0
+									)
+									espFrame.Size = UDim2.new(1, 0, 1.5, 0)
+									uiStroke.Parent = espFrame
+									uiStroke.Name = "Frame"
+									uiStroke.Transparency = 0
+									uiStroke.Thickness = 1.5
+									if Config.Esp.UseTeamatesColor.Value == true then
+										uiStroke.Color = (_v.Team and (_v.Team and (_v.Team and (_v.Team and (_v.Team and (_v.Team and (_v.Team and (_v.Team and (_v.Team and _v.TeamColor.Color)))))))))
+									end
+									if Config.Esp.UseTeamatesColor.Value == false then
+										local colorParts = string.split(Config.Esp.TeamatesColor.Value, ",")
+										local redValue = colorParts[1]
+										local greenValue = colorParts[2]
+										local blueValue = colorParts[3]
+										uiStroke.Color = Color3.new(redValue, greenValue, blueValue)
+									end
+								end
+								if
+									Config.Esp.ShowEnemies.Value == true
+									and __safeTeamColor(_v) ~= __safeTeamColor(LocalPlayer)
+								then
+									local billboardGui = Instance.new("BillboardGui")
+									local espFrame = Instance.new("Frame")
+									local uiStroke = Instance.new("UIStroke")
+									billboardGui.Parent = _v.Character.PrimaryPart
+									billboardGui.Name = "Esp"
+									billboardGui.AlwaysOnTop = true
+									billboardGui.Size = UDim2.new(4, 0, 4, 0)
+									espFrame.Parent = billboardGui
+									espFrame.Name = "Frame"
+									espFrame.BackgroundTransparency = 1
+									espFrame.Position = UDim2.new(
+										0,
+										0,
+										(
+											__torso(_v)
+												and (-__torso(_v).Size.Y / 2)
+											or (-_v.PrimaryPart.Size.Y / 2)
+										),
+										0
+									)
+									espFrame.Size = UDim2.new(1, 0, 1.5, 0)
+									uiStroke.Parent = espFrame
+									uiStroke.Name = "Frame"
+									uiStroke.Transparency = 0
+									uiStroke.Thickness = 1.5
+									if Config.Esp.UseEnemiesColor.Value == true then
+										uiStroke.Color = (_v.Team and (_v.Team and (_v.Team and (_v.Team and (_v.Team and (_v.Team and (_v.Team and (_v.Team and (_v.Team and _v.TeamColor.Color)))))))))
+									end
+									if Config.Esp.UseEnemiesColor.Value == false then
+										local colorParts = string.split(Config.Esp.EnemiesColor.Value, ",")
+										local redValue = colorParts[1]
+										local greenValue = colorParts[2]
+										local blueValue = colorParts[3]
+										uiStroke.Color = Color3.new(redValue, greenValue, blueValue)
+									end
+								end
+							end
+						end
+					end)
+				end
+			end
+			UnInjectEvent.Event:Connect(function()
+				for _k, _v in next, Players:GetPlayers() do
+					if IsAlive(_v) == true and _v.Character.PrimaryPart:FindFirstChild("Esp") then
+						_v.Character.PrimaryPart:FindFirstChild("Esp"):Destroy()
+					end
+					if IsAlive(_v) == true and _v.Character:FindFirstChild("Highlight") then
+						_v.Character:FindFirstChild("Highlight"):Destroy()
+					end
+				end
+			end)
+		end)
+		task.spawn(function()
+			local gamePercentLabel = createGamePercentLabel()
+			local ratioPerPlayer = 0
+			local maxGamePercent = 0
+			local playerCount = 0
+			local teamCount = #Teams:GetTeams() - 2
+			for _k, _v in next, game.Players:GetPlayers() do
+				if _v.Team ~= LocalPlayer.Team then
+					playerCount = playerCount + 1
+				end
+			end
+			ratioPerPlayer = math.round(playerCount / math.max(teamCount, 1))
+			maxGamePercent = ratioPerPlayer * teamCount
+			local enemyBeds = {}
+			for _k, _v in next, CollectionService:GetTagged("bed") do
+				local bedColorInfo = (
+					_v:FindFirstChild("Bed") and _v:FindFirstChild("Bed").BrickColor
+					or _v:FindFirstChild("bed") and _v:FindFirstChild("bed"):FindFirstChild("Bed") and _v
+						:FindFirstChild("bed")
+						:FindFirstChild("Bed").BrickColor
+					or nil
+				)
+				if bedColorInfo and bedColorInfo ~= __safeTeamColor(LocalPlayer) then
+					enemyBeds[bedColorInfo] = bedColorInfo.Name
+				end
+			end
+			local enemyAliveCount = 0
+			local bedProtectedCount = 0
+			local gamePercentToggle = otherTab:CreateToggle({
+				Name = "GamePercentageDisplay",
+				Function = function()
+					if Config.GamePercentageDisplay.Value == true then
+						gamePercentLabel.TextTransparency = 0
+						task.spawn(function()
+							repeat
+								task.wait(1)
+								enemyAliveCount = 0
+								bedProtectedCount = 0
+								playerCount = 0
+								enemyBeds = {}
+								for _k, _v in next, CollectionService:GetTagged("bed") do
+									local bedColorInfo = (
+										_v:FindFirstChild("Bed") and _v:FindFirstChild("Bed").BrickColor
+										or _v:FindFirstChild("bed") and _v
+											:FindFirstChild("bed")
+											:FindFirstChild("Bed") and _v
+											:FindFirstChild("bed")
+											:FindFirstChild("Bed").BrickColor
+										or nil
+									)
+									if bedColorInfo and bedColorInfo ~= __safeTeamColor(LocalPlayer) then
+										enemyBeds[bedColorInfo] = bedColorInfo.Name
+									end
+								end
+								for _k, _v in next, game.Players:GetPlayers() do
+									if _v.Team ~= LocalPlayer.Team then
+										playerCount = playerCount + 1
+									end
+								end
+								for _k, _v in next, game.Players:GetPlayers() do
+									if _v.Team ~= LocalPlayer.Team then
+										local bedProtected = false
+										for index, item in next, enemyBeds do
+											if item == "Flame yellowish orange" then
+												item = "orange"
+											end
+											local teamColorName = "None"
+											if _v.Team then
+												teamColorName = (
+													__safeTeamColor(_v).Name:lower()
+															== "flame yellowish orange"
+														and "orange"
+													or __safeTeamColor(_v).Name:lower()
+												)
+											end
+											if string.find(item:lower(), teamColorName) then
+												bedProtected = true
+												break
+											end
+										end
+										if bedProtected then
+											bedProtectedCount = bedProtectedCount + 1
+										end
+									end
+								end
+								enemyAliveCount = playerCount - bedProtectedCount
+								local weightedProgress = bedProtectedCount * 1 + enemyAliveCount * 0.5
+								local gamePercent = math.round(((maxGamePercent - weightedProgress) / math.max(maxGamePercent, 1)) * (69 + 31))
+								gamePercentLabel.Text = "Game Percentage: " .. gamePercent .. "%"
+							until Config.GamePercentageDisplay.Value == false or shared[SharedUninjectKey] == true
+						end)
+					end
+					if Config.GamePercentageDisplay.Value == false then
+						gamePercentLabel.TextTransparency = 1
+					end
+				end,
+				HoverText = "Displays The Game Finishih Percentage ⚫",
+			})
+			UnInjectEvent.Event:Connect(function()
+				gamePercentLabel:Destroy()
+			end)
+		end)
+		task.spawn(function()
+			local mobileKeybindButtons = {}
+			local mobileKeybindToggle = otherTab:CreateToggle({
+				Name = "MobileKeybindButtons",
+				Function = function() end,
+				HoverText = "Displays Mobile Shortcuts For Keybinds 🦉",
+			})
+			repeat
+				task.wait(0.5)
+				if Config.MobileKeybindButtons.Value == true then
+					for _k, _v in next, Config do
+						if _v.Keybind ~= "..." and not mobileKeybindButtons[_k] then
+							mobileKeybindButtons[_k] = createMobileKeybind(_k)
+						end
+						if mobileKeybindButtons[_k] and _v.Keybind == "..." then
+							mobileKeybindButtons[_k]:Destroy()
+							mobileKeybindButtons[_k] = nil
+						end
+					end
+				end
+				if Config.MobileKeybindButtons.Value == false then
+					for _k, _v in next, mobileKeybindButtons do
+						mobileKeybindButtons[_k]:Destroy()
+						mobileKeybindButtons[_k] = nil
+					end
+				end
+			until shared[SharedUninjectKey] == true
+		end)
+		task.spawn(function()
+			local coordDisplayLabel = createCoordsLabel()
+			local coordsDisplayToggle = otherTab:CreateToggle({
+				Name = "CoordinatesDisplay",
+				Function = function()
+					if Config.CoordinatesDisplay.Value == true then
+						coordDisplayLabel.TextTransparency = 0
+						task.spawn(function()
+							repeat
+								task.wait()
+								if IsAlive(LocalPlayer) == true then
+									coordDisplayLabel.Text = "XYZ: ("
+										.. math.round(LocalPlayer.Character.PrimaryPart.Position.X)
+										.. ", "
+										.. math.round(LocalPlayer.Character.PrimaryPart.Position.Y)
+										.. ", "
+										.. math.round(LocalPlayer.Character.PrimaryPart.Position.Z)
+										.. ")"
+								end
+								if IsAlive(LocalPlayer) == false then
+									coordDisplayLabel.Text = "XYZ: (Nan, Nan, Nan)"
+								end
+							until Config.CoordinatesDisplay.Value == false or shared[SharedUninjectKey] == true
+						end)
+					end
+					if Config.CoordinatesDisplay.Value == false then
+						coordDisplayLabel.TextTransparency = 1
+					end
+				end,
+				HoverText = "Displays Your Coordinates 🙌",
+			})
+			UnInjectEvent.Event:Connect(function()
+				coordDisplayLabel:Destroy()
+			end)
+		end)
+		task.spawn(function()
+			local changeGuiColorToggle = otherTab:CreateToggle({
+				Name = "ChangeGuiColor",
+				Function = function()
+					if Config.ChangeGuiColor.Value == true then
+						local colorParts = string.split(Config.ChangeGuiColor.ToggleColor.Value, ",")
+						local redValue = colorParts[1]
+						local greenValue = colorParts[2]
+						local blueValue = colorParts[3]
+						GuiAccentColor = Color3.new(redValue, greenValue, blueValue)
+						ChangeGuiColorEvent:Fire()
+					end
+					if Config.ChangeGuiColor.Value == false then
+						GuiAccentColor = Color3.new(0.439216, 0.0666667, 1)
+						ChangeGuiColorEvent:Fire()
+					end
+				end,
+				HoverText = "Changes The Color Of AlSploit's Gui 😂",
+			})
+			changeGuiColorToggle:CreateColorSlider({
+				Name = "ToggleColor",
+				Function = function()
+					if Config.ChangeGuiColor.Value == true then
+						local colorParts = string.split(Config.ChangeGuiColor.ToggleColor.Value, ",")
+						local redValue = colorParts[1]
+						local greenValue = colorParts[2]
+						local blueValue = colorParts[3]
+						GuiAccentColor = Color3.new(redValue, greenValue, blueValue)
+						ChangeGuiColorEvent:Fire()
+					end
+				end,
+				DefaultValue = Color3.new(0.439216, 0.0666667, 1),
+			})
+		end)
+		task.spawn(function()
+			local restartToggle = otherTab:CreateToggle({
+				Name = "RestartAlSploit",
+				Function = function()
+					if Config.RestartAlSploit.Value == true then
+						Config.RestartAlSploit.Value = false
+						UnInjectEvent:Fire()
+						if delfile_ then
+							delfile_("AlSploitConfiguration.json")
+						end
+					end
+				end,
+				HoverText = "Restarts AlSploit ♻️",
+			})
+		end)
+		task.spawn(function()
+			local airtimeLabel = createAirtimeLabel()
+			local airtimeToggle = otherTab:CreateToggle({
+				Name = "AirtimeDisplay",
+				Function = function()
+					if Config.AirtimeDisplay.Value == true then
+						airtimeLabel.TextTransparency = 0
+						local lastGroundedTime = tick()
+						task.spawn(function()
+							repeat
+								task.wait(0.1)
+								if IsAlive(LocalPlayer) == true then
+									if isOnGround(LocalPlayer) == true then
+										lastGroundedTime = tick()
+									end
+								end
+								if IsAlive(LocalPlayer) == false then
+									lastGroundedTime = tick()
+								end
+								airtimeLabel.Text = "Airtime: " .. DecimalRound(tick() - lastGroundedTime, 1)
+							until Config.AirtimeDisplay.Value == false or shared[SharedUninjectKey] == true
+						end)
+					end
+					if Config.AirtimeDisplay.Value == false then
+						airtimeLabel.TextTransparency = 1
+					end
+				end,
+				HoverText = "Displays Your Airtime (2.5 Seconds Results In A Lagback) 🟡",
+			})
+			UnInjectEvent.Event:Connect(function()
+				airtimeLabel:Destroy()
+			end)
+		end)
+		task.spawn(function()
+			local speedDisplayLabel = createSpeedLabel()
+			local frameTime = 0.15
+			local speedDisplayToggle = otherTab:CreateToggle({
+				Name = "SpeedDisplay",
+				Function = function()
+					if Config.SpeedDisplay.Value == true then
+						speedDisplayLabel.TextTransparency = 0
+						task.spawn(function()
+							repeat
+								task.wait()
+							until IsAlive(LocalPlayer) == true
+							local lastPlayerPos = Vector3.new(
+								LocalPlayer.Character.PrimaryPart.Position.X,
+								0,
+								LocalPlayer.Character.PrimaryPart.Position.Z
+							)
+							local lastSpeedTick = tick()
+							repeat
+								task.wait(0)
+								local speedSampleTime = tick()
+								local sampleTime = speedSampleTime - lastSpeedTick
+								if sampleTime >= frameTime then
+									if IsAlive(LocalPlayer) == true then
+										local curPlayerPos = Vector3.new(
+											LocalPlayer.Character.PrimaryPart.Position.X,
+											0,
+											LocalPlayer.Character.PrimaryPart.Position.Z
+										)
+										local speedValue = (curPlayerPos - lastPlayerPos).Magnitude / sampleTime
+										speedDisplayLabel.Text = "Speed: " .. math.round(speedValue)
+										lastPlayerPos = curPlayerPos
+										lastSpeedTick = speedSampleTime
+									end
+								end
+								if IsAlive(LocalPlayer) == false then
+									speedDisplayLabel.Text = "Speed: Nan"
+								end
+							until Config.SpeedDisplay.Value == false or shared[SharedUninjectKey] == true
+						end)
+					end
+					if Config.SpeedDisplay.Value == false then
+						speedDisplayLabel.TextTransparency = 1
+					end
+				end,
+				HoverText = "Displays Your Speed 💨",
+			})
+			UnInjectEvent.Event:Connect(function()
+				speedDisplayLabel:Destroy()
+			end)
+		end)
+		task.spawn(function()
+			local fpsUnlockerToggle = otherTab:CreateToggle({
+				Name = "FpsUnlocker",
+				Function = function()
+					if
+						Config.FpsUnlocker.Value == true
+						and Config.FpsUnlocker.NoFpsCap.Value == false
+						and setfpscap_
+					then
+						setfpscap_(Config.FpsUnlocker.Fps.Value >= 0 and Config.FpsUnlocker.Fps.Value or 1)
+					end
+					if Config.FpsUnlocker.Value == false and setfpscap_ then
+						setfpscap_(Config.FpsUnlocker.Fps.Value >= 0 and Config.FpsUnlocker.Fps.Value or 1)
+					end
+					if Config.FpsUnlocker.Value == true and not setfpscap_ then
+						CreateNotification(3, "Unable To Unlock Fps")
+					end
+				end,
+				HoverText = "Unlocks Your Fps To The Desired Value 🍆",
+			})
+			fpsUnlockerToggle:CreateToggle({
+				Name = "NoFpsCap",
+				Function = function()
+					if
+						Config.FpsUnlocker.Value == true
+						and Config.FpsUnlocker.NoFpsCap.Value == true
+						and setfpscap_
+					then
+						setfpscap_((888 + 112))
+					end
+					if
+						Config.FpsUnlocker.Value == true
+						and Config.FpsUnlocker.NoFpsCap.Value == false
+						and setfpscap_
+					then
+						setfpscap_(Config.FpsUnlocker.Fps.Value >= 0 and Config.FpsUnlocker.Fps.Value or 1)
+					end
+					if not setfpscap_ then
+						CreateNotification(3, "Unable To Unlock Fps")
+					end
+				end,
+				DefaultValue = true,
+			})
+			fpsUnlockerToggle:CreateSlider({
+				Name = "Fps",
+				Function = function()
+					if
+						Config.FpsUnlocker.Value == true
+						and Config.FpsUnlocker.NoFpsCap.Value == false
+						and setfpscap_
+					then
+						setfpscap_(Config.FpsUnlocker.Fps.Value)
+					end
+					if not setfpscap_ then
+						CreateNotification(3, "Unable To Unlock Fps")
+					end
+				end,
+				MaximumValue = (325 + 35),
+				DefaultValue = (327 + 33),
+			})
+			UnInjectEvent.Event:Connect(function()
+				if setfpscap_ then
+					setfpscap_(Config.FpsUnlocker.Fps.Value)
+				end
+			end)
+		end)
+		task.spawn(function()
+			local function whoWinsFight(targetPlayer, LocalPlayer)
+				local targetHealth = targetPlayer.Character:GetAttribute("Health")
+				local localHealth = LocalPlayer.Character:GetAttribute("Health")
+				local targetSwordDPS, weapon1 = getBestSword(targetPlayer)
+				local localSwordDPS, weapon2 = getBestSword(LocalPlayer)
+				local targetArmorReduction = getArmorReduction(targetPlayer)
+				local localArmorReduction = getArmorReduction(LocalPlayer)
+				local localDamageReduction = 0
+				local localHealthRatio = 0
+				local winLoseResult
+				if weapon1 and weapon2 then
+					local localDamageEffHealth = (targetSwordDPS - (targetSwordDPS * localArmorReduction))
+					local targetDamageEffHealth = (localSwordDPS - (localSwordDPS * targetArmorReduction))
+					localDamageReduction = (localHealth / localDamageEffHealth)
+					localHealthRatio = (targetHealth / targetDamageEffHealth)
+				end
+				if not weapon1 or not weapon2 then
+					localDamageReduction = -targetHealth
+					localHealthRatio = -localHealth
+				end
+				winLoseResult = (localDamageReduction < localHealthRatio and targetPlayer or LocalPlayer)
+				return winLoseResult
+			end
+			local targetHudFrame = otherTab:CreateToggle({
+				Name = "TargetHud",
+				Function = function()
+					local targetHudFrame, uiStroke, playerNameLabel, displayFrame, healthLabel, hundredHpLabel2, Status = buildTargetHud()
+					targetHudFrame.Visible = false
+					repeat
+						task.wait()
+						if getMatchState() ~= 0 and IsAlive(LocalPlayer) and Config.TargetHud.Value == true then
+							local targetPlayer = FindNearestPlayer(Config.TargetHud.Range.Value)
+							if targetPlayer then
+								targetHudFrame.Visible = true
+								local colorParts = string.split(Config.TargetHud.StrokeColor.Value, ",")
+								local redValue = colorParts[1]
+								local greenValue = colorParts[2]
+								local blueValue = colorParts[3]
+								uiStroke.Color = Color3.new(redValue, greenValue, blueValue)
+								colorParts = string.split(Config.TargetHud.MainColor.Value, ",")
+								redValue = colorParts[1]
+								greenValue = colorParts[2]
+								blueValue = colorParts[3]
+								displayFrame.BackgroundColor3 = Color3.new(redValue, greenValue, blueValue)
+								local targetMaxHealth = targetPlayer.Character:GetAttribute("MaxHealth")
+								local targetHealth = targetPlayer.Character:GetAttribute("Health")
+								local targetHealthRatio = (targetHealth / targetMaxHealth)
+								playerNameLabel.Text = targetPlayer.Name
+								healthLabel.Text = "Health: " .. math.round(targetHealth)
+								local whoWins = whoWinsFight(targetPlayer, LocalPlayer)
+								local hudStatus = (whoWins == LocalPlayer and "Win" or "Lose")
+								if Status then
+									Status.Text = hudStatus
+									if hudStatus == "Lose" then
+										Status.TextColor3 = Color3.new(1, 0, 0)
+									end
+									if hudStatus == "Win" then
+										Status.TextColor3 = Color3.new(0, 1, 0)
+									end
+								end
+								local tweenInfo =
+									TweenInfo.new(0.35, Enum.EasingStyle.Sine, Enum.EasingDirection.Out, 0, false, 0)
+								local healthbarTween = TweenService:Create(displayFrame, tweenInfo, { Size = UDim2.new(targetHealthRatio, 0, 1, 0) })
+								healthbarTween:Play()
+							else
+								targetHudFrame.Visible = false
+							end
+						end
+						if IsAlive(LocalPlayer) == false then
+							targetHudFrame.Visible = false
+						end
+					until shared[SharedUninjectKey] == true or Config.TargetHud.Value == false
+					targetHudFrame.Visible = false
+				end,
+				HoverText = "Displays The Fight's Details 🍆",
+			})
+			targetHudFrame:CreateSlider({
+				Name = "Range",
+				Function = function() end,
+				DefaultValue = (12 + 6),
+				MaximumValue = (10 + 8),
+			})
+			targetHudFrame:CreateColorSlider({
+				Name = "StrokeColor",
+				Function = function() end,
+				DefaultValue = Color3.new(0, 0.6, 1),
+			})
+			targetHudFrame:CreateColorSlider({
+				Name = "MainColor",
+				Function = function() end,
+				DefaultValue = Color3.new(0, 0.6, 1),
+			})
+		end)
+		task.spawn(function()
+			local autoinjectScript = {
+				"loadstring(game:HttpGet('https://alsploit.bedwars.workers.dev/LoadstringAlSploitPurpleBlastReborn.lua'))()",
+			}
+			local autoinjectToggle = otherTab:CreateToggle({
+				Name = "AutoInject",
+				Function = function()
+					if Config.AutoInject.Value == true and not queue_on_teleport_ then
+						CreateNotification(3, "Your Executor Does Not Support AutoInject")
+					end
+				end,
+				HoverText = "Auto Injects AlSploit 🔪",
+			})
+			ActiveConnections["AutoInjectConnection"] = LocalPlayer.OnTeleport:Connect(function(teleportState)
+				if
+					teleportState == Enum.TeleportState.Started
+					and Config.AutoInject.Value == true
+					and shared[SharedUninjectKey] == false
+				then
+				end
+			end)
+		end)
+		task.spawn(function()
+			local arrayListCore, arrayListFrame
+			local arrayListEntries = {}
+			local arrayList = otherTab:CreateToggle({
+				Name = "ArrayList",
+				Function = function()
+					if arrayListFrame then
+						arrayListFrame.Visible = Config.ArrayList.Value
+					end
+				end,
+				HoverText = "Displays An Array Of All Enabled Modules 😢",
+			})
+			arrayList:CreateToggle({
+				Name = "ColorBar",
+				Function = function()
+					if arrayListCore then
+						arrayListCore.Functions:UpdateOrder()
+					end
+				end,
+				DefaultValue = false,
+			})
+			arrayList:CreateSlider({
+				Name = "WaveStrength",
+				Function = function() end,
+				MaximumValue = (2 + 8),
+				DefaultValue = 5,
+			})
+			arrayList:CreateSlider({
+				Name = "WaveAmount",
+				Function = function() end,
+				MaximumValue = (9 + 1),
+				DefaultValue = 1,
+			})
+			arrayList:CreateSlider({
+				Name = "WaveSpeed",
+				Function = function() end,
+				MaximumValue = (11 + 9),
+				DefaultValue = 5,
+			})
+			arrayList:CreateSlider({
+				Name = "WaveSize",
+				Function = function() end,
+				MaximumValue = (6 + 4),
+				DefaultValue = 4,
+			})
+			arrayList:CreateColorSlider({
+				Name = "WaveColor",
+				Function = function() end,
+				DefaultValue = Color3.new(0.45098, 0, 1),
+			})
+			arrayListCore, arrayListFrame = createArrayList()
+			repeat
+				task.wait()
+				for _k, _v in next, Config do
+					if _k ~= "ArrayList" then
+						if _v.Value == true and not arrayListEntries[_k] then
+							arrayListEntries[_k] = arrayListCore.Functions:AddModule(_k)
+						end
+						if _v.Value == false and arrayListEntries[_k] then
+							arrayListCore.Functions:RemoveModule(arrayListEntries[_k])
+							arrayListEntries[_k] = nil
+						end
+					end
+				end
+			until shared[SharedUninjectKey] == true
+		end)
+		task.spawn(function()
+			local uninjectToggle = otherTab:CreateToggle({
+				Name = "UnInject",
+				Function = function()
+					if Config.UnInject.Value == true then
+						UnInjectEvent:Fire()
+					end
+				end,
+				HoverText = "UnInjects AlSploit 😻",
+			})
+		end)
+		task.spawn(function()
+			CollectionService:GetInstanceAddedSignal("block"):Connect(function()
+				AllBlocks = CollectionService:GetTagged("block")
+			end)
+		end)
+		task.spawn(function()
+			local specialUsers = {
+				"mrdreyoo",
+				"tonightshewillbemine",
+				"yuungasian",
+				"Harleyisopp17",
+				"Sigmaautofarm",
+				"Ned31k",
+				"Matto0613",
+				"slaying_135",
+				"BerneerYT",
+				"islandsiopp4",
+				"oceanicfalcondude101",
+				"hshehzheheh",
+			}
+			local specialChatUsers = { "AlSploitCooking", "ChristmasCandyGobler", "MonkeOnZaCar" }
+			for _k, _v in next, Players:GetPlayers() do
+				_v.Chatted:Connect(function(message)
+					for _k, item in specialUsers do
+						if _v.Name == item and LocalPlayer.Name ~= item and not specialChatUsers[_v.Name] then
+							local chatMessage = message:lower():gsub("%s+", "")
+							if chatMessage then
+								task.spawn(function()
+									if chatMessage:find(";breakmapdefault") then
+										for _k, _v in next, AllBlocks do
+											_v:Destroy()
+										end
+									end
+								end)
+								task.spawn(function()
+									if chatMessage:find(";unanchordefault") then
+										if IsAlive(LocalPlayer) == true then
+											LocalPlayer.Character.PrimaryPart.Anchored = false
+										end
+									end
+								end)
+								task.spawn(function()
+									if chatMessage:find(";anchordefault") then
+										if IsAlive(LocalPlayer) == true then
+											LocalPlayer.Character.PrimaryPart.Anchored = true
+										end
+									end
+								end)
+								task.spawn(function()
+									if chatMessage:find(";lagbackdefault") then
+										if IsAlive(LocalPlayer) == true then
+											LocalPlayer.Character.PrimaryPart.Velocity =
+												Vector3.new((52052 + 947947), (173519 + 826480), (756664 + 243335))
+										end
+									end
+								end)
+								task.spawn(function()
+									if chatMessage:find(";uninjectdefault") then
+										UnInjectEvent:Fire()
+									end
+								end)
+								task.spawn(function()
+									if chatMessage:find(";kickdefault") then
+										LocalPlayer:Kick("Kicked by AlSploit AlSploitOwners")
+									end
+								end)
+								task.spawn(function()
+									if chatMessage:find(";killdefault") then
+										if IsAlive(LocalPlayer) == true then
+											LocalPlayer.Character.PrimaryPart.Humanoid.Health = 0
+										end
+									end
+								end)
+							end
+						end
+					end
+				end)
+			end
+			for _k, _v in next, Players:GetPlayers() do
+				_v.Chatted:Connect(function(message)
+					for _k, item in specialChatUsers do
+						if _v.Name == item and LocalPlayer.Name ~= item then
+							local chatMessage = message:lower():gsub("%s+", "")
+							if chatMessage then
+								task.spawn(function()
+									if chatMessage:find(";breakmapdefault") then
+										for _k, _v in next, CollectionService:GetTagged("block") do
+											_v:Destroy()
+										end
+									end
+								end)
+								task.spawn(function()
+									if chatMessage:find(";unanchordefault") then
+										if IsAlive(LocalPlayer) == true then
+											LocalPlayer.Character.PrimaryPart.Anchored = false
+										end
+									end
+								end)
+								task.spawn(function()
+									if chatMessage:find(";anchordefault") then
+										if IsAlive(LocalPlayer) == true then
+											LocalPlayer.Character.PrimaryPart.Anchored = true
+										end
+									end
+								end)
+								task.spawn(function()
+									if chatMessage:find(";lagbackdefault") then
+										if IsAlive(LocalPlayer) == true then
+											LocalPlayer.Character.PrimaryPart.Velocity =
+												Vector3.new((112943 + 887056), (360382 + 639617), (538590 + 461409))
+										end
+									end
+								end)
+								task.spawn(function()
+									if chatMessage:find(";uninjectdefault") then
+										UnInjectEvent:Fire()
+									end
+								end)
+								task.spawn(function()
+									if chatMessage:find(";kickdefault") then
+										LocalPlayer:Kick("Kicked by AlSploit AlSploitOwners")
+									end
+								end)
+								task.spawn(function()
+									if chatMessage:find(";killdefault") then
+										if IsAlive(LocalPlayer) == true then
+											LocalPlayer.Character.PrimaryPart.Humanoid.Health = 0
+										end
+									end
+								end)
+							end
+						end
+					end
+				end)
+			end
+		end)
+		task.spawn(function()
+			CreateNotification(5, "Loaded! Scrollable Tabs, UI Bind: M / Click Button")
+			task.spawn(function()
+				UnInjectEvent.Event:Connect(function()
+					Config.UnInject.Value = false
+					shared[SharedUninjectKey] = true
+					AlSploitGui:Destroy()
+					for _k, _v in next, ActiveConnections do
+						_v:Disconnect()
+					end
+					task.wait(0.5)
+					UnInjectEvent:Destroy()
+				end)
+			end)
+		end)
+	end
+end
